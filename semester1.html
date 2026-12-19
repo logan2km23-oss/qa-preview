@@ -126,7 +126,7 @@
     padding: 6px 2px;
     min-height: 36px;
     color: var(--ink);
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     opacity: 0.72;
@@ -216,18 +216,18 @@
     align-items: baseline;
     gap: 12px;
     padding: 4px 10px 4px 0;
-    font-size: 0.82rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--ink-soft);
-    max-width: min(62vw, 540px);
+    max-width: min(60vw, 540px);
     min-width: 0;
     line-height: 1.3;
-    background: linear-gradient(90deg, rgba(246, 243, 235, 0.94) 75%, rgba(246, 243, 235, 0));
+    background: linear-gradient(90deg, rgba(246, 243, 235, 0.96) 75%, rgba(246, 243, 235, 0));
   }
 
   .step-label__count {
     font-family: var(--font-serif);
-    font-size: 0.86rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--ink);
     letter-spacing: 0.02em;
@@ -245,14 +245,14 @@
     pointer-events: auto;
     display: inline-flex;
     align-items: center;
-    gap: 22px;
-    padding: 4px 4px 4px 14px;
+    gap: 24px;
+    padding: 4px 4px 4px 16px;
     background: linear-gradient(270deg, rgba(246, 243, 235, 0.96) 80%, rgba(246, 243, 235, 0));
     flex-shrink: 0;
   }
 
   .nav-group .ui-btn {
-    font-size: 0.94rem;
+    font-size: 1rem;
     letter-spacing: -0.01em;
     padding: 8px 4px;
   }
@@ -290,9 +290,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    padding: calc(82px + env(safe-area-inset-top, 0px)) clamp(22px, 5vw, 68px) calc(108px + env(safe-area-inset-bottom, 0px));
-    scroll-padding-top: 82px;
-    scroll-padding-bottom: 108px;
+    padding: calc(96px + env(safe-area-inset-top, 0px)) clamp(28px, 6vw, 84px) calc(124px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-top: 96px;
+    scroll-padding-bottom: 124px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -305,7 +305,7 @@
   }
 
   body.is-picker .stage-view {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
   .stage-view::after {
@@ -367,7 +367,7 @@
   /* ===== Typography Helpers ===== */
   .display-headline {
     margin: 0;
-    font-size: clamp(40px, 7vw, 96px);
+    font-size: clamp(42px, 6vw, 88px);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.06;
@@ -520,8 +520,8 @@
     position: absolute;
     bottom: calc(100% + 12px);
     left: 0;
-    width: 216px;
-    padding: 14px 16px;
+    width: 240px;
+    padding: 16px 18px;
     background: rgba(246, 243, 235, 0.96);
     backdrop-filter: blur(8px);
     border: 1px solid var(--rule-strong);
@@ -545,7 +545,7 @@
   }
 
   .settings-popover__title {
-    font-size: 0.72rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -561,9 +561,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 9px 2px;
+    padding: 10px 2px;
     border-bottom: 1px solid rgba(22, 40, 68, 0.07);
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--ink);
     transition: color 0.16s ease;
@@ -589,7 +589,7 @@
   }
 
   .settings-pill {
-    font-size: 0.74rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--ink-faint);
@@ -628,27 +628,28 @@
   }
 
   .picker-kicker {
-    font-size: 0.78rem;
+    font-size: 0.9375rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
 
   .picker-title {
     margin: 0;
-    font-size: clamp(44px, 7.6vw, 96px);
+    font-size: clamp(44px, 6.2vw, 88px);
     font-weight: 800;
     letter-spacing: -0.045em;
-    line-height: 0.98;
+    line-height: 1.0;
     color: var(--ink);
   }
 
   .picker-sub {
-    margin: 4px 0 0;
-    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    margin: 6px 0 0;
+    font-size: clamp(18px, 1.6vw, 22px);
     font-weight: 500;
     color: var(--ink-soft);
+    line-height: 1.55;
   }
 
   .picker-hero-actions {
@@ -659,7 +660,7 @@
   }
 
   .picker-progress-text {
-    font-size: 0.86rem;
+    font-size: 0.95rem;
     font-weight: 600;
     color: var(--ink-soft);
     letter-spacing: 0.02em;
@@ -742,7 +743,7 @@
   }
 
   .unit-point-inline {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     font-weight: 500;
     color: var(--ink-soft);
     display: inline-flex;
@@ -752,7 +753,7 @@
 
   .unit-point-idx {
     font-family: var(--font-serif);
-    font-size: 0.78rem;
+    font-size: 0.9375rem;
     color: var(--ink-faint);
   }
 
@@ -763,7 +764,7 @@
 
   .unit-point-motif {
     color: var(--ink-soft);
-    font-size: 0.82rem;
+    font-size: 0.9375rem;
   }
 
   /* Unframed small art thumbs melted into paper */
@@ -821,8 +822,8 @@
   }
 
   .picker-tip {
-    margin: 22px 0 0;
-    font-size: 0.8rem;
+    margin: 24px 0 0;
+    font-size: 0.9375rem;
     font-weight: 500;
     color: var(--ink-faint);
     letter-spacing: 0.01em;
@@ -835,9 +836,9 @@
     width: min(1040px, 100%);
     display: flex;
     flex-direction: column;
-    gap: clamp(24px, 3.8vh, 42px);
+    gap: clamp(26px, 4vh, 44px);
     margin: auto 0;
-    padding: 4px 0 16px;
+    padding: 8px 0 28px;
   }
 
   .topic-meta-bar {
@@ -845,8 +846,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 20px;
-    padding-bottom: 14px;
+    gap: 12px 20px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--rule);
   }
 
@@ -855,7 +856,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 10px;
-    font-size: 0.82rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--ink-soft);
     letter-spacing: 0.03em;
@@ -865,7 +866,7 @@
     font-family: var(--font-serif);
     font-weight: 700;
     color: var(--ink);
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 
   .topic-meta-sep {
@@ -876,16 +877,16 @@
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
   }
 
   .step-tab {
     position: relative;
     padding: 4px 0;
-    font-size: 0.8rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--ink);
-    opacity: 0.34;
+    opacity: 0.36;
     letter-spacing: -0.01em;
     transition: opacity 0.22s ease, color 0.22s ease;
     white-space: nowrap;
@@ -939,33 +940,33 @@
   }
 
   .scene-eyebrow {
-    font-size: 0.78rem;
+    font-size: 0.9375rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
 
   .core-image-headline {
     margin: 0;
-    font-size: clamp(40px, 7vw, 96px);
+    font-size: clamp(42px, 6vw, 84px);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.06;
     color: var(--ink);
     display: flex;
     flex-direction: column;
-    gap: 0.1em;
+    gap: 0.12em;
   }
 
   .core-term-outline {
     display: block;
-    font-size: clamp(32px, 5.2vw, 68px);
+    font-size: clamp(32px, 4.8vw, 66px);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.08;
     color: transparent;
-    -webkit-text-stroke: 1.6px var(--ink);
+    -webkit-text-stroke: 1.7px var(--ink);
   }
 
   .core-metaphor-solid {
@@ -974,12 +975,12 @@
   }
 
   .core-image-sub {
-    margin: 4px 0 0;
+    margin: 6px 0 0;
     max-width: 34em;
-    font-size: clamp(1.05rem, 1.75vw, 1.3rem);
+    font-size: clamp(19px, 1.65vw, 23px);
     font-weight: 500;
     color: var(--ink-soft);
-    line-height: 1.6;
+    line-height: 1.62;
   }
 
   /* Quiet Unframed Art Illustration fading into #f6f3eb paper */
@@ -1037,7 +1038,7 @@
   }
 
   .scene-open-label {
-    font-size: 0.78rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1045,7 +1046,7 @@
   }
 
   .text-action-btn {
-    font-size: 0.84rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--ink-soft);
     padding: 4px 2px;
@@ -1076,14 +1077,14 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
-    margin-top: 8px;
+    gap: 22px;
+    margin-top: 10px;
   }
 
   .scene-chip-btn {
     padding: 5px 2px;
     font-family: var(--font-serif);
-    font-size: 0.96rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--ink-soft);
     position: relative;
@@ -1096,7 +1097,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 1.8px;
+    height: 2px;
     background: var(--red);
     transform: scaleX(0);
     transition: transform 0.28s var(--ease-cine);
@@ -1116,38 +1117,38 @@
 
   .scene-chip-btn--ko {
     font-family: var(--font-sans);
-    font-size: 0.88rem;
+    font-size: 0.9375rem;
     font-weight: 600;
   }
 
   /* =========================================================
-     STEP 2: CORE CONCEPT — ANIMATED LINE DIAGRAMS + SPARSE COPY
+     STEP 2: CORE CONCEPT — 8 CONCEPT-NATIVE DIAGRAMS + SPARSE COPY
      ========================================================= */
   .concept-scene {
     display: flex;
     flex-direction: column;
-    gap: clamp(24px, 3.8vh, 40px);
+    gap: clamp(28px, 4.2vh, 44px);
   }
 
   .concept-headline {
     margin: 0;
-    font-size: clamp(36px, 5.4vw, 72px);
+    font-size: clamp(38px, 5.4vw, 76px);
     font-weight: 800;
     letter-spacing: -0.04em;
-    line-height: 1.1;
+    line-height: 1.08;
     color: var(--ink);
     max-width: 18em;
   }
 
-  /* Animated Line Diagram Stage */
+  /* Concept-Native Diagram Stage */
   .concept-diagram-wrap {
     width: 100%;
-    padding: 20px 0 12px;
+    padding: 24px 0 20px;
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 16px;
   }
 
   .concept-diagram-head {
@@ -1157,75 +1158,998 @@
     gap: 12px;
   }
 
-  .concept-svg-stage {
+  .concept-visual-stage {
     width: 100%;
+    min-height: 210px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 8px 0;
+    padding: 12px 0;
   }
 
-  .concept-line-svg {
-    width: min(820px, 100%);
+  .concept-svg {
+    width: min(780px, 100%);
     height: auto;
     overflow: visible;
   }
 
-  /* Stroke-draw animation for line diagrams */
-  .cl-draw {
+  .cd-subcontrols {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 24px;
+    margin-top: 14px;
+  }
+
+  .cd-footnote {
+    margin: 12px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px 18px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  .cd-strike {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  .cd-strike del {
+    text-decoration-thickness: 1.8px;
+    text-decoration-color: var(--red);
+  }
+
+  /* --- 1. STATE TRANSFORMATION (make + O + adj, NO timeline) --- */
+  .cd1-stage {
+    position: relative;
+    width: min(720px, 100%);
+    padding: 28px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    overflow: visible;
+  }
+
+  .cd1-wash {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: min(440px, 92%);
+    height: 196px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.85s var(--ease-cine), opacity 0.65s var(--ease-cine), background 0.65s ease;
+    z-index: 0;
+  }
+
+  .cd1-stage[data-state="happy"] .cd1-wash {
+    background: radial-gradient(ellipse at center, rgba(226, 174, 62, 0.28) 0%, rgba(226, 174, 62, 0.09) 52%, transparent 76%);
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 1;
+  }
+
+  .cd1-stage[data-state="calm"] .cd1-wash {
+    background: radial-gradient(ellipse at center, rgba(64, 120, 168, 0.24) 0%, rgba(64, 120, 168, 0.08) 52%, transparent 76%);
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 1;
+  }
+
+  .cd1-stage[data-state="angry"] .cd1-wash {
+    background: radial-gradient(ellipse at center, rgba(229, 57, 53, 0.22) 0%, rgba(229, 57, 53, 0.06) 52%, transparent 76%);
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+
+  .cd1-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 26px;
+  }
+
+  .cd1-verb {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .cd1-obj-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cd1-obj-word {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 112px;
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 2px dashed rgba(22, 40, 68, 0.34);
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4.4vw, 52px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: rgba(22, 40, 68, 0.38);
+    background: rgba(246, 243, 235, 0.7);
+    transition: color 0.55s var(--ease-cine), border-color 0.55s ease, background-color 0.55s ease, transform 0.6s var(--ease-cine);
+  }
+
+  .cd1-stage[data-state="happy"] .cd1-obj-word {
+    color: #7c5206;
+    border-style: solid;
+    border-color: var(--ink);
+    background: rgba(255, 247, 224, 0.82);
+    transform: scale(1.05);
+  }
+
+  .cd1-stage[data-state="calm"] .cd1-obj-word {
+    color: #19456b;
+    border-style: solid;
+    border-color: var(--ink);
+    background: rgba(232, 243, 250, 0.82);
+    transform: scale(1.05);
+  }
+
+  .cd1-stage[data-state="angry"] .cd1-obj-word {
+    color: var(--red);
+    border-style: solid;
+    border-color: var(--red);
+    background: rgba(254, 238, 237, 0.85);
+    transform: scale(1.07);
+  }
+
+  .cd1-state-tag {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    transition: color 0.35s ease;
+  }
+
+  .cd1-stage[data-state="angry"] .cd1-state-tag {
+    color: var(--red);
+  }
+
+  .cd1-arrow {
+    width: 34px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .cd1-adj-slot {
+    min-width: 140px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 4.6vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--ink-faint);
+    border-bottom: 2px solid var(--rule-strong);
+    padding-bottom: 4px;
+    transition: color 0.45s var(--ease-cine), border-color 0.45s ease, opacity 0.35s ease, filter 0.35s ease, transform 0.45s var(--ease-cine);
+  }
+
+  .cd1-stage:not([data-state="neutral"]) .cd1-adj-slot {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  .cd1-adj-slot.is-swapping {
+    opacity: 0.12;
+    filter: blur(5px);
+    transform: translateY(6px);
+  }
+
+  /* --- 2. TAG ATTACH (to-infinitive adjective) --- */
+  .cd2-stage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cd2-string {
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
   }
 
-  .stage-view.is-entered .concept-line-svg.is-drawn .cl-draw {
-    animation: clStrokeDraw 1.15s var(--ease-cine) var(--cl-delay, 0.2s) forwards;
+  .cd2-stage.is-playing .cd2-string {
+    animation: cdStrokeDraw 0.65s var(--ease-cine) 0.12s forwards;
   }
 
-  @keyframes clStrokeDraw {
+  .cd2-tag-group {
+    transform-origin: 416px 104px;
+    opacity: 0;
+    transform: translate(56px, -34px) rotate(-26deg);
+  }
+
+  .cd2-stage.is-playing .cd2-tag-group {
+    animation: cdTagSwing 1.05s var(--ease-cine) 0.18s forwards;
+  }
+
+  @keyframes cdTagSwing {
+    0%   { opacity: 0; transform: translate(56px, -34px) rotate(-26deg); }
+    48%  { opacity: 1; transform: translate(0, 0) rotate(7deg); }
+    74%  { opacity: 1; transform: translate(0, 0) rotate(-3deg); }
+    100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  }
+
+  .cd2-return-arc {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+
+  .cd2-stage.is-playing .cd2-return-arc {
+    animation: cdStrokeDraw 0.72s var(--ease-cine) 0.72s forwards;
+  }
+
+  .cd2-meaning {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  .cd2-stage.is-playing .cd2-meaning {
+    animation: cdFadeUp 0.5s var(--ease-cine) 0.9s forwards;
+  }
+
+  /* --- 3. SWITCH (conditional if) --- */
+  .cd3-stage {
+    width: min(820px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cd3-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.12fr);
+    align-items: center;
+    gap: 20px clamp(16px, 3vw, 34px);
+    padding: 8px 0;
+  }
+
+  .cd3-cond {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .cd3-cloud-svg {
+    width: 96px;
+    height: 70px;
+    overflow: visible;
+  }
+
+  .cd3-drop {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .cd3-stage[data-on="true"] .cd3-drop {
+    opacity: 1;
+    animation: cdRainFall 0.9s linear infinite;
+  }
+
+  .cd3-stage[data-on="true"] .cd3-drop:nth-child(2n) { animation-delay: 0.28s; }
+  .cd3-stage[data-on="true"] .cd3-drop:nth-child(3n) { animation-delay: 0.54s; }
+
+  @keyframes cdRainFall {
+    0%   { transform: translate(0, -6px); opacity: 0; }
+    25%  { opacity: 0.9; }
+    85%  { opacity: 0.9; }
+    100% { transform: translate(-6px, 22px); opacity: 0; }
+  }
+
+  .cd3-phrase {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.8vw, 32px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .cd3-tag {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+
+  .cd3-switch-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cd3-toggle-btn {
+    position: relative;
+    width: 78px;
+    height: 40px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    transition: border-color 0.32s ease, background-color 0.32s ease;
+  }
+
+  .cd3-toggle-knob {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    transform: translateX(0);
+    transition: transform 0.42s var(--ease-cine), background-color 0.32s ease, border-color 0.32s ease;
+  }
+
+  .cd3-stage[data-on="true"] .cd3-toggle-knob {
+    transform: translateX(38px);
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  .cd3-switch-state {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    transition: color 0.3s ease;
+  }
+
+  .cd3-stage[data-on="true"] .cd3-switch-state {
+    color: var(--red);
+  }
+
+  .cd3-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px 20px;
+    border-left: 2px solid var(--rule-strong);
+    opacity: 0.24;
+    filter: blur(2.2px);
+    transform: translateX(-4px);
+    transition: opacity 0.5s var(--ease-cine), filter 0.5s var(--ease-cine), transform 0.5s var(--ease-cine), border-color 0.4s ease;
+  }
+
+  .cd3-stage[data-on="true"] .cd3-result {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateX(0);
+    border-left-color: var(--red);
+  }
+
+  .cd3-result-en {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 2.7vw, 31px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .cd3-result-en em {
+    font-style: normal;
+    color: var(--ink);
+    transition: color 0.35s ease;
+  }
+
+  .cd3-stage[data-on="true"] .cd3-result-en em {
+    color: var(--red);
+  }
+
+  /* --- 4. NARROWING (subject relative pronoun + who lock) --- */
+  .cd4-stage {
+    width: min(760px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .cd4-figures {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px clamp(14px, 2.4vw, 28px);
+  }
+
+  .cd4-figure {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    transition: opacity 0.55s var(--ease-cine), filter 0.55s var(--ease-cine), transform 0.55s var(--ease-cine);
+  }
+
+  .cd4-figure svg {
+    width: 68px;
+    height: 68px;
+    overflow: visible;
+  }
+
+  .cd4-fig-name {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cd4-figure.is-dim {
+    opacity: 0.16;
+    filter: blur(4px);
+    transform: scale(0.88);
+  }
+
+  .cd4-figure.is-target {
+    transform: translateY(-4px) scale(1.06);
+  }
+
+  .cd4-figure.is-target .cd4-fig-name {
+    color: var(--red);
+  }
+
+  .cd4-target-ring {
+    opacity: 0;
+    transform-origin: 34px 34px;
+    transform: scale(0.82);
+    transition: opacity 0.45s var(--ease-cine), transform 0.45s var(--ease-cine);
+  }
+
+  .cd4-figure.is-target .cd4-target-ring {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .cd4-sentence-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    width: 100%;
+  }
+
+  .cd4-sentence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 2.9vw, 34px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    min-height: 54px;
+  }
+
+  .cd4-who-btn {
+    position: relative;
+    font-family: var(--font-serif);
+    font-size: inherit;
+    font-weight: 700;
+    color: var(--red);
+    border-bottom: 2px solid var(--red);
+    padding: 0 4px 2px;
+    transition: opacity 0.35s ease, transform 0.4s var(--ease-cine);
+  }
+
+  .cd4-stage.is-broken .cd4-who-btn {
+    opacity: 0.28;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    transform: translateY(-8px) scale(0.92);
+  }
+
+  .cd4-crack {
+    display: none;
+    color: var(--red);
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .cd4-stage.is-broken .cd4-crack {
+    display: inline-block;
+  }
+
+  .cd4-predicate {
+    display: inline-block;
+    transform-origin: left center;
+    transition: transform 0.55s var(--ease-cine), color 0.35s ease;
+  }
+
+  .cd4-stage.is-broken .cd4-predicate {
+    color: var(--red);
+    transform: translateY(15px) rotate(4.2deg);
+  }
+
+  .cd4-status {
+    margin: 4px 0 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: center;
+    transition: color 0.3s ease;
+  }
+
+  .cd4-stage.is-broken .cd4-status {
+    color: var(--red);
+  }
+
+  /* --- 5. TIMELINE (present perfect — the ONLY true line) --- */
+  .cd5-stage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cd5-line-draw {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+
+  .cd5-stage.is-playing .cd5-line-draw {
+    animation: cdStrokeDraw 1.1s var(--ease-cine) 0.15s forwards;
+  }
+
+  .cd5-travel-dot {
+    opacity: 0;
+    transform: translateX(110px);
+  }
+
+  .cd5-stage.is-playing .cd5-travel-dot {
+    animation: cdTimelineDot 1.15s var(--ease-cine) 0.15s forwards;
+  }
+
+  @keyframes cdTimelineDot {
+    0%   { opacity: 0; transform: translateX(110px); }
+    12%  { opacity: 1; transform: translateX(110px); }
+    100% { opacity: 1; transform: translateX(640px); }
+  }
+
+  .cd5-now-group {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  .cd5-stage.is-playing .cd5-now-group {
+    animation: cdFadeUp 0.5s var(--ease-cine) 0.95s forwards;
+  }
+
+  .cd5-cut-overlay {
+    opacity: 0;
+    transform-origin: 375px 78px;
+    transform: scale(0.75);
+    transition: opacity 0.35s var(--ease-cine), transform 0.4s var(--ease-cine);
+  }
+
+  .cd5-stage.is-cut .cd5-cut-overlay {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .cd5-stage.is-cut .cd5-line-right {
+    opacity: 0.16;
+  }
+
+  .cd5-stage.is-cut .cd5-travel-dot {
+    animation: none;
+    opacity: 0;
+  }
+
+  .cd5-stage.is-cut .cd5-now-group {
+    opacity: 0.26;
+  }
+
+  /* --- 6. TWO PATHS (dative verb) --- */
+  .cd6-stage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cd6-path {
+    fill: none;
+    stroke: rgba(22, 40, 68, 0.22);
+    stroke-width: 2;
+    transition: stroke 0.35s ease, opacity 0.35s ease;
+  }
+
+  .cd6-stage[data-route="4"] .cd6-path-4 {
+    stroke: var(--ink);
+  }
+
+  .cd6-stage[data-route="3"] .cd6-path-3,
+  .cd6-stage[data-route="for"] .cd6-path-3 {
+    stroke: var(--ink);
+  }
+
+  .cd6-prep-group {
+    opacity: 0.28;
+    transition: opacity 0.35s ease, transform 0.35s var(--ease-cine);
+  }
+
+  .cd6-stage[data-route="3"] .cd6-prep-group,
+  .cd6-stage[data-route="for"] .cd6-prep-group {
+    opacity: 1;
+  }
+
+  .cd6-gift-dot {
+    transition: transform 0.68s var(--ease-cine);
+  }
+
+  .cd6-readout {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+    margin: 4px 0 0;
+  }
+
+  .cd6-readout em {
+    font-style: normal;
+    color: var(--red);
+    border-bottom: 2px solid var(--red);
+  }
+
+  /* --- 7. FORCE GAUGE (causative verbs + get exception) --- */
+  .cd7-stage {
+    width: min(820px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cd7-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: end;
+    justify-content: center;
+    gap: 20px clamp(14px, 2.8vw, 32px);
+    padding: 8px 0;
+  }
+
+  .cd7-bars-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .cd7-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px;
+    transition: opacity 0.25s ease;
+  }
+
+  .cd7-bar-tube {
+    width: 56px;
+    height: 132px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cd7-bar-fill {
+    width: 100%;
+    height: var(--fill-h, 34%);
+    background: rgba(22, 40, 68, 0.22);
+    border-top: 2px solid var(--ink);
+    transform-origin: bottom center;
+    transform: scaleY(0);
+    transition: transform 0.78s var(--ease-cine) var(--fill-delay, 0s), background-color 0.3s ease;
+  }
+
+  .cd7-stage.is-playing .cd7-bar-fill {
+    transform: scaleY(1);
+  }
+
+  .cd7-bar-col[data-verb="have"] .cd7-bar-fill {
+    background: rgba(22, 40, 68, 0.52);
+  }
+
+  .cd7-bar-col[data-verb="make"] .cd7-bar-fill {
+    background: var(--red);
+    border-top-color: var(--red);
+  }
+
+  .cd7-bar-col.is-active .cd7-bar-tube {
+    border-color: var(--ink);
+  }
+
+  .cd7-bar-col[data-verb="make"].is-active .cd7-bar-tube {
+    border-color: var(--red);
+  }
+
+  .cd7-bar-verb {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cd7-bar-col[data-verb="make"].is-active .cd7-bar-verb {
+    color: var(--red);
+  }
+
+  .cd7-bar-ko {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .cd7-lt {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink-faint);
+    padding-bottom: 42px;
+  }
+
+  .cd7-push-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    gap: 10px;
+    padding: 0 8px;
+  }
+
+  .cd7-push-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 2.7vw, 32px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cd7-push-obj {
+    padding: 4px 12px;
+    border: 2px solid var(--ink);
+    transition: transform 0.45s var(--ease-cine);
+  }
+
+  .cd7-stage[data-force="have"] .cd7-push-obj { transform: translateX(4px); }
+  .cd7-stage[data-force="make"] .cd7-push-obj { transform: translateX(8px); }
+
+  .cd7-bare-verb {
+    color: var(--red);
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 2px;
+  }
+
+  .cd7-exception {
+    align-self: center;
+    padding-left: 22px;
+    border-left: 1.5px dashed var(--rule-strong);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .cd7-exc-label {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .cd7-exc-formula {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 2.3vw, 26px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cd7-to-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border: 2px solid var(--red);
+    color: var(--red);
+    font-size: 0.92em;
+    line-height: 1.2;
+  }
+
+  /* --- 8. GROWTH BURST (so ~ that) --- */
+  .cd8-stage {
+    width: min(820px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cd8-row {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px 30px;
+    padding: 12px 0;
+  }
+
+  .cd8-frame-btn {
+    position: relative;
+    width: min(300px, 100%);
+    height: 146px;
+    border: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow: visible;
+    transition: border-color 0.3s ease, transform 0.35s var(--ease-cine);
+  }
+
+  .cd8-stage[data-stage="2"] .cd8-frame-btn {
+    transform: scale(1.02);
+  }
+
+  .cd8-stage[data-stage="3"] .cd8-frame-btn {
+    border-right-color: transparent;
+    border-color: var(--ink);
+    border-right-style: dashed;
+    border-right-color: var(--red);
+    animation: burstShake 0.38s ease;
+  }
+
+  .cd8-word-grow {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--ink);
+    transform-origin: center center;
+    transition: transform 0.55s var(--ease-cine), color 0.35s ease;
+  }
+
+  .cd8-so-prefix {
+    font-size: 24px;
+    color: var(--ink-soft);
+  }
+
+  .cd8-adj-word {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .cd8-stage[data-stage="0"] .cd8-word-grow { transform: scale(0.84); }
+  .cd8-stage[data-stage="1"] .cd8-word-grow { transform: scale(1.16); }
+  .cd8-stage[data-stage="2"] .cd8-word-grow { transform: scale(1.48); }
+  .cd8-stage[data-stage="3"] .cd8-word-grow { transform: scale(1.72); color: var(--red); }
+  .cd8-stage[data-stage="3"] .cd8-so-prefix { color: var(--red); }
+
+  .cd8-burst-ticks {
+    position: absolute;
+    right: -22px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.5);
+    width: 34px;
+    height: 120px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.45s var(--ease-cine);
+  }
+
+  .cd8-stage[data-stage="3"] .cd8-burst-ticks {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  .cd8-result-pop {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 360px;
+    opacity: 0.14;
+    filter: blur(6px);
+    transform: translateX(-24px) scale(0.92);
+    transition: opacity 0.55s var(--ease-cine), filter 0.55s var(--ease-cine), transform 0.6s var(--ease-cine);
+  }
+
+  .cd8-stage[data-stage="3"] .cd8-result-pop {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateX(0) scale(1);
+  }
+
+  .cd8-result-en {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 2.7vw, 31px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .cd8-result-en em {
+    font-style: normal;
+    color: var(--red);
+    border-bottom: 2px solid var(--red);
+  }
+
+  .cd8-result-tag {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  @keyframes cdStrokeDraw {
     to { stroke-dashoffset: 0; }
   }
 
-  /* Moving Red Dot along the line */
-  .cl-travel-dot {
-    opacity: 0;
-    transform: translateX(var(--dx-start, 0px));
-  }
-
-  .stage-view.is-entered .concept-line-svg.is-drawn .cl-travel-dot {
-    animation: clDotMove 1.15s var(--ease-cine) var(--cl-delay, 0.2s) forwards;
-  }
-
-  @keyframes clDotMove {
-    0%   { opacity: 0; transform: translateX(var(--dx-start, 0px)); }
-    12%  { opacity: 1; transform: translateX(var(--dx-start, 0px)); }
-    100% { opacity: 1; transform: translateX(var(--dx-end, 0px)); }
-  }
-
-  /* Stop labels appearing sequentially */
-  .cl-stop {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  .stage-view.is-entered .concept-line-svg.is-drawn .cl-stop {
-    animation: clStopIn 0.55s var(--ease-cine) var(--st-delay, 0.45s) forwards;
-  }
-
-  @keyframes clStopIn {
+  @keyframes cdFadeUp {
     to { opacity: 1; transform: translateY(0); }
   }
 
   .concept-caption {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: clamp(16px, 1.3vw, 18px);
     font-weight: 600;
     color: var(--ink-soft);
+    line-height: 1.55;
   }
 
   .concept-body-split {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(24px, 4vw, 56px);
+    gap: clamp(26px, 4.2vw, 56px);
     align-items: start;
   }
 
@@ -1235,15 +2159,15 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
   }
 
   .concept-points li {
     display: grid;
-    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-columns: 30px minmax(0, 1fr);
     gap: 10px;
     align-items: baseline;
-    font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+    font-size: clamp(19px, 1.55vw, 22px);
     font-weight: 500;
     line-height: 1.62;
     color: var(--ink);
@@ -1251,7 +2175,7 @@
 
   .concept-pt-num {
     font-family: var(--font-serif);
-    font-size: 0.82rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--ink-faint);
   }
@@ -1259,19 +2183,19 @@
   .contrast-wrap {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding-left: clamp(16px, 2.6vw, 32px);
+    gap: 22px;
+    padding-left: clamp(18px, 2.8vw, 34px);
     border-left: 1px solid var(--rule);
   }
 
   .contrast-item {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
   }
 
   .contrast-label {
-    font-size: 0.78rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--ink-soft);
@@ -1283,17 +2207,17 @@
 
   .contrast-en {
     font-family: var(--font-serif);
-    font-size: clamp(1.1rem, 1.7vw, 1.32rem);
+    font-size: clamp(20px, 1.8vw, 24px);
     font-weight: 700;
     color: var(--ink);
     line-height: 1.45;
   }
 
   .contrast-note {
-    font-size: 0.86rem;
+    font-size: 0.95rem;
     font-weight: 500;
     color: var(--ink-soft);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   /* =========================================================
@@ -1321,7 +2245,7 @@
 
   .formula-progress-text {
     font-family: var(--font-serif);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--red);
   }
@@ -1380,16 +2304,16 @@
   }
 
   .formula-piece__role {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     font-weight: 600;
     color: var(--ink-soft);
-    line-height: 1.4;
-    max-width: 240px;
+    line-height: 1.48;
+    max-width: 260px;
     transition: opacity 0.55s var(--ease-cine), filter 0.55s var(--ease-cine);
   }
 
   .formula-piece__hint {
-    font-size: 0.76rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--ink-faint);
@@ -1429,17 +2353,17 @@
   }
 
   .formula-sub-line {
-    font-size: clamp(1rem, 1.5vw, 1.18rem);
+    font-size: clamp(20px, 1.65vw, 24px);
     font-weight: 600;
     color: var(--ink);
-    margin: -12px 0 0;
+    margin: -10px 0 0;
   }
 
   /* Wrong Form: Small Red Strikethrough Beneath */
   .wrong-minimal {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .wrong-minimal__list {
@@ -1451,7 +2375,7 @@
 
   .wrong-strike-item {
     font-family: var(--font-serif);
-    font-size: clamp(0.96rem, 1.45vw, 1.12rem);
+    font-size: clamp(1rem, 1.45vw, 1.15rem);
     font-weight: 700;
     color: var(--red);
   }
@@ -1463,10 +2387,10 @@
 
   .wrong-minimal__why {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: clamp(18px, 1.45vw, 21px);
     font-weight: 500;
     color: var(--ink-soft);
-    line-height: 1.55;
+    line-height: 1.6;
     max-width: 46em;
   }
 
@@ -1477,7 +2401,7 @@
     gap: 10px;
     margin-top: 4px;
     padding: 6px 0;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
@@ -1501,7 +2425,7 @@
   }
 
   .sticky-note__label {
-    font-size: 0.74rem;
+    font-size: 0.9375rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--red);
@@ -1535,7 +2459,7 @@
     position: relative;
     padding: 4px 0;
     font-family: var(--font-serif);
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--ink-faint);
     transition: color 0.2s ease;
@@ -1561,10 +2485,10 @@
 
   .ex-tab-tag {
     font-family: var(--font-sans);
-    font-size: 0.74rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     color: var(--red);
-    margin-left: 4px;
+    margin-left: 5px;
   }
 
   .examples-actions {
@@ -1601,10 +2525,10 @@
   }
 
   .example-ko {
-    font-size: clamp(0.98rem, 1.6vw, 1.2rem);
+    font-size: clamp(19px, 1.65vw, 23px);
     font-weight: 500;
     color: var(--ink-soft);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .example-en {
@@ -1639,7 +2563,7 @@
   }
 
   .example-row-meta {
-    font-size: 0.76rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--ink-faint);
@@ -1750,7 +2674,7 @@
 
   .trap-story {
     margin: 0;
-    font-size: 0.98rem;
+    font-size: clamp(19px, 1.5vw, 21px);
     font-weight: 500;
     color: var(--ink-soft);
     line-height: 1.65;
@@ -1790,17 +2714,17 @@
 
   .trap-mark {
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.95rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     flex-shrink: 0;
   }
 
   .trap-escape-tip {
-    font-size: 0.92rem;
+    font-size: clamp(18px, 1.45vw, 20px);
     font-weight: 600;
     color: var(--ink);
-    line-height: 1.55;
+    line-height: 1.58;
   }
 
   .trap-quiz-col {
@@ -1835,7 +2759,7 @@
 
   .unit-complete-title {
     margin: 8px 0 0;
-    font-size: clamp(34px, 5.2vw, 64px);
+    font-size: clamp(36px, 5.2vw, 68px);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.08;
@@ -1849,9 +2773,10 @@
 
   .unit-complete-sub {
     margin: 10px 0 0;
-    font-size: 0.96rem;
+    font-size: clamp(18px, 1.5vw, 21px);
     font-weight: 500;
     color: var(--ink-soft);
+    line-height: 1.55;
   }
 
   .unit-complete-actions,
@@ -1870,7 +2795,7 @@
 
   .section-heading {
     margin: 0 0 14px;
-    font-size: 0.82rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -1887,14 +2812,14 @@
   .summary-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     min-width: 680px;
   }
 
   .summary-table th {
     text-align: left;
     padding: 10px 10px 10px 0;
-    font-size: 0.76rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1933,7 +2858,7 @@
 
   .td-example {
     font-family: var(--font-serif);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 
   .td-example em {
@@ -1943,7 +2868,7 @@
   }
 
   .td-note {
-    font-size: 0.84rem;
+    font-size: 0.9375rem;
     color: var(--ink-soft);
   }
 
@@ -1960,7 +2885,7 @@
   }
 
   .quiz-score {
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--ink);
   }
@@ -1968,7 +2893,7 @@
   .quiz-score span {
     color: var(--red);
     font-family: var(--font-serif);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 
   .quiz-list {
@@ -1997,20 +2922,20 @@
 
   .quiz-num {
     font-family: var(--font-serif);
-    font-size: 0.82rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     color: var(--red);
   }
 
   .quiz-topic-name {
-    font-size: 0.8rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--ink-soft);
   }
 
   .quiz-prompt-en {
     font-family: var(--font-serif);
-    font-size: clamp(1.12rem, 1.8vw, 1.42rem);
+    font-size: clamp(1.18rem, 1.85vw, 1.45rem);
     font-weight: 700;
     margin: 4px 0 6px;
     line-height: 1.42;
@@ -2018,7 +2943,7 @@
   }
 
   .quiz-prompt-ko {
-    font-size: 0.9rem;
+    font-size: clamp(16px, 1.3vw, 19px);
     color: var(--ink-soft);
     margin: 0 0 16px;
     font-weight: 500;
@@ -2074,9 +2999,9 @@
     margin-top: 12px;
     padding: 8px 0 0 12px;
     border-left: 2px solid transparent;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 1.55;
     display: none;
   }
 
@@ -2156,7 +3081,7 @@
   .panel-tab {
     position: relative;
     padding: 6px 0;
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--ink-soft);
     white-space: nowrap;
@@ -2634,7 +3559,9 @@
      ========================================================= */
   @media (max-width: 920px) {
     .stage-view {
-      padding: calc(74px + env(safe-area-inset-top, 0px)) 20px calc(104px + env(safe-area-inset-bottom, 0px));
+      padding: calc(84px + env(safe-area-inset-top, 0px)) 24px calc(116px + env(safe-area-inset-bottom, 0px));
+      scroll-padding-top: 84px;
+      scroll-padding-bottom: 116px;
     }
 
     .picker-shell,
@@ -2648,6 +3575,36 @@
     .trap-grid,
     .quiz-list--grid {
       grid-template-columns: 1fr;
+    }
+
+    .cd3-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .cd3-result {
+      align-items: center;
+      border-left: none;
+      border-top: 2px solid var(--rule-strong);
+      padding: 16px 8px 4px;
+    }
+
+    .cd3-stage[data-on="true"] .cd3-result {
+      border-top-color: var(--red);
+    }
+
+    .cd7-layout {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .cd7-exception {
+      border-left: none;
+      border-top: 1.5px dashed var(--rule-strong);
+      padding-left: 0;
+      padding-top: 16px;
+      align-items: center;
     }
 
     .contrast-wrap,
@@ -2755,7 +3712,24 @@
     }
 
     .stage-view {
-      padding: calc(68px + env(safe-area-inset-top, 0px)) 16px calc(104px + env(safe-area-inset-bottom, 0px));
+      padding: calc(76px + env(safe-area-inset-top, 0px)) 18px calc(112px + env(safe-area-inset-bottom, 0px));
+      scroll-padding-top: 76px;
+      scroll-padding-bottom: 112px;
+    }
+
+    .cd8-result-pop {
+      align-items: center;
+      text-align: center;
+    }
+
+    .cd4-figure svg {
+      width: 56px;
+      height: 56px;
+    }
+
+    .cd7-bar-tube {
+      width: 46px;
+      height: 112px;
     }
 
     .core-term-outline {
@@ -2826,22 +3800,43 @@
   }
 
   body.is-reduced-motion .wr-word,
-  body.is-reduced-motion .cl-stop {
+  body.is-reduced-motion .cd2-meaning,
+  body.is-reduced-motion .cd5-now-group {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
   }
 
   body.is-reduced-motion .red-underline-path,
-  body.is-reduced-motion .cl-draw,
+  body.is-reduced-motion .cd2-string,
+  body.is-reduced-motion .cd2-return-arc,
+  body.is-reduced-motion .cd5-line-draw,
   body.is-reduced-motion .s2-arrow-path,
   body.is-reduced-motion .s5-grow-line {
     stroke-dashoffset: 0 !important;
   }
 
-  body.is-reduced-motion .cl-travel-dot {
+  body.is-reduced-motion .cd2-tag-group {
     opacity: 1 !important;
-    transform: translateX(var(--dx-end, 0px)) !important;
+    transform: none !important;
+  }
+
+  body.is-reduced-motion .cd5-travel-dot {
+    opacity: 1 !important;
+    transform: translateX(640px) !important;
+  }
+
+  body.is-reduced-motion .cd5-stage.is-cut .cd5-travel-dot {
+    opacity: 0 !important;
+  }
+
+  body.is-reduced-motion .cd7-bar-fill {
+    transform: scaleY(1) !important;
+  }
+
+  body.is-reduced-motion .cd3-stage[data-on="true"] .cd3-drop {
+    opacity: 0.7 !important;
+    animation: none !important;
   }
 
   body.is-reduced-motion .hl-red-line,
@@ -2875,22 +3870,43 @@
     }
 
     .wr-word,
-    .cl-stop {
+    .cd2-meaning,
+    .cd5-now-group {
       opacity: 1 !important;
       transform: none !important;
       filter: none !important;
     }
 
     .red-underline-path,
-    .cl-draw,
+    .cd2-string,
+    .cd2-return-arc,
+    .cd5-line-draw,
     .s2-arrow-path,
     .s5-grow-line {
       stroke-dashoffset: 0 !important;
     }
 
-    .cl-travel-dot {
+    .cd2-tag-group {
       opacity: 1 !important;
-      transform: translateX(var(--dx-end, 0px)) !important;
+      transform: none !important;
+    }
+
+    .cd5-travel-dot {
+      opacity: 1 !important;
+      transform: translateX(640px) !important;
+    }
+
+    .cd5-stage.is-cut .cd5-travel-dot {
+      opacity: 0 !important;
+    }
+
+    .cd7-bar-fill {
+      transform: scaleY(1) !important;
+    }
+
+    .cd3-stage[data-on="true"] .cd3-drop {
+      opacity: 0.7 !important;
+      animation: none !important;
     }
 
     .hl-red-line,
@@ -4450,314 +5466,398 @@
   }
 
   /* =========================================================
-     5. STEP 2 ANIMATED LINE DIAGRAMS (STROKE DRAW + MOVING RED DOT)
+     5. STEP 2 CONCEPT-NATIVE DIAGRAMS (EACH EMBODIES ITS OWN ESSENCE)
      ========================================================= */
+  const CONCEPT_DIAGRAM_LABELS = {
+    1: 'State Transformation',
+    2: 'Tag Attach',
+    3: 'Condition Switch',
+    4: 'Narrowing & Subject Lock',
+    5: 'Timeline to NOW',
+    6: 'Two Paths',
+    7: 'Force Gauge',
+    8: 'Growth Burst'
+  };
+
   function buildConceptDiagramHTML(id) {
     switch (id) {
-      /* 1. State change: make -> me -> happy (red dot travels to changed state) */
+      /* 1. make + O + 형용사: STATE TRANSFORMATION (No timeline) */
       case 1:
         return `
-          <svg class="concept-line-svg is-drawn" id="conceptLineSvg" viewBox="0 0 680 165" role="img" aria-label="make가 목적어 me의 상태를 be 없이 happy로 바꾸는 애니메이션 선 다이어그램">
-            <line x1="70" y1="88" x2="610" y2="88" stroke="rgba(22,40,68,0.12)" stroke-width="1.5" />
-            <path class="cl-draw" pathLength="100" d="M70,88 L610,88" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
-            <path class="cl-draw" style="--cl-delay:0.85s" pathLength="100" d="M340,104 Q475,146 610,104" fill="none" stroke="rgba(22,40,68,0.4)" stroke-width="1.4" stroke-dasharray="4 4" />
-
-            <g class="cl-stop" style="--st-delay:0.25s">
-              <line x1="70" y1="78" x2="70" y2="98" stroke="#162844" stroke-width="1.8" />
-              <text x="70" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">make</text>
-              <text x="70" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(22,40,68,0.56)">바꾸는 손</text>
-            </g>
-
-            <g class="cl-stop" style="--st-delay:0.58s">
-              <line x1="340" y1="78" x2="340" y2="98" stroke="#162844" stroke-width="1.8" />
-              <text x="340" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">me</text>
-              <text x="340" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(22,40,68,0.56)">목적어</text>
-              <text x="475" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#e53935" text-decoration="line-through">be · to · -ly</text>
-            </g>
-
-            <g class="cl-stop" style="--st-delay:0.95s">
-              <text x="610" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#e53935">happy</text>
-              <text x="610" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e53935">바뀐 상태 (형용사)</text>
-              <text x="475" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="rgba(22,40,68,0.62)">me = happy</text>
-            </g>
-
-            <g class="cl-travel-dot" style="--dx-start:70px; --dx-end:610px;">
-              <circle cx="0" cy="88" r="6" fill="#e53935" />
-              <circle cx="0" cy="88" r="12" fill="none" stroke="#e53935" stroke-width="1.2" opacity="0.4" />
-            </g>
-          </svg>
+          <div class="cd1-stage" id="cd1Stage" data-state="neutral">
+            <div class="cd1-wash" aria-hidden="true"></div>
+            <div class="cd1-row">
+              <span class="cd1-verb">make</span>
+              <div class="cd1-obj-wrap">
+                <span class="cd1-obj-word" id="cd1Obj">me</span>
+                <span class="cd1-state-tag" id="cd1StateTag">중립 상태</span>
+              </div>
+              <svg class="cd1-arrow" viewBox="0 0 36 20" aria-hidden="true">
+                <line x1="2" y1="10" x2="28" y2="10" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+                <polyline points="22,4 30,10 22,16" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="cd1-adj-slot" id="cd1Adj">___</span>
+            </div>
+            <div class="cd-subcontrols" role="group" aria-label="상태 변화 형용사 선택">
+              <button type="button" class="scene-chip-btn" data-cd1-state="happy">happy</button>
+              <button type="button" class="scene-chip-btn" data-cd1-state="calm">calm</button>
+              <button type="button" class="scene-chip-btn" data-cd1-state="angry">angry</button>
+            </div>
+            <div class="cd-footnote">
+              <span class="cd-strike"><del>be</del> · <del>happily (부사)</del></span>
+              <span>중간 연결 없이 목적어의 상태가 바로 변합니다</span>
+            </div>
+          </div>
         `;
 
-      /* 2. Tag attach: a book -> to read + return modifier arc */
+      /* 2. to부정사 형용사적 용법: TAG ATTACH */
       case 2:
         return `
-          <svg class="concept-line-svg is-drawn" id="conceptLineSvg" viewBox="0 0 680 170" role="img" aria-label="명사 뒤에 to부정사 할 일 태그가 붙어 뒤에서 수식하는 선 다이어그램">
-            <line x1="90" y1="84" x2="570" y2="84" stroke="rgba(22,40,68,0.12)" stroke-width="1.5" />
-            <path class="cl-draw" pathLength="100" d="M90,84 L570,84" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
-            <path class="cl-draw" style="--cl-delay:0.85s" pathLength="100" d="M562,102 Q360,152 178,102" fill="none" stroke="#e53935" stroke-width="1.6" stroke-dasharray="4 4" />
+          <div class="cd2-stage" id="cd2Stage">
+            <svg class="concept-svg" viewBox="0 0 760 218" role="img" aria-label="큰 명사 뒤에 종이 태그가 끈으로 묶여 매달리는 다이어그램">
+              <!-- Large noun on left -->
+              <g>
+                <text x="206" y="54" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="1.6" fill="rgba(22,40,68,0.52)">NOUN</text>
+                <text id="cd2NounText" x="206" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#162844">a book</text>
+                <circle cx="348" cy="104" r="6" fill="#f6f3eb" stroke="#162844" stroke-width="2" />
+              </g>
 
-            <g class="cl-stop" style="--st-delay:0.25s">
-              <line x1="170" y1="74" x2="170" y2="94" stroke="#162844" stroke-width="1.8" />
-              <text x="170" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">something</text>
-              <text x="170" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(22,40,68,0.56)">명사 / -thing</text>
-            </g>
+              <!-- Tied string -->
+              <path class="cd2-string" pathLength="100" d="M354,104 C378,94 396,114 422,104" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
 
-            <g class="cl-stop" style="--st-delay:0.6s">
-              <line x1="365" y1="74" x2="365" y2="94" stroke="#162844" stroke-width="1.5" />
-              <text x="365" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="rgba(22,40,68,0.78)">cold</text>
-              <text x="365" y="114" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.52)">형용사 (먼저)</text>
-            </g>
+              <!-- Swinging paper tag -->
+              <g class="cd2-tag-group">
+                <path d="M416,104 L444,64 L668,64 L668,144 L444,144 Z" fill="#f6f3eb" stroke="#162844" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="438" cy="104" r="5.5" fill="#f6f3eb" stroke="#e53935" stroke-width="2" />
+                <text x="556" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="rgba(22,40,68,0.56)">할 일 태그 (~할)</text>
+                <text id="cd2TagText" x="556" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#e53935">to read</text>
+              </g>
 
-            <g class="cl-stop" style="--st-delay:0.95s">
-              <text x="570" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#e53935">to drink</text>
-              <text x="570" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e53935">~할 태그 (맨 뒤)</text>
-              <text x="365" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e53935">← 뒤에서 앞 명사를 수식</text>
-            </g>
-
-            <g class="cl-travel-dot" style="--dx-start:170px; --dx-end:570px;">
-              <circle cx="0" cy="84" r="6" fill="#e53935" />
-              <circle cx="0" cy="84" r="12" fill="none" stroke="#e53935" stroke-width="1.2" opacity="0.4" />
-            </g>
-          </svg>
+              <!-- Return modifier arc -->
+              <path class="cd2-return-arc" pathLength="100" d="M542,154 Q376,204 218,146" fill="none" stroke="#162844" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <polyline class="cd2-meaning" points="228,140 216,146 225,155" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <text class="cd2-meaning" id="cd2Meaning" x="380" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#e53935">← "읽을 책" (명사 뒤에서 수식)</text>
+            </svg>
+            <div class="cd-subcontrols" role="group" aria-label="태그 교체">
+              <button type="button" class="scene-chip-btn is-active" data-cd2-idx="0">a book · to read</button>
+              <button type="button" class="scene-chip-btn" data-cd2-idx="1">water · to drink</button>
+              <button type="button" class="scene-chip-btn" data-cd2-idx="2">something · to eat</button>
+            </div>
+          </div>
         `;
 
-      /* 3. Switch: If + present (switch) -> threshold -> will/can result */
+      /* 3. 조건 if: SWITCH */
       case 3:
         return `
-          <svg class="concept-line-svg is-drawn" id="conceptLineSvg" viewBox="0 0 680 165" role="img" aria-label="조건 스위치 if절이 현재시제로 닫히면 미래 결과 will/can으로 이어지는 선 다이어그램">
-            <line x1="70" y1="88" x2="610" y2="88" stroke="rgba(22,40,68,0.12)" stroke-width="1.5" />
-            <path class="cl-draw" pathLength="100" d="M70,88 L295,88 L335,74 L375,88 L610,88" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <div class="cd3-stage" id="cd3Stage" data-on="false">
+            <div class="cd3-grid">
+              <div class="cd3-cond">
+                <svg class="cd3-cloud-svg" viewBox="0 0 104 74" aria-hidden="true">
+                  <path d="M26,44 C15,44 12,32 20,26 C24,14 42,11 52,19 C61,12 83,16 86,28 C96,30 96,44 84,44 Z" fill="#f6f3eb" stroke="#162844" stroke-width="2" stroke-linejoin="round" />
+                  <g stroke="#162844" stroke-width="2" stroke-linecap="round">
+                    <line class="cd3-drop" x1="30" y1="50" x2="25" y2="62" />
+                    <line class="cd3-drop" x1="48" y1="50" x2="43" y2="62" />
+                    <line class="cd3-drop" x1="66" y1="50" x2="61" y2="62" />
+                    <line class="cd3-drop" x1="82" y1="50" x2="77" y2="62" />
+                  </g>
+                </svg>
+                <span class="cd3-tag">CONDITION · 현재시제</span>
+                <div class="cd3-phrase">If it rains</div>
+                <div class="cd-footnote" style="margin-top:4px;">
+                  <span class="cd-strike"><del>If it will rain</del></span>
+                  <span>if절 안 will 금지</span>
+                </div>
+              </div>
 
-            <g class="cl-stop" style="--st-delay:0.25s">
-              <line x1="70" y1="78" x2="70" y2="98" stroke="#162844" stroke-width="1.8" />
-              <text x="170" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">If + 현재시제</text>
-              <text x="170" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(22,40,68,0.58)">조건 스위치 (<tspan fill="#e53935" text-decoration="line-through">will</tspan> 금지)</text>
-            </g>
+              <div class="cd3-switch-col">
+                <button type="button" class="cd3-toggle-btn" id="cd3ToggleBtn" role="switch" aria-checked="false" aria-label="조건 스위치 켜기 또는 끄기">
+                  <span class="cd3-toggle-knob" aria-hidden="true"></span>
+                </button>
+                <span class="cd3-switch-state" id="cd3SwitchLabel">OFF</span>
+              </div>
 
-            <g class="cl-stop" style="--st-delay:0.65s">
-              <circle cx="335" cy="74" r="3.5" fill="#162844" />
-              <text x="335" y="116" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="rgba(22,40,68,0.5)">, (경계)</text>
-            </g>
-
-            <g class="cl-stop" style="--st-delay:0.95s">
-              <text x="520" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="700" fill="#e53935">will / can + V</text>
-              <text x="520" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e53935">미래 결과 표 발급</text>
-            </g>
-
-            <g class="cl-travel-dot" style="--dx-start:70px; --dx-end:610px;">
-              <circle cx="0" cy="88" r="6" fill="#e53935" />
-              <circle cx="0" cy="88" r="12" fill="none" stroke="#e53935" stroke-width="1.2" opacity="0.4" />
-            </g>
-          </svg>
+              <div class="cd3-result" id="cd3Result">
+                <span class="cd3-tag">RESULT · will / can + V</span>
+                <div class="cd3-result-en">the game <em>will</em> be canceled.</div>
+              </div>
+            </div>
+            <div class="cd-subcontrols">
+              <button type="button" class="scene-chip-btn scene-chip-btn--ko" id="cd3FlipTextBtn">스위치 켜기 / 끄기</button>
+            </div>
+          </div>
         `;
 
-      /* 4. Narrowing: candidates collapse -> The girl -> who/which/that (red lock) -> verb */
+      /* 4. 주격 관계대명사: NARROWING + WHO CANNOT BE REMOVED */
       case 4:
         return `
-          <svg class="concept-line-svg is-drawn" id="conceptLineSvg" viewBox="0 0 680 170" role="img" aria-label="여러 후보에서 선행사 하나로 좁혀져 주격 관계대명사로 동사와 이어지는 선 다이어그램">
-            <g opacity="0.28">
-              <circle cx="54" cy="54" r="3.5" fill="#162844" />
-              <circle cx="54" cy="88" r="3.5" fill="#162844" />
-              <circle cx="54" cy="122" r="3.5" fill="#162844" />
-              <line x1="58" y1="54" x2="156" y2="88" stroke="#162844" stroke-width="1.1" />
-              <line x1="58" y1="122" x2="156" y2="88" stroke="#162844" stroke-width="1.1" />
-            </g>
-            <line x1="156" y1="88" x2="600" y2="88" stroke="rgba(22,40,68,0.12)" stroke-width="1.5" />
-            <path class="cl-draw" pathLength="100" d="M54,88 L600,88" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
-            <path class="cl-draw" style="--cl-delay:0.9s" pathLength="100" d="M168,104 Q384,154 592,104" fill="none" stroke="rgba(22,40,68,0.38)" stroke-width="1.4" stroke-dasharray="4 4" />
+          <div class="cd4-stage" id="cd4Stage">
+            <div class="cd4-figures" id="cd4Figures" aria-label="후보 5명 중 설명에 맞는 1명으로 좁혀지는 그림">
+              <div class="cd4-figure" data-cd4-idx="0">
+                <svg viewBox="0 0 68 68" aria-hidden="true">
+                  <circle cx="34" cy="24" r="11" fill="none" stroke="#162844" stroke-width="2" />
+                  <path d="M21,18 L47,18 L43,10 L25,10 Z" fill="none" stroke="#162844" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M18,56 C18,43 50,43 50,56" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="cd4-fig-name">Ben</span>
+              </div>
+              <div class="cd4-figure" data-cd4-idx="1">
+                <svg viewBox="0 0 68 68" aria-hidden="true">
+                  <circle cx="34" cy="25" r="11" fill="none" stroke="#162844" stroke-width="2" />
+                  <circle cx="29" cy="25" r="3.5" fill="none" stroke="#162844" stroke-width="2" />
+                  <circle cx="39" cy="25" r="3.5" fill="none" stroke="#162844" stroke-width="2" />
+                  <path d="M18,56 C18,43 50,43 50,56" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="cd4-fig-name">Mia</span>
+              </div>
+              <div class="cd4-figure" data-cd4-idx="2" data-target="true">
+                <svg viewBox="0 0 68 68" aria-hidden="true">
+                  <circle class="cd4-target-ring" cx="34" cy="34" r="30" fill="none" stroke="#e53935" stroke-width="2" />
+                  <circle class="cd4-target-ring" cx="34" cy="4" r="3.5" fill="#e53935" />
+                  <circle cx="34" cy="23" r="9.5" fill="none" stroke="#162844" stroke-width="2" />
+                  <path d="M24,33 L44,33 L48,54 L20,54 Z" fill="none" stroke="#162844" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+                <span class="cd4-fig-name">Hana</span>
+              </div>
+              <div class="cd4-figure" data-cd4-idx="3">
+                <svg viewBox="0 0 68 68" aria-hidden="true">
+                  <circle cx="34" cy="25" r="11" fill="none" stroke="#162844" stroke-width="2" />
+                  <path d="M23,19 Q34,9 45,19" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+                  <path d="M18,56 C18,43 50,43 50,56" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="cd4-fig-name">Leo</span>
+              </div>
+              <div class="cd4-figure" data-cd4-idx="4">
+                <svg viewBox="0 0 68 68" aria-hidden="true">
+                  <circle cx="34" cy="25" r="11" fill="none" stroke="#162844" stroke-width="2" />
+                  <path d="M20,39 L48,39" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+                  <path d="M18,56 C18,43 50,43 50,56" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span class="cd4-fig-name">Sam</span>
+              </div>
+            </div>
 
-            <g class="cl-stop" style="--st-delay:0.3s">
-              <line x1="168" y1="78" x2="168" y2="98" stroke="#162844" stroke-width="1.8" />
-              <text x="168" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">The girl</text>
-              <text x="168" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.56)">선행사 (하나로 좁힘)</text>
-            </g>
-
-            <g class="cl-stop" style="--st-delay:0.65s">
-              <text x="384" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="700" fill="#e53935">who / which / that</text>
-              <text x="384" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e53935">주어 자리 (생략 ✗)</text>
-            </g>
-
-            <g class="cl-stop" style="--st-delay:0.95s">
-              <line x1="592" y1="78" x2="592" y2="98" stroke="#162844" stroke-width="1.8" />
-              <text x="592" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#162844">is standing</text>
-              <text x="592" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.56)">동사 직결</text>
-              <text x="384" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.56)">선행사 단·복수에 동사 수 일치</text>
-            </g>
-
-            <g class="cl-travel-dot" style="--dx-start:54px; --dx-end:384px;">
-              <circle cx="0" cy="88" r="6" fill="#e53935" />
-              <circle cx="0" cy="88" r="12" fill="none" stroke="#e53935" stroke-width="1.2" opacity="0.4" />
-            </g>
-          </svg>
+            <div class="cd4-sentence-box">
+              <div class="cd4-sentence">
+                <span>The girl</span>
+                <button type="button" class="cd4-who-btn" id="cd4WhoBtn" aria-pressed="false" aria-label="who를 빼서 문장이 무너지는지 시험하기">who</button>
+                <span class="cd4-crack" aria-hidden="true">✕</span>
+                <span class="cd4-predicate">is standing there</span>
+                <span>is my friend.</span>
+              </div>
+              <p class="cd4-status" id="cd4Status">한 명으로 좁히고, who가 뒤 동사의 주어 자리를 지킵니다.</p>
+              <div class="cd-subcontrols" style="margin-top:4px;">
+                <button type="button" class="scene-chip-btn scene-chip-btn--ko" id="cd4RemoveBtn">who 빼보기 (생략 테스트)</button>
+              </div>
+            </div>
+          </div>
         `;
 
-      /* 5. Timeline to NOW: past(since) =======> NOW (red dot) vs cut-off yesterday */
+      /* 5. 현재완료: TIMELINE (THE ONLY TRUE LINE) */
       case 5:
         return `
-          <svg class="concept-line-svg is-drawn" id="conceptLineSvg" viewBox="0 0 680 175" role="img" aria-label="과거에서 현재 NOW까지 이어지는 현재완료 타임라인과 yesterday 단절 비교">
-            <line x1="80" y1="68" x2="590" y2="68" stroke="rgba(22,40,68,0.12)" stroke-width="1.5" />
-            <path class="cl-draw" pathLength="100" d="M80,68 L590,68" fill="none" stroke="#162844" stroke-width="2.4" stroke-linecap="round" />
+          <div class="cd5-stage" id="cd5Stage">
+            <svg class="concept-svg" viewBox="0 0 760 225" role="img" aria-label="과거에서 NOW까지 이어지는 현재완료 타임라인과 yesterday 단절 X">
+              <!-- Faint guide -->
+              <line x1="110" y1="78" x2="640" y2="78" stroke="rgba(22,40,68,0.14)" stroke-width="2" />
+              <!-- Drawn timeline left & right segments -->
+              <path class="cd5-line-draw" pathLength="100" d="M110,78 L375,78" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+              <path class="cd5-line-draw cd5-line-right" pathLength="100" d="M375,78 L640,78" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
 
-            <g class="cl-stop" style="--st-delay:0.25s">
-              <circle cx="80" cy="68" r="4.5" fill="#162844" />
-              <text x="80" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#162844">2020</text>
-              <text x="80" y="92" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.58)">since + 시작점</text>
-            </g>
+              <!-- Past point -->
+              <circle cx="110" cy="78" r="6" fill="#162844" />
+              <text x="110" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">2020</text>
+              <text x="110" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="rgba(22,40,68,0.62)">since + 시작점</text>
 
-            <g class="cl-stop" style="--st-delay:0.6s">
-              <text x="335" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="rgba(22,40,68,0.62)">for + 기간 (이어지는 선)</text>
-            </g>
+              <!-- Middle duration label -->
+              <text x="375" y="54" text-anchor="middle" font-size="15" font-weight="600" fill="rgba(22,40,68,0.62)">for + 기간 (이어지는 선)</text>
 
-            <g class="cl-stop" style="--st-delay:0.95s">
-              <text x="590" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#e53935">NOW</text>
-              <text x="590" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#e53935">have / has + p.p.</text>
-            </g>
+              <!-- NOW endpoint -->
+              <g class="cd5-now-group">
+                <circle cx="640" cy="78" r="7" fill="#e53935" />
+                <text x="640" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#e53935">NOW</text>
+                <text x="640" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#e53935">have / has + p.p.</text>
+              </g>
 
-            <!-- Quiet lower contrast: simple past cut off -->
-            <g class="cl-stop" style="--st-delay:1.1s" opacity="0.65">
-              <circle cx="150" cy="142" r="4" fill="#e53935" />
-              <line x1="164" y1="142" x2="574" y2="142" stroke="rgba(22,40,68,0.22)" stroke-width="1.3" stroke-dasharray="4 6" />
-              <text x="335" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="#e53935">✂</text>
-              <text x="150" y="164" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#e53935" text-decoration="line-through">yesterday / ago / last</text>
-              <circle cx="590" cy="142" r="4" fill="none" stroke="rgba(22,40,68,0.45)" stroke-width="1.4" />
-              <text x="590" y="164" text-anchor="middle" font-size="10.5" font-weight="600" fill="rgba(22,40,68,0.45)">단절</text>
-            </g>
+              <!-- Traveling dot -->
+              <g class="cd5-travel-dot">
+                <circle cx="0" cy="78" r="6.5" fill="#e53935" />
+                <circle cx="0" cy="78" r="13" fill="none" stroke="#e53935" stroke-width="2" opacity="0.45" />
+              </g>
 
-            <g class="cl-travel-dot" style="--dx-start:80px; --dx-end:590px;">
-              <circle cx="0" cy="68" r="6" fill="#e53935" />
-              <circle cx="0" cy="68" r="12" fill="none" stroke="#e53935" stroke-width="1.2" opacity="0.4" />
-            </g>
-          </svg>
+              <!-- Red X cut overlay when yesterday is tested -->
+              <g class="cd5-cut-overlay">
+                <line x1="358" y1="61" x2="392" y2="95" stroke="#e53935" stroke-width="3" stroke-linecap="round" />
+                <line x1="392" y1="61" x2="358" y2="95" stroke="#e53935" stroke-width="3" stroke-linecap="round" />
+                <text x="375" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#e53935">yesterday ✕ 선 단절 (단순과거 lived)</text>
+              </g>
+
+              <!-- Always-visible compact lower yesterday cut reference -->
+              <g transform="translate(0, 174)">
+                <circle cx="190" cy="0" r="5" fill="#162844" />
+                <line x1="202" y1="0" x2="548" y2="0" stroke="rgba(22,40,68,0.22)" stroke-width="2" stroke-dasharray="5 6" />
+                <line x1="364" y1="-9" x2="386" y2="9" stroke="#e53935" stroke-width="2.4" stroke-linecap="round" />
+                <line x1="386" y1="-9" x2="364" y2="9" stroke="#e53935" stroke-width="2.4" stroke-linecap="round" />
+                <text x="190" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#e53935" text-decoration="line-through">yesterday</text>
+                <text x="375" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="rgba(22,40,68,0.62)">과거 한 점은 선을 끊음</text>
+                <circle cx="560" cy="0" r="5" fill="none" stroke="rgba(22,40,68,0.45)" stroke-width="2" />
+                <text x="560" y="28" text-anchor="middle" font-size="15" font-weight="600" fill="rgba(22,40,68,0.52)">NOW 단절</text>
+              </g>
+            </svg>
+            <div class="cd-subcontrols" role="group" aria-label="타임라인 모드">
+              <button type="button" class="scene-chip-btn scene-chip-btn--ko is-active" data-cd5-mode="connect">이어진 선 (since 2020)</button>
+              <button type="button" class="scene-chip-btn scene-chip-btn--ko" data-cd5-mode="cut">yesterday로 끊기 (✕)</button>
+            </div>
+          </div>
         `;
 
-      /* 6. Two directions: 4형식 (사람->사물) & 3형식 (사물->[to/for/of]->사람) */
+      /* 6. 수여동사: TWO PATHS */
       case 6:
         return `
-          <svg class="concept-line-svg is-drawn" id="conceptLineSvg" viewBox="0 0 680 180" role="img" aria-label="수여동사 4형식과 3형식 두 방향 전환 선 다이어그램">
-            <!-- Top path: 4형식 -->
-            <g opacity="0.58">
-              <path class="cl-draw" pathLength="100" d="M80,52 L590,52" fill="none" stroke="#162844" stroke-width="1.5" stroke-dasharray="5 4" />
-              <text x="80" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="rgba(22,40,68,0.6)">4형식</text>
-              <text x="275" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#162844">사람 (me)</text>
-              <text x="490" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#162844">사물 (a book)</text>
-            </g>
+          <div class="cd6-stage" id="cd6Stage" data-route="4">
+            <svg class="concept-svg" viewBox="0 0 760 242" role="img" aria-label="수여동사 선물이 두 경로로 이동하는 공간 다이어그램">
+              <!-- Route 4: Giver -> Person -> Thing -->
+              <path class="cd6-path cd6-path-4" d="M160,118 Q325,52 465,64" stroke-linecap="round" />
+              <path class="cd6-path cd6-path-4" d="M510,96 L510,148" stroke-linecap="round" />
 
-            <!-- Main path: 3형식 with preposition bridge -->
-            <line x1="80" y1="122" x2="590" y2="122" stroke="rgba(22,40,68,0.12)" stroke-width="1.5" />
-            <path class="cl-draw" pathLength="100" d="M80,122 L590,122" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+              <!-- Route 3: Giver -> Thing -> [to/for] -> Person -->
+              <path class="cd6-path cd6-path-3" d="M160,126 Q325,192 465,180" stroke-linecap="round" />
+              <path class="cd6-path cd6-path-3" d="M556,178 Q656,158 656,122 Q656,86 556,66" stroke-dasharray="5 5" stroke-linecap="round" />
 
-            <g class="cl-stop" style="--st-delay:0.25s">
-              <line x1="80" y1="112" x2="80" y2="132" stroke="#162844" stroke-width="1.8" />
-              <text x="80" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#162844">give</text>
-              <text x="80" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.55)">3형식 전환</text>
-            </g>
+              <!-- Giver Node -->
+              <g>
+                <rect x="44" y="92" width="124" height="58" rx="4" fill="#f6f3eb" stroke="#162844" stroke-width="2" />
+                <text x="106" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="rgba(22,40,68,0.55)">GIVER</text>
+                <text id="cd6GiverWord" x="106" y="137" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">gave</text>
+              </g>
 
-            <g class="cl-stop" style="--st-delay:0.55s">
-              <line x1="255" y1="112" x2="255" y2="132" stroke="#162844" stroke-width="1.8" />
-              <text x="255" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#162844">a book</text>
-              <text x="255" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.55)">사물 먼저</text>
-            </g>
+              <!-- Person Node (top right) -->
+              <g>
+                <rect x="454" y="34" width="112" height="60" rx="4" fill="#f6f3eb" stroke="#162844" stroke-width="2" />
+                <text x="510" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="rgba(22,40,68,0.55)">사람</text>
+                <text x="510" y="80" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="700" fill="#162844">me</text>
+              </g>
 
-            <g class="cl-stop" style="--st-delay:0.85s">
-              <text x="425" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#e53935">to / for / of</text>
-              <text x="425" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#e53935">전치사 다리 (buy·make→for)</text>
-            </g>
+              <!-- Thing Node (bottom right) -->
+              <g>
+                <rect x="454" y="150" width="112" height="60" rx="4" fill="#f6f3eb" stroke="#162844" stroke-width="2" />
+                <text x="510" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="rgba(22,40,68,0.55)">사물</text>
+                <text x="510" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">a book</text>
+              </g>
 
-            <g class="cl-stop" style="--st-delay:1.05s">
-              <line x1="590" y1="112" x2="590" y2="132" stroke="#162844" stroke-width="1.8" />
-              <text x="590" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#162844">me</text>
-              <text x="590" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.55)">사람</text>
-            </g>
+              <!-- Preposition Gate on outer right detour -->
+              <g class="cd6-prep-group" id="cd6PrepGroup">
+                <rect x="622" y="100" width="68" height="42" rx="21" fill="#f6f3eb" stroke="#e53935" stroke-width="2" />
+                <text id="cd6PrepWord" x="656" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#e53935">to</text>
+              </g>
 
-            <g class="cl-travel-dot" style="--dx-start:80px; --dx-end:425px;">
-              <circle cx="0" cy="122" r="6" fill="#e53935" />
-              <circle cx="0" cy="122" r="12" fill="none" stroke="#e53935" stroke-width="1.2" opacity="0.4" />
-            </g>
-          </svg>
+              <!-- Path labels -->
+              <text x="305" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="rgba(22,40,68,0.64)">4형식 · 사람 → 사물</text>
+              <text x="305" y="210" text-anchor="middle" font-size="15" font-weight="600" fill="rgba(22,40,68,0.64)">3형식 · 사물 → 전치사 → 사람</text>
+
+              <!-- Traveling Gift Dot -->
+              <g class="cd6-gift-dot" id="cd6GiftDot" style="transform: translate(106px, 121px);">
+                <circle cx="0" cy="0" r="7" fill="#e53935" />
+                <circle cx="0" cy="0" r="13" fill="none" stroke="#e53935" stroke-width="2" opacity="0.45" />
+              </g>
+            </svg>
+            <div class="cd6-readout" id="cd6Readout">He gave me a book.</div>
+            <div class="cd-subcontrols" role="group" aria-label="수여동사 경로 선택">
+              <button type="button" class="scene-chip-btn scene-chip-btn--ko is-active" data-cd6-route="4">4형식 (사람→사물)</button>
+              <button type="button" class="scene-chip-btn scene-chip-btn--ko" data-cd6-route="3">3형식 (to)</button>
+              <button type="button" class="scene-chip-btn scene-chip-btn--ko" data-cd6-route="for">buy / make (for)</button>
+            </div>
+          </div>
         `;
 
-      /* 7. Force gauge: let -> have -> make -> O + bare V (get exception below) */
+      /* 7. 사역동사: FORCE GAUGE */
       case 7:
         return `
-          <svg class="concept-line-svg is-drawn" id="conceptLineSvg" viewBox="0 0 680 175" role="img" aria-label="사역동사 힘의 세기 let, have, make에서 동사원형으로 직결되는 선 다이어그램">
-            <line x1="70" y1="88" x2="600" y2="88" stroke="rgba(22,40,68,0.12)" stroke-width="1.5" />
-            <path class="cl-draw" pathLength="100" d="M70,88 L600,88" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+          <div class="cd7-stage" id="cd7Stage" data-force="make">
+            <div class="cd7-layout">
+              <div class="cd7-bars-wrap" role="group" aria-label="사역동사 힘의 높이 비교">
+                <button type="button" class="cd7-bar-col" data-cd7-force="let" data-verb="let">
+                  <span class="cd7-bar-tube">
+                    <span class="cd7-bar-fill" style="--fill-h:34%; --fill-delay:0.1s;"></span>
+                  </span>
+                  <span class="cd7-bar-verb">let</span>
+                  <span class="cd7-bar-ko">허락</span>
+                </button>
+                <span class="cd7-lt" aria-hidden="true">&lt;</span>
+                <button type="button" class="cd7-bar-col" data-cd7-force="have" data-verb="have">
+                  <span class="cd7-bar-tube">
+                    <span class="cd7-bar-fill" style="--fill-h:66%; --fill-delay:0.28s;"></span>
+                  </span>
+                  <span class="cd7-bar-verb">have</span>
+                  <span class="cd7-bar-ko">맡김</span>
+                </button>
+                <span class="cd7-lt" aria-hidden="true">&lt;</span>
+                <button type="button" class="cd7-bar-col is-active" data-cd7-force="make" data-verb="make">
+                  <span class="cd7-bar-tube">
+                    <span class="cd7-bar-fill" style="--fill-h:100%; --fill-delay:0.46s;"></span>
+                  </span>
+                  <span class="cd7-bar-verb">make</span>
+                  <span class="cd7-bar-ko">강제</span>
+                </button>
+              </div>
 
-            <g class="cl-stop" style="--st-delay:0.25s">
-              <line x1="90" y1="74" x2="90" y2="88" stroke="#162844" stroke-width="1.6" />
-              <text x="90" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#162844">let</text>
-              <text x="90" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.55)">허락</text>
-            </g>
+              <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true" style="align-self:center;">
+                <line x1="2" y1="12" x2="36" y2="12" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+                <polyline points="28,5 38,12 28,19" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
 
-            <g class="cl-stop" style="--st-delay:0.5s">
-              <line x1="225" y1="62" x2="225" y2="88" stroke="#162844" stroke-width="1.8" />
-              <text x="225" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#162844">have</text>
-              <text x="225" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.55)">맡김</text>
-            </g>
+              <div class="cd7-push-zone">
+                <span class="cd-strike"><del>to</del> 없음 · 동사원형 직결</span>
+                <div class="cd7-push-row">
+                  <span class="cd7-push-obj" id="cd7Obj">us</span>
+                  <span aria-hidden="true">→</span>
+                  <span class="cd7-bare-verb" id="cd7Verb">clean</span>
+                </div>
+              </div>
 
-            <g class="cl-stop" style="--st-delay:0.75s">
-              <line x1="365" y1="48" x2="365" y2="88" stroke="#162844" stroke-width="2.2" />
-              <text x="365" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#162844">make</text>
-              <text x="365" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.55)">강제</text>
-            </g>
-
-            <g class="cl-stop" style="--st-delay:1.0s">
-              <text x="565" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#e53935">O + 동사원형</text>
-              <text x="565" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e53935">to ✗ · -ing ✗</text>
-            </g>
-
-            <g class="cl-stop" style="--st-delay:1.15s">
-              <text x="340" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="rgba(22,40,68,0.6)">예외: <tspan font-family="Georgia, serif" font-weight="700" fill="#162844">get + O + toV</tspan> (get은 to 필수)</text>
-            </g>
-
-            <g class="cl-travel-dot" style="--dx-start:90px; --dx-end:565px;">
-              <circle cx="0" cy="88" r="6" fill="#e53935" />
-              <circle cx="0" cy="88" r="12" fill="none" stroke="#e53935" stroke-width="1.2" opacity="0.4" />
-            </g>
-          </svg>
+              <div class="cd7-exception">
+                <span class="cd7-exc-label">예외 · to 태그 필수</span>
+                <div class="cd7-exc-formula">
+                  <span>get</span>
+                  <span>+ O +</span>
+                  <span class="cd7-to-tag">to</span>
+                  <span>clean</span>
+                </div>
+              </div>
+            </div>
+          </div>
         `;
 
-      /* 8. Burst / camera frame: so -> adj/adv -> breaks thin frame -> that + result */
+      /* 8. so ~ that: GROWTH BURST */
       case 8:
         return `
-          <svg class="concept-line-svg is-drawn" id="conceptLineSvg" viewBox="0 0 680 175" role="img" aria-label="so와 형용사로 과장이 프레임을 깨고 that 결과로 이어지는 선 다이어그램">
-            <!-- Minimal camera/tall-tale frame broken on right -->
-            <path d="M56,42 L352,42 L352,66 M352,110 L352,134 L56,134 L56,42" fill="none" stroke="rgba(22,40,68,0.22)" stroke-width="1.4" />
-            <line x1="80" y1="88" x2="600" y2="88" stroke="rgba(22,40,68,0.12)" stroke-width="1.5" />
-            <path class="cl-draw" pathLength="100" d="M80,88 L600,88" fill="none" stroke="#162844" stroke-width="2" stroke-linecap="round" />
+          <div class="cd8-stage" id="cd8Stage" data-stage="0">
+            <div class="cd8-row">
+              <button type="button" class="cd8-frame-btn" id="cd8FrameBtn" aria-label="형용사 크기를 키워 프레임 터뜨리기">
+                <span class="cd8-word-grow" id="cd8WordGrow">
+                  <span class="cd8-so-prefix" id="cd8SoText">so</span>
+                  <span class="cd8-adj-word" id="cd8AdjText">fast</span>
+                </span>
+                <svg class="cd8-burst-ticks" viewBox="0 0 36 120" aria-hidden="true">
+                  <line x1="4" y1="24" x2="28" y2="10" stroke="#e53935" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="6" y1="60" x2="34" y2="60" stroke="#e53935" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="4" y1="96" x2="28" y2="110" stroke="#e53935" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+              </button>
 
-            <g class="cl-stop" style="--st-delay:0.25s">
-              <line x1="115" y1="78" x2="115" y2="98" stroke="#162844" stroke-width="1.8" />
-              <text x="115" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#162844">so</text>
-              <text x="115" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.55)">과장 (<tspan fill="#e53935" text-decoration="line-through">very</tspan>)</text>
-            </g>
+              <div class="cd8-result-pop" id="cd8ResultPop">
+                <span class="cd8-result-tag">결과 폭발</span>
+                <div class="cd8-result-en"><em>that</em> nobody could catch him.</div>
+              </div>
+            </div>
 
-            <g class="cl-stop" style="--st-delay:0.55s">
-              <line x1="255" y1="78" x2="255" y2="98" stroke="#162844" stroke-width="1.8" />
-              <text x="255" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#162844">형용사 / 부사</text>
-              <text x="255" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="rgba(22,40,68,0.55)">한계까지 부풀림</text>
-            </g>
-
-            <!-- Frame break ticks -->
-            <g class="cl-stop" style="--st-delay:0.8s" stroke="#e53935" stroke-width="1.6" stroke-linecap="round">
-              <line x1="344" y1="68" x2="360" y2="76" />
-              <line x1="344" y1="108" x2="360" y2="100" />
-            </g>
-
-            <g class="cl-stop" style="--st-delay:0.95s">
-              <text x="510" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="700" fill="#e53935">that + 주어 + 동사</text>
-              <text x="510" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e53935">결과 폭발</text>
-            </g>
-
-            <g class="cl-stop" style="--st-delay:1.15s">
-              <text x="340" y="160" text-anchor="middle" font-size="11.5" font-weight="600" fill="rgba(22,40,68,0.58)">명사 덩어리가 오면 → <tspan font-family="Georgia, serif" font-weight="700" fill="#162844">such + a/an + 형용사 + 명사 + that</tspan></text>
-            </g>
-
-            <g class="cl-travel-dot" style="--dx-start:115px; --dx-end:600px;">
-              <circle cx="0" cy="88" r="6" fill="#e53935" />
-              <circle cx="0" cy="88" r="12" fill="none" stroke="#e53935" stroke-width="1.2" opacity="0.4" />
-            </g>
-          </svg>
+            <div class="cd-subcontrols">
+              <button type="button" class="scene-chip-btn scene-chip-btn--ko" id="cd8GrowBtn">더 키우기 ▶</button>
+            </div>
+            <div class="cd-footnote">
+              <span class="cd-strike"><del>very fast that</del></span>
+              <span>명사 덩어리가 오면 → <strong>such + a/an + 형용사 + 명사 + that</strong></span>
+            </div>
+          </div>
         `;
       default:
         return '';
@@ -4941,7 +6041,7 @@
           <tbody>${rows}</tbody>
         </table>
       </div>
-      ${hintText ? `<p style="margin:14px 0 0;font-size:0.82rem;color:var(--ink-soft);font-weight:500;">${hintText}</p>` : ''}
+      ${hintText ? `<p style="margin:14px 0 0;font-size:0.95rem;color:var(--ink-soft);font-weight:500;">${hintText}</p>` : ''}
     `;
   }
 
@@ -5268,13 +6368,345 @@
     }
   }
 
-  /* Replay Step 2 Animated Line Diagram */
+  /* =========================================================
+     8B. STEP 2 CONCEPT-NATIVE DIAGRAM CONTROLLERS
+     ========================================================= */
+  let conceptTimers = [];
+  let cd8Stage = 0;
+
+  function clearConceptTimers() {
+    conceptTimers.forEach((t) => {
+      clearTimeout(t.id);
+      clearInterval(t.id);
+    });
+    conceptTimers = [];
+  }
+
+  function addConceptTimeout(fn, ms) {
+    const id = setTimeout(fn, ms);
+    conceptTimers.push({ id });
+    return id;
+  }
+
+  /* Diagram 1: State Transformation */
+  const CD1_STATES = {
+    neutral: { adj: '___', tag: '중립 상태' },
+    happy:   { adj: 'happy', tag: '행복한 상태로 변화' },
+    calm:    { adj: 'calm', tag: '차분한 상태로 변화' },
+    angry:   { adj: 'angry', tag: '화난 상태로 변화' }
+  };
+
+  function setCd1State(stateKey, playSfx) {
+    const stage = document.getElementById('cd1Stage');
+    const adjEl = document.getElementById('cd1Adj');
+    const tagEl = document.getElementById('cd1StateTag');
+    if (!stage || !adjEl || !tagEl) return;
+    const cfg = CD1_STATES[stateKey] || CD1_STATES.neutral;
+    stage.dataset.state = stateKey;
+    document.querySelectorAll('[data-cd1-state]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.cd1State === stateKey);
+    });
+    if (shouldReduceMotion()) {
+      adjEl.textContent = cfg.adj;
+      tagEl.textContent = cfg.tag;
+    } else {
+      adjEl.classList.add('is-swapping');
+      addConceptTimeout(() => {
+        if (!document.getElementById('cd1Adj')) return;
+        adjEl.textContent = cfg.adj;
+        tagEl.textContent = cfg.tag;
+        adjEl.classList.remove('is-swapping');
+      }, 150);
+    }
+    if (playSfx) SFX.play('flip', true);
+  }
+
+  /* Diagram 2: Tag Attach */
+  const CD2_PAIRS = [
+    { noun: 'a book', tag: 'to read', meaning: '← "읽을 책" (명사 뒤에서 수식)' },
+    { noun: 'water', tag: 'to drink', meaning: '← "마실 물" (명사 뒤에서 수식)' },
+    { noun: 'something', tag: 'to eat', meaning: '← "먹을 것" (-thing 뒤에서 수식)' }
+  ];
+
+  function playCd2Tag(idx, playSfx) {
+    const stage = document.getElementById('cd2Stage');
+    const nounEl = document.getElementById('cd2NounText');
+    const tagEl = document.getElementById('cd2TagText');
+    const meanEl = document.getElementById('cd2Meaning');
+    if (!stage || !nounEl || !tagEl || !meanEl) return;
+    const item = CD2_PAIRS[idx] || CD2_PAIRS[0];
+    nounEl.textContent = item.noun;
+    tagEl.textContent = item.tag;
+    meanEl.textContent = item.meaning;
+    document.querySelectorAll('[data-cd2-idx]').forEach((b) => {
+      b.classList.toggle('is-active', Number(b.dataset.cd2Idx) === idx);
+    });
+    stage.classList.remove('is-playing');
+    void stage.offsetWidth;
+    stage.classList.add('is-playing');
+    if (playSfx) SFX.play('flip', true);
+  }
+
+  /* Diagram 3: Condition Switch */
+  function setCd3Switch(isOn, playSfx) {
+    const stage = document.getElementById('cd3Stage');
+    const btn = document.getElementById('cd3ToggleBtn');
+    const lbl = document.getElementById('cd3SwitchLabel');
+    if (!stage || !btn || !lbl) return;
+    stage.dataset.on = String(Boolean(isOn));
+    btn.setAttribute('aria-checked', String(Boolean(isOn)));
+    lbl.textContent = isOn ? 'ON' : 'OFF';
+    if (playSfx) SFX.play(isOn ? 'flip' : 'click', true);
+  }
+
+  /* Diagram 4: Narrowing + Who Subject Lock */
+  function setCd4Broken(isBroken, playSfx) {
+    const stage = document.getElementById('cd4Stage');
+    const whoBtn = document.getElementById('cd4WhoBtn');
+    const removeBtn = document.getElementById('cd4RemoveBtn');
+    const status = document.getElementById('cd4Status');
+    if (!stage || !whoBtn || !removeBtn || !status) return;
+    stage.classList.toggle('is-broken', isBroken);
+    whoBtn.setAttribute('aria-pressed', String(isBroken));
+    removeBtn.textContent = isBroken ? 'who 되돌리기' : 'who 빼보기 (생략 테스트)';
+    status.textContent = isBroken
+      ? '주어 대타(who)가 사라져 뒤 동사가 무너집니다 — 생략 불가!'
+      : '한 명으로 좁히고, who가 뒤 동사의 주어 자리를 지킵니다.';
+    if (playSfx) SFX.play(isBroken ? 'wrong' : 'reveal', true);
+  }
+
+  function playCd4Narrowing(playSfx) {
+    const figs = Array.from(document.querySelectorAll('#cd4Figures .cd4-figure'));
+    if (!figs.length) return;
+    setCd4Broken(false, false);
+    figs.forEach((f) => f.classList.remove('is-dim', 'is-target'));
+    const order = [0, 4, 3, 1];
+    if (shouldReduceMotion()) {
+      order.forEach((i) => figs[i].classList.add('is-dim'));
+      figs[2].classList.add('is-target');
+      return;
+    }
+    order.forEach((figIdx, step) => {
+      addConceptTimeout(() => {
+        if (!figs[figIdx]) return;
+        figs[figIdx].classList.add('is-dim');
+        if (playSfx && (step === 0 || step === 3)) SFX.play('flip');
+      }, 320 + step * 260);
+    });
+    addConceptTimeout(() => {
+      if (figs[2]) figs[2].classList.add('is-target');
+    }, 320 + order.length * 260 + 120);
+  }
+
+  /* Diagram 5: Timeline (only true line) */
+  function setCd5Timeline(mode, playSfx) {
+    const stage = document.getElementById('cd5Stage');
+    if (!stage) return;
+    const isCut = mode === 'cut';
+    document.querySelectorAll('[data-cd5-mode]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.cd5Mode === mode);
+    });
+    if (isCut) {
+      stage.classList.add('is-playing', 'is-cut');
+      if (playSfx) SFX.play('wrong', true);
+    } else {
+      stage.classList.remove('is-cut', 'is-playing');
+      void stage.offsetWidth;
+      stage.classList.add('is-playing');
+      if (playSfx) SFX.play('flip', true);
+    }
+  }
+
+  /* Diagram 6: Two Paths */
+  function runCd6Route(route, playSfx, autoChain) {
+    const stage = document.getElementById('cd6Stage');
+    const dot = document.getElementById('cd6GiftDot');
+    const giverEl = document.getElementById('cd6GiverWord');
+    const prepEl = document.getElementById('cd6PrepWord');
+    const readout = document.getElementById('cd6Readout');
+    if (!stage || !dot || !giverEl || !prepEl || !readout) return;
+
+    stage.dataset.route = route;
+    document.querySelectorAll('[data-cd6-route]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.cd6Route === route);
+    });
+
+    if (route === '4') {
+      giverEl.textContent = 'gave';
+      prepEl.textContent = 'to';
+      readout.innerHTML = 'He gave <em>me</em> a book. (4형식: 사람 → 사물)';
+      dot.style.transform = 'translate(106px, 121px)';
+      if (shouldReduceMotion()) {
+        dot.style.transform = 'translate(510px, 180px)';
+        return;
+      }
+      addConceptTimeout(() => {
+        dot.style.transform = 'translate(510px, 64px)';
+        if (playSfx) SFX.play('flip');
+      }, 220);
+      addConceptTimeout(() => {
+        dot.style.transform = 'translate(510px, 180px)';
+      }, 920);
+      if (autoChain) {
+        addConceptTimeout(() => {
+          runCd6Route('3', false, false);
+        }, 2150);
+      }
+    } else if (route === '3') {
+      giverEl.textContent = 'gave';
+      prepEl.textContent = 'to';
+      readout.innerHTML = 'He gave a book <em>to</em> me. (3형식: 사물 → to → 사람)';
+      dot.style.transform = 'translate(106px, 121px)';
+      if (shouldReduceMotion()) {
+        dot.style.transform = 'translate(510px, 64px)';
+        return;
+      }
+      addConceptTimeout(() => {
+        dot.style.transform = 'translate(510px, 180px)';
+      }, 220);
+      addConceptTimeout(() => {
+        dot.style.transform = 'translate(656px, 121px)';
+        if (playSfx) SFX.play('flip');
+      }, 880);
+      addConceptTimeout(() => {
+        dot.style.transform = 'translate(510px, 64px)';
+      }, 1520);
+    } else {
+      giverEl.textContent = 'bought';
+      prepEl.textContent = 'for';
+      readout.innerHTML = 'She bought a book <em>for</em> me. (buy / make → for · ask → of)';
+      dot.style.transform = 'translate(106px, 121px)';
+      if (shouldReduceMotion()) {
+        dot.style.transform = 'translate(510px, 64px)';
+        return;
+      }
+      addConceptTimeout(() => {
+        dot.style.transform = 'translate(510px, 180px)';
+      }, 220);
+      addConceptTimeout(() => {
+        dot.style.transform = 'translate(656px, 121px)';
+        if (playSfx) SFX.play('flip');
+      }, 880);
+      addConceptTimeout(() => {
+        dot.style.transform = 'translate(510px, 64px)';
+      }, 1520);
+    }
+  }
+
+  /* Diagram 7: Force Gauge */
+  const CD7_FORCE_MAP = {
+    let:  { obj: 'me', verb: 'sleep' },
+    have: { obj: 'us', verb: 'study' },
+    make: { obj: 'us', verb: 'clean' }
+  };
+
+  function setCd7Force(forceKey, playSfx) {
+    const stage = document.getElementById('cd7Stage');
+    const objEl = document.getElementById('cd7Obj');
+    const verbEl = document.getElementById('cd7Verb');
+    if (!stage || !objEl || !verbEl) return;
+    const cfg = CD7_FORCE_MAP[forceKey] || CD7_FORCE_MAP.make;
+    stage.dataset.force = forceKey;
+    objEl.textContent = cfg.obj;
+    verbEl.textContent = cfg.verb;
+    document.querySelectorAll('[data-cd7-force]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.cd7Force === forceKey);
+    });
+    if (playSfx) SFX.play('flip', true);
+  }
+
+  function playCd7Gauge(playSfx) {
+    const stage = document.getElementById('cd7Stage');
+    if (!stage) return;
+    stage.classList.remove('is-playing');
+    void stage.offsetWidth;
+    stage.classList.add('is-playing');
+    if (shouldReduceMotion()) {
+      setCd7Force('make', false);
+      return;
+    }
+    setCd7Force('let', false);
+    addConceptTimeout(() => setCd7Force('have', false), 520);
+    addConceptTimeout(() => setCd7Force('make', playSfx), 1040);
+  }
+
+  /* Diagram 8: Growth Burst */
+  const CD8_SO_WORDS = ['so', 'SO', 'SOOO', 'SO!!'];
+
+  function setCd8Stage(stageNum, playSfx) {
+    const stage = document.getElementById('cd8Stage');
+    const soEl = document.getElementById('cd8SoText');
+    const btn = document.getElementById('cd8GrowBtn');
+    if (!stage || !soEl) return;
+    cd8Stage = stageNum % 4;
+    stage.dataset.stage = String(cd8Stage);
+    soEl.textContent = CD8_SO_WORDS[cd8Stage];
+    if (btn) {
+      btn.textContent = cd8Stage === 3 ? '↻ 처음 크기로' : `더 키우기 (${cd8Stage + 1}/3) ▶`;
+    }
+    if (playSfx) SFX.play(cd8Stage === 3 ? 'reveal' : 'flip', true);
+  }
+
+  function playCd8Burst(playSfx) {
+    if (shouldReduceMotion()) {
+      setCd8Stage(3, false);
+      return;
+    }
+    setCd8Stage(0, false);
+    addConceptTimeout(() => setCd8Stage(1, false), 420);
+    addConceptTimeout(() => setCd8Stage(2, false), 880);
+    addConceptTimeout(() => setCd8Stage(3, playSfx), 1380);
+  }
+
+  function enterConceptDiagram(topicId, isReplay) {
+    clearConceptTimers();
+    switch (topicId) {
+      case 1:
+        if (shouldReduceMotion()) {
+          setCd1State('happy', false);
+        } else {
+          setCd1State('neutral', false);
+          addConceptTimeout(() => setCd1State('happy', isReplay), 420);
+          addConceptTimeout(() => setCd1State('calm', false), 2050);
+          addConceptTimeout(() => setCd1State('angry', false), 3700);
+          addConceptTimeout(() => setCd1State('happy', false), 5350);
+        }
+        break;
+      case 2:
+        playCd2Tag(0, isReplay);
+        break;
+      case 3:
+        if (shouldReduceMotion()) {
+          setCd3Switch(true, false);
+        } else {
+          setCd3Switch(false, false);
+          addConceptTimeout(() => setCd3Switch(true, isReplay), 460);
+        }
+        break;
+      case 4:
+        playCd4Narrowing(isReplay);
+        break;
+      case 5:
+        setCd5Timeline('connect', isReplay);
+        break;
+      case 6:
+        runCd6Route('4', isReplay, true);
+        break;
+      case 7:
+        playCd7Gauge(isReplay);
+        break;
+      case 8:
+        playCd8Burst(isReplay);
+        break;
+    }
+  }
+
+  /* Replay Step 2 Concept-Native Diagram */
   function replayConceptDiagram() {
-    const svg = document.getElementById('conceptLineSvg');
-    if (!svg) return;
-    svg.classList.remove('is-drawn');
-    void svg.getBoundingClientRect();
-    svg.classList.add('is-drawn');
+    const visual = document.getElementById('conceptVisualStage');
+    if (!visual) return;
+    const tid = Number(visual.dataset.diagramId);
+    if (tid) enterConceptDiagram(tid, true);
   }
 
   /* =========================================================
@@ -5328,6 +6760,7 @@
     const options = opts || {};
     const wasUnit = AppState.mode === 'unit';
     clearSceneTimers();
+    clearConceptTimers();
     AppState.mode = 'picker';
     AppState.unitId = null;
     document.body.classList.add('is-picker');
@@ -5442,7 +6875,7 @@
       </div>
       <div class="example-pager">
         <button type="button" class="text-action-btn" data-ex-step="-1" ${idx === 0 ? 'disabled' : ''}>← 이전 예문</button>
-        <span style="font-family:var(--font-serif);font-size:0.86rem;color:var(--ink-soft);">0${idx + 1} / 0${t.examples.length}${ex.stretch ? ' · 실전 확장' : ''}</span>
+        <span style="font-family:var(--font-serif);font-size:0.95rem;color:var(--ink-soft);">0${idx + 1} / 0${t.examples.length}${ex.stretch ? ' · 실전 확장' : ''}</span>
         <button type="button" class="text-action-btn" data-ex-step="1" ${idx >= t.examples.length - 1 ? 'disabled' : ''}>다음 예문 →</button>
       </div>
     `;
@@ -5508,7 +6941,7 @@
       `;
     }
 
-    /* STEP 2: Core Concept (Ghosted Step 1 + Giant Question + Animated Line Diagram + Sparse Points & Contrast) */
+    /* STEP 2: Core Concept (Ghosted Step 1 + Giant Question + Concept-Native Diagram + Sparse Points & Contrast) */
     if (s === 2) {
       bodyHTML = `
         <div class="concept-scene">
@@ -5519,10 +6952,10 @@
 
           <div class="concept-diagram-wrap">
             <div class="concept-diagram-head">
-              <span class="scene-eyebrow">02 · Line Diagram · ${t.coreImageTitle}</span>
-              <button type="button" class="text-action-btn" id="replayDiagramBtn">↻ 다시 그리기</button>
+              <span class="scene-eyebrow">02 · Core Concept · ${CONCEPT_DIAGRAM_LABELS[t.id] || t.coreImageTitle}</span>
+              <button type="button" class="text-action-btn" id="replayDiagramBtn">↻ 다시 보기</button>
             </div>
-            <div class="concept-svg-stage">
+            <div class="concept-visual-stage" id="conceptVisualStage" data-diagram-id="${t.id}">
               ${buildConceptDiagramHTML(t.id)}
             </div>
             <p class="concept-caption">${t.conceptCaption}</p>
@@ -5717,19 +7150,30 @@
 
     if (s === 1) {
       clearSceneTimers();
+      clearConceptTimers();
       if (!shouldReduceMotion() && !(opts && opts.instant)) {
         addSceneTimeout(() => enterScene(t.id, false), 220);
       } else {
         enterScene(t.id, false);
       }
+    } else if (s === 2) {
+      clearSceneTimers();
+      clearConceptTimers();
+      if (!shouldReduceMotion() && !(opts && opts.instant)) {
+        addConceptTimeout(() => enterConceptDiagram(t.id, false), 220);
+      } else {
+        enterConceptDiagram(t.id, false);
+      }
     } else {
       clearSceneTimers();
+      clearConceptTimers();
     }
   }
 
   /* --- Render: Minimal Unit Complete Screen --- */
   function renderUnitComplete(unitId, opts) {
     clearSceneTimers();
+    clearConceptTimers();
     ProgressStore.markDone(unitId);
 
     const u = getUnit(unitId);
@@ -6309,11 +7753,73 @@
         return;
       }
 
-      /* Step 2 Replay Animated Line Diagram */
+      /* Step 2 Concept-Native Diagram Replay & Interactive Controls */
       if (e.target.closest('#replayDiagramBtn')) {
         e.stopPropagation();
         SFX.play('click', true);
         replayConceptDiagram();
+        return;
+      }
+
+      const cd1Btn = e.target.closest('[data-cd1-state]');
+      if (cd1Btn) {
+        e.stopPropagation();
+        clearConceptTimers();
+        setCd1State(cd1Btn.dataset.cd1State, true);
+        return;
+      }
+
+      const cd2Btn = e.target.closest('[data-cd2-idx]');
+      if (cd2Btn) {
+        e.stopPropagation();
+        clearConceptTimers();
+        playCd2Tag(Number(cd2Btn.dataset.cd2Idx), true);
+        return;
+      }
+
+      if (e.target.closest('#cd3ToggleBtn') || e.target.closest('#cd3FlipTextBtn')) {
+        e.stopPropagation();
+        clearConceptTimers();
+        const st3 = document.getElementById('cd3Stage');
+        if (st3) setCd3Switch(st3.dataset.on !== 'true', true);
+        return;
+      }
+
+      if (e.target.closest('#cd4WhoBtn') || e.target.closest('#cd4RemoveBtn')) {
+        e.stopPropagation();
+        const st4 = document.getElementById('cd4Stage');
+        if (st4) setCd4Broken(!st4.classList.contains('is-broken'), true);
+        return;
+      }
+
+      const cd5Btn = e.target.closest('[data-cd5-mode]');
+      if (cd5Btn) {
+        e.stopPropagation();
+        clearConceptTimers();
+        setCd5Timeline(cd5Btn.dataset.cd5Mode, true);
+        return;
+      }
+
+      const cd6Btn = e.target.closest('[data-cd6-route]');
+      if (cd6Btn) {
+        e.stopPropagation();
+        clearConceptTimers();
+        runCd6Route(cd6Btn.dataset.cd6Route, true, false);
+        return;
+      }
+
+      const cd7Btn = e.target.closest('[data-cd7-force]');
+      if (cd7Btn) {
+        e.stopPropagation();
+        clearConceptTimers();
+        setCd7Force(cd7Btn.dataset.cd7Force, true);
+        return;
+      }
+
+      if (e.target.closest('#cd8FrameBtn') || e.target.closest('#cd8GrowBtn')) {
+        e.stopPropagation();
+        clearConceptTimers();
+        setCd8Stage(cd8Stage + 1, true);
         return;
       }
 
