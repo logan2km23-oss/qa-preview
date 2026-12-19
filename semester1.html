@@ -2041,21 +2041,26 @@
     transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
 
-  .quiz-choice:hover:not(:disabled) {
+  .quiz-choice:hover:not(:disabled):not(.is-correct):not(.is-wrong) {
     border-color: var(--ink);
-    background: rgba(22, 40, 68, 0.04);
+    background-color: rgba(22, 40, 68, 0.04);
   }
 
-  .quiz-choice.is-correct {
+  .quiz-choice.is-correct,
+  .quiz-choice.is-correct:hover:not(:disabled) {
     border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
+    background-color: var(--ink);
+    color: #ffffff;
+  }
+
+  .quiz-choice.is-wrong,
+  .quiz-choice.is-wrong:hover:not(:disabled) {
+    border-color: var(--red);
+    background-color: var(--red-faint);
+    color: #b71c1c;
   }
 
   .quiz-choice.is-wrong {
-    border-color: var(--red);
-    color: var(--red);
-    background: var(--red-faint);
     animation: shakeX 0.3s ease;
   }
 

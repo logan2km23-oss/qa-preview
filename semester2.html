@@ -1634,18 +1634,23 @@
 
     .quiz-choice {
       width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
       text-align: left;
       padding: 13px 4px;
       border-bottom: 1px solid var(--ink-line);
+      background-color: transparent;
       font-family: var(--serif);
       font-size: 1.02rem;
       font-weight: 600;
-      color: var(--ink);
+      color: #162844;
+      -webkit-text-fill-color: #162844;
+      opacity: 1;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      transition: color 0.2s ease, padding-left 0.25s var(--ease), border-color 0.2s ease;
+      transition: color 0.2s ease, padding-left 0.25s var(--ease), border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .quiz-choice:hover:not(:disabled) {
@@ -1655,32 +1660,51 @@
 
     .quiz-choice:disabled {
       cursor: default;
+      opacity: 1;
+      background-color: transparent;
+      color: rgba(22, 40, 68, 0.72);
+      -webkit-text-fill-color: rgba(22, 40, 68, 0.72);
     }
 
-    .quiz-choice.is-correct {
-      color: var(--ink);
+    .quiz-choice.is-correct,
+    .quiz-choice.is-correct:disabled {
+      color: #162844;
+      -webkit-text-fill-color: #162844;
+      opacity: 1;
       font-weight: 800;
-      border-bottom-color: var(--ink);
+      background-color: rgba(22, 40, 68, 0.06);
+      padding-left: 10px;
+      padding-right: 10px;
+      border-bottom-color: #162844;
     }
 
     .quiz-choice.is-correct::after {
       content: "✓";
       font-family: var(--sans);
-      color: var(--red);
+      color: #c62828;
+      -webkit-text-fill-color: #c62828;
       font-weight: 800;
     }
 
-    .quiz-choice.is-wrong {
-      color: var(--red);
+    .quiz-choice.is-wrong,
+    .quiz-choice.is-wrong:disabled {
+      color: #c62828;
+      -webkit-text-fill-color: #c62828;
+      opacity: 1;
+      font-weight: 700;
+      background-color: var(--red-soft);
+      padding-left: 10px;
+      padding-right: 10px;
       text-decoration: line-through;
-      text-decoration-color: var(--red);
+      text-decoration-color: #c62828;
       border-bottom-color: var(--red);
     }
 
     .quiz-choice.is-wrong::after {
       content: "✗";
       font-family: var(--sans);
-      color: var(--red);
+      color: #c62828;
+      -webkit-text-fill-color: #c62828;
       font-weight: 800;
       text-decoration: none;
     }
@@ -1700,12 +1724,12 @@
 
     .quiz-feedback.is-right {
       border-left: 2px solid var(--ink);
-      color: var(--ink);
+      color: #162844;
     }
 
     .quiz-feedback.is-wrong {
       border-left: 2px solid var(--red);
-      color: var(--red);
+      color: #c62828;
     }
 
     .quiz-scorebar {
