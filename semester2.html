@@ -36,6 +36,10 @@
       --border: 3px solid var(--ink);
       --border-thin: 2px solid var(--ink);
       --radius: 14px;
+      --glide: cubic-bezier(.35, .05, .2, 1);
+      --spring: cubic-bezier(.3, 1.4, .5, 1);
+      --scene-dur: 1.1s;
+      --hl-dur: 0.7s;
     }
 
     * {
@@ -200,6 +204,292 @@
         transform: translateY(10px);
       }
       to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= 3D Scene Stage & Transitions (v3) ================= */
+    #unitView.view-section {
+      animation: none;
+      position: relative;
+      perspective: 110rem;
+      perspective-origin: 50% 42%;
+      transform-style: preserve-3d;
+    }
+
+    .scene-slide {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .scene-slide.is-current {
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene-slide.is-entering {
+      position: relative;
+      z-index: 10;
+      will-change: transform, opacity;
+    }
+
+    .scene-slide.is-leaving {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 20;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* 1. RISE (Step 1: Culture Scene — new floats up, old recedes up/back) */
+    .scene-slide.tr-rise.dir-fwd.is-leaving {
+      animation: trRiseOutFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-rise.dir-fwd.is-entering {
+      animation: trRiseInFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-rise.dir-rev.is-leaving {
+      animation: trRiseOutRev var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-rise.dir-rev.is-entering {
+      animation: trRiseInRev var(--scene-dur) var(--glide) both;
+    }
+
+    @keyframes trRiseOutFwd {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(0, -14%, -18rem) scale(0.92); }
+    }
+    @keyframes trRiseInFwd {
+      0% { opacity: 0; transform: translate3d(0, 18%, -6rem) scale(0.96); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes trRiseOutRev {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(0, 18%, -10rem) scale(0.94); }
+    }
+    @keyframes trRiseInRev {
+      0% { opacity: 0; transform: translate3d(0, -14%, -16rem) scale(0.92); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* 2. TIP (Step 2: Core Concept — old tips back rotateX, new stands up from front) */
+    .scene-slide.tr-tip {
+      transform-origin: 50% 85%;
+    }
+    .scene-slide.tr-tip.dir-fwd.is-leaving {
+      animation: trTipOutFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-tip.dir-fwd.is-entering {
+      animation: trTipInFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-tip.dir-rev.is-leaving {
+      animation: trTipOutRev var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-tip.dir-rev.is-entering {
+      animation: trTipInRev var(--scene-dur) var(--glide) both;
+    }
+
+    @keyframes trTipOutFwd {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+      100% { opacity: 0; transform: translate3d(0, -6%, -16rem) rotateX(52deg); }
+    }
+    @keyframes trTipInFwd {
+      0% { opacity: 0; transform: translate3d(0, 10%, 6rem) rotateX(-46deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+    }
+    @keyframes trTipOutRev {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+      100% { opacity: 0; transform: translate3d(0, 10%, 6rem) rotateX(-48deg); }
+    }
+    @keyframes trTipInRev {
+      0% { opacity: 0; transform: translate3d(0, -6%, -16rem) rotateX(48deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+    }
+
+    /* 3. NOTE (Step 3: Formula — big sticky-note rises with spring) */
+    .scene-slide.tr-note {
+      transform-origin: 50% 75%;
+    }
+    .scene-slide.tr-note.dir-fwd.is-leaving {
+      animation: trNoteOutFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-note.dir-fwd.is-entering {
+      animation: trNoteInFwd var(--scene-dur) var(--spring) both;
+    }
+    .scene-slide.tr-note.dir-rev.is-leaving {
+      animation: trNoteOutRev var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-note.dir-rev.is-entering {
+      animation: trNoteInRev var(--scene-dur) var(--spring) both;
+    }
+
+    @keyframes trNoteOutFwd {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      72% { opacity: 0; transform: translate3d(0, -9%, -14rem) scale(0.92) rotate(-1.6deg); }
+      100% { opacity: 0; transform: translate3d(0, -11%, -16rem) scale(0.9) rotate(-2deg); }
+    }
+    @keyframes trNoteInFwd {
+      0% { opacity: 0; transform: translate3d(0, 26%, -4rem) rotate(-3.5deg) scale(0.9); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes trNoteOutRev {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate3d(0, 26%, -4rem) rotate(3.5deg) scale(0.9); }
+    }
+    @keyframes trNoteInRev {
+      0% { opacity: 0; transform: translate3d(0, -9%, -14rem) scale(0.92) rotate(1.6deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+
+    /* 4. PAN (Step 4: Examples — camera pans sideways) */
+    .scene-slide.tr-pan.dir-fwd.is-leaving {
+      animation: trPanOutFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-pan.dir-fwd.is-entering {
+      animation: trPanInFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-pan.dir-rev.is-leaving {
+      animation: trPanOutRev var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-pan.dir-rev.is-entering {
+      animation: trPanInRev var(--scene-dur) var(--glide) both;
+    }
+
+    @keyframes trPanOutFwd {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
+      100% { opacity: 0; transform: translate3d(-48%, 0, -10rem) rotateY(12deg); }
+    }
+    @keyframes trPanInFwd {
+      0% { opacity: 0; transform: translate3d(48%, 0, -6rem) rotateY(-10deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
+    }
+    @keyframes trPanOutRev {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
+      100% { opacity: 0; transform: translate3d(48%, 0, -10rem) rotateY(-12deg); }
+    }
+    @keyframes trPanInRev {
+      0% { opacity: 0; transform: translate3d(-48%, 0, -6rem) rotateY(10deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
+    }
+
+    /* 5. DECK (Step 5: Trap Check — top card flies off, next card rises) */
+    .scene-slide.tr-deck {
+      transform-origin: 50% 60%;
+    }
+    .scene-slide.tr-deck.dir-fwd.is-leaving {
+      animation: trDeckOutFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-deck.dir-fwd.is-entering {
+      animation: trDeckInFwd var(--scene-dur) var(--spring) both;
+    }
+    .scene-slide.tr-deck.dir-rev.is-leaving {
+      animation: trDeckOutRev var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-deck.dir-rev.is-entering {
+      animation: trDeckInRev var(--scene-dur) var(--glide) both;
+    }
+
+    @keyframes trDeckOutFwd {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg); }
+      100% { opacity: 0; transform: translate3d(52%, -14%, 12rem) rotateZ(12deg) rotateY(-16deg); }
+    }
+    @keyframes trDeckInFwd {
+      0% { opacity: 0; transform: translate3d(0, 6%, -14rem) scale(0.91); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes trDeckOutRev {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(0, 8%, -14rem) scale(0.91); }
+    }
+    @keyframes trDeckInRev {
+      0% { opacity: 0; transform: translate3d(52%, -14%, 10rem) rotateZ(12deg) rotateY(-14deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg); }
+    }
+
+    /* 6. PAGE (Unit Complete — page flip rotateY around left edge) */
+    .scene-slide.tr-page {
+      transform-origin: 0% 50%;
+    }
+    .scene-slide.tr-page.dir-fwd.is-leaving {
+      animation: trPageOutFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-page.dir-fwd.is-entering {
+      animation: trPageInFwd var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-page.dir-rev.is-leaving {
+      animation: trPageOutRev var(--scene-dur) var(--glide) both;
+    }
+    .scene-slide.tr-page.dir-rev.is-entering {
+      animation: trPageInRev var(--scene-dur) var(--glide) both;
+    }
+
+    @keyframes trPageOutFwd {
+      0% { opacity: 1; transform: rotateY(0deg) translateZ(0); }
+      76% { opacity: 0.92; transform: rotateY(-82deg) translateZ(1rem); }
+      100% { opacity: 0; transform: rotateY(-102deg) translateZ(1rem); }
+    }
+    @keyframes trPageInFwd {
+      0% { opacity: 0; transform: translate3d(2%, 0, -8rem) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes trPageOutRev {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(2%, 0, -8rem) scale(0.97); }
+    }
+    @keyframes trPageInRev {
+      0% { opacity: 0; transform: rotateY(-95deg) translateZ(1rem); }
+      25% { opacity: 0.95; }
+      100% { opacity: 1; transform: rotateY(0deg) translateZ(0); }
+    }
+
+    /* ================= Highlighter Sweep (v3) ================= */
+    mark,
+    .hl-sweep {
+      color: inherit;
+      background-color: transparent;
+      background-image:
+        linear-gradient(180deg, transparent 8%, rgba(242, 201, 76, 0.62) 8%, rgba(242, 201, 76, 0.62) 86%, var(--red) 86%, var(--red) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 92%;
+      background-size: 0% 88%;
+      padding: 0 4px 2px;
+      border-radius: 3px;
+      text-decoration: none;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-size var(--hl-dur) var(--glide) 0.45s;
+    }
+
+    .scene-slide.is-painted mark,
+    .scene-slide.is-painted .hl-sweep {
+      background-size: 100% 88%;
+    }
+
+    /* ================= Word-by-Word Rise (v3) ================= */
+    .w-rise {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.55em);
+      will-change: transform, opacity;
+    }
+
+    .scene-slide.is-painted .w-rise {
+      animation: wordRiseIn 0.56s var(--glide) calc(var(--w-base, 0.18s) + var(--wi, 0) * 42ms) both;
+    }
+
+    @keyframes wordRiseIn {
+      0% {
+        opacity: 0;
+        transform: translateY(0.55em);
+      }
+      100% {
         opacity: 1;
         transform: translateY(0);
       }
@@ -666,10 +956,21 @@
 
     .core-image-headline .metaphor-hl {
       color: var(--yellow);
-      text-decoration: underline;
-      text-decoration-color: var(--red);
-      text-decoration-thickness: 3px;
-      text-underline-offset: 5px;
+      text-decoration: none;
+      background-image:
+        linear-gradient(180deg, transparent 10%, rgba(242, 201, 76, 0.26) 10%, rgba(242, 201, 76, 0.26) 86%, var(--yellow) 86%, var(--yellow) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 95%;
+      background-size: 0% 92%;
+      padding: 0 6px 3px;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-size var(--hl-dur) var(--glide) 0.48s;
+    }
+
+    .scene-slide.is-painted .core-image-headline .metaphor-hl {
+      background-size: 100% 92%;
     }
 
     .core-image-desc {
@@ -968,9 +1269,29 @@
 
     .concept-body strong {
       color: var(--ink);
-      background: var(--yellow-soft);
-      padding: 1px 4px;
+      background-color: transparent;
+      background-image:
+        linear-gradient(180deg, transparent 10%, rgba(242, 201, 76, 0.62) 10%, rgba(242, 201, 76, 0.62) 88%, var(--yellow) 88%, var(--yellow) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 92%;
+      background-size: 0% 88%;
+      padding: 1px 4px 2px;
       border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-size var(--hl-dur) var(--glide) 0.46s;
+    }
+
+    .concept-body strong:nth-of-type(2) {
+      transition-delay: 0.62s;
+    }
+
+    .concept-body strong:nth-of-type(3) {
+      transition-delay: 0.78s;
+    }
+
+    .scene-slide.is-painted .concept-body strong {
+      background-size: 100% 88%;
     }
 
     .diagram-box {
@@ -1051,9 +1372,21 @@
 
     .contrast-ex .hl {
       color: var(--red);
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 3px;
+      text-decoration: none;
+      background-image:
+        linear-gradient(180deg, transparent 10%, rgba(242, 201, 76, 0.62) 10%, rgba(242, 201, 76, 0.62) 86%, var(--red) 86%, var(--red) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 92%;
+      background-size: 0% 88%;
+      padding: 0 4px 2px;
+      border-radius: 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-size var(--hl-dur) var(--glide) 0.52s;
+    }
+
+    .scene-slide.is-painted .contrast-ex .hl {
+      background-size: 100% 88%;
     }
 
     .contrast-meaning {
@@ -1175,13 +1508,12 @@
     }
 
     .formula-piece.is-just-revealed {
-      animation: piecePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: piecePop 0.44s var(--spring);
     }
 
     @keyframes piecePop {
-      0% { transform: scale(0.9); opacity: 0.4; }
-      65% { transform: scale(1.04); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+      0% { transform: scale(0.86) translateY(8px); opacity: 0.4; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
     }
 
     .piece-role {
@@ -1247,9 +1579,25 @@
 
     .formula-full-bar .hl {
       color: var(--red);
-      text-decoration: underline;
-      text-decoration-thickness: 2.5px;
-      text-underline-offset: 4px;
+      text-decoration: none;
+      background-image:
+        linear-gradient(180deg, transparent 8%, rgba(242, 201, 76, 0.68) 8%, rgba(242, 201, 76, 0.68) 86%, var(--red) 86%, var(--red) 100%);
+      background-repeat: no-repeat;
+      background-position: 0 94%;
+      background-size: 0% 90%;
+      padding: 0 5px 2px;
+      border-radius: 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-size var(--hl-dur) var(--glide) 0.45s;
+    }
+
+    .formula-full-bar .hl:nth-of-type(2) {
+      transition-delay: 0.68s;
+    }
+
+    .scene-slide.is-painted .formula-full-bar .hl {
+      background-size: 100% 90%;
     }
 
     .formula-full-bar .ko-inline {
@@ -1428,41 +1776,81 @@
     }
 
     .blank-btn {
-      display: inline-flex;
+      position: relative;
+      display: inline-grid;
       align-items: center;
-      justify-content: center;
+      justify-items: center;
       min-width: 96px;
-      padding: 2px 13px;
-      margin: 0 3px;
-      border: 2.5px dashed var(--ink);
-      border-radius: 8px;
-      background: var(--yellow-soft);
-      color: var(--ink-soft);
+      max-width: 100%;
+      padding: 0;
+      margin: 0 4px;
+      border: none;
+      background: transparent;
       font-family: var(--serif);
       font-size: 0.95em;
       font-weight: 700;
       vertical-align: baseline;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      perspective: 620px;
+      cursor: pointer;
     }
 
-    .blank-btn:hover {
+    .blank-sizer {
+      grid-area: 1 / 1;
+      visibility: hidden;
+      padding: 2px 14px;
+      border: 2.5px solid transparent;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .blank-flipper {
+      grid-area: 1 / 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      transition: transform 0.64s var(--spring);
+      will-change: transform;
+    }
+
+    .blank-btn.is-revealed .blank-flipper {
+      transform: rotateX(180deg);
+    }
+
+    .blank-face {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 13px;
+      border-radius: 8px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      white-space: nowrap;
+    }
+
+    .blank-face--front {
+      border: 2.5px dashed var(--ink);
+      background: var(--yellow-soft);
+      color: var(--ink-soft);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .blank-btn:hover .blank-face--front {
       background: var(--yellow);
       color: var(--ink);
     }
 
-    .blank-btn.is-revealed {
+    .blank-face--back {
       border: 2.5px solid var(--red);
       background: var(--red-soft);
       color: var(--red);
       font-weight: 800;
       box-shadow: 2px 2px 0 var(--red);
-      animation: blankPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes blankPop {
-      0% { transform: scale(0.86); }
-      60% { transform: scale(1.08); }
-      100% { transform: scale(1); }
+      transform: rotateX(180deg);
     }
 
     /* ================= STEP 5: TRAP CHECK ================= */
@@ -2635,12 +3023,281 @@
       }
     }
 
+    /* ================= Bottom-Left Subtle Settings Gear & Panel (v3) ================= */
+    .settings-dock {
+      position: fixed;
+      left: 14px;
+      bottom: 10px;
+      z-index: 95;
+    }
+
+    .settings-gear-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid rgba(22, 40, 68, 0.34);
+      background: rgba(255, 254, 249, 0.8);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0 rgba(22, 40, 68, 0.22);
+      opacity: 0.72;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+
+    .settings-gear-btn:hover,
+    .settings-gear-btn:focus-visible,
+    .settings-gear-btn[aria-expanded="true"] {
+      opacity: 1;
+      border-color: var(--ink);
+      background: var(--paper-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .settings-gear-btn svg {
+      width: 17px;
+      height: 17px;
+      transition: transform 0.35s var(--glide);
+    }
+
+    .settings-gear-btn[aria-expanded="true"] svg {
+      transform: rotate(60deg);
+    }
+
+    .settings-panel {
+      position: absolute;
+      left: 0;
+      bottom: 44px;
+      width: 236px;
+      background: var(--paper-card);
+      border: var(--border-thin);
+      border-radius: 16px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow-md);
+      transform-origin: left bottom;
+      animation: settingsPop 0.26s var(--spring) both;
+    }
+
+    .settings-panel[hidden] {
+      display: none !important;
+    }
+
+    @keyframes settingsPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .settings-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed var(--ink-faint);
+    }
+
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .settings-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: left;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .settings-row:hover:not(:disabled) {
+      background: var(--yellow-soft);
+    }
+
+    .settings-row:active:not(:disabled) {
+      transform: translate(1px, 1px);
+    }
+
+    .settings-row:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .settings-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.8px solid var(--ink);
+      background: var(--paper-warm);
+      color: var(--ink-soft);
+      font-size: 0.74rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .settings-row[aria-pressed="true"] .settings-pill {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .settings-hint {
+      margin-top: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      line-height: 1.38;
+    }
+
+    @media (max-width: 560px) {
+      .settings-dock {
+        left: 10px;
+        bottom: 8px;
+      }
+
+      .settings-gear-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .settings-panel {
+        width: 222px;
+        bottom: 40px;
+      }
+    }
+
+    /* ================= Motion Off (Manual Toggle) & Prefers Reduced Motion ================= */
+    html.motion-off *,
+    html.motion-off *::before,
+    html.motion-off *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.001ms !important;
+      transition-delay: 0ms !important;
+    }
+
+    html.motion-off .scene-slide.is-entering,
+    html.motion-off .scene-slide.is-leaving {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    html.motion-off .w-rise {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    html.motion-off mark,
+    html.motion-off .hl-sweep,
+    html.motion-off .formula-full-bar .hl,
+    html.motion-off .contrast-ex .hl,
+    html.motion-off .concept-body strong {
+      background-size: 100% 88% !important;
+      transition: none !important;
+    }
+
+    html.motion-off .core-image-headline .metaphor-hl {
+      background-size: 100% 92% !important;
+      transition: none !important;
+    }
+
+    html.motion-off .blank-flipper {
+      transition: none !important;
+    }
+
+    html.motion-off .art-card,
+    html.motion-off .art-card.is-playing {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: rotate(var(--art-rot)) !important;
+    }
+
+    html.motion-off .art-card-img,
+    html.motion-off .art-card.is-playing .art-card-img {
+      animation: none !important;
+      transform: scale(1) !important;
+    }
+
+    html.motion-off .s1-door { transform: scaleX(0.22); }
+    html.motion-off .s1-creak-txt { opacity: 0.85; }
+    html.motion-off .s1-ghost { opacity: 1; transform: translate(48px, -4px); }
+    html.motion-off .s1-flash { opacity: 0; }
+    html.motion-off .s1-frame, html.motion-off .s1-tags { opacity: 1; }
+    html.motion-off .s2-card-a { opacity: 1; transform: translateX(18px); }
+    html.motion-off .s2-card-b { opacity: 1; transform: translateX(-18px); }
+    html.motion-off .s2-it-card { opacity: 0; }
+    html.motion-off .s2-bought { transform: translateX(22px); }
+    html.motion-off .s2-yesterday { transform: translateX(-25px); }
+    html.motion-off .s2-bridge, html.motion-off .s2-merged { opacity: 1; }
+    html.motion-off .s3-beam { transform: rotate(-27deg); }
+    html.motion-off .s3-culprit { opacity: 0.32; }
+    html.motion-off .s3-vase-glow, html.motion-off .s3-banner { opacity: 1; }
+    html.motion-off .s4-bubble, html.motion-off .s4-to-arrow, html.motion-off .s4-action { opacity: 1; transform: none; }
+    html.motion-off .s4-signal { opacity: 0; }
+    html.motion-off .s5-left, html.motion-off .s5-right, html.motion-off .s5-divider { opacity: 1; transform: none; }
+    html.motion-off .s6-item-a, html.motion-off .s6-ribbon, html.motion-off .s6-item-b, html.motion-off .s6-guides { opacity: 1; transform: none; }
+    html.motion-off .s7-card-3d { transform: rotateY(180deg); }
+    html.motion-off .s7-flow { opacity: 1; }
+    html.motion-off .s8-prefix, html.motion-off .s8-s-badge, html.motion-off .s8-order-tag { opacity: 1; transform: none; }
+    html.motion-off .s8-tile-does { opacity: 0; }
+    html.motion-off .s8-tile-he { transform: translateX(-68px); }
+    html.motion-off .s8-tile-live { transform: translateX(-68px); }
+
     /* ================= Prefers Reduced Motion ================= */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
         transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+      }
+
+      .scene-slide.is-entering,
+      .scene-slide.is-leaving {
+        animation: none !important;
+        transform: none !important;
+      }
+
+      .w-rise {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+
+      mark,
+      .hl-sweep,
+      .formula-full-bar .hl,
+      .contrast-ex .hl,
+      .concept-body strong {
+        background-size: 100% 88% !important;
+        transition: none !important;
+      }
+
+      .core-image-headline .metaphor-hl {
+        background-size: 100% 92% !important;
+        transition: none !important;
+      }
+
+      .blank-flipper {
+        transition: none !important;
       }
 
       .art-card,
@@ -2791,6 +3448,44 @@
     <button type="button" id="prevBtn" class="nav-btn" aria-label="이전 단계로 이동">← 이전</button>
     <button type="button" id="nextBtn" class="nav-btn nav-btn--next" aria-label="다음 단계로 이동">다음 →</button>
   </nav>
+
+  <!-- Subtle bottom-left Settings Gear & Panel (v3) -->
+  <div class="settings-dock" id="settingsDock">
+    <button
+      type="button"
+      id="settingsGearBtn"
+      class="settings-gear-btn"
+      aria-label="화면 및 모션 설정 열기"
+      aria-expanded="false"
+      aria-controls="settingsPanel"
+      title="설정"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+    <div id="settingsPanel" class="settings-panel" role="region" aria-label="수업 환경 설정" hidden>
+      <div class="settings-title">화면 · 모션 설정</div>
+      <div class="settings-list">
+        <button type="button" id="settingSoundToggle" class="settings-row" aria-pressed="true">
+          <span>효과음</span>
+          <span class="settings-pill" id="settingSoundPill">ON</span>
+        </button>
+        <button type="button" id="settingMotionToggle" class="settings-row" aria-pressed="true">
+          <span>3D 모션</span>
+          <span class="settings-pill" id="settingMotionPill">ON</span>
+        </button>
+        <button type="button" id="settingFullscreenToggle" class="settings-row" aria-pressed="false">
+          <span>전체 화면</span>
+          <span class="settings-pill" id="settingFullscreenPill">OFF</span>
+        </button>
+      </div>
+      <div class="settings-hint" id="settingMotionHint" hidden>
+        시스템 '동작 줄이기'가 켜져 있어 즉시 전환으로 표시됩니다.
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL PANEL: 전체 핵심 정리 · 연습 문제 ==================== -->
   <div class="panel-backdrop" id="panelBackdrop" role="dialog" aria-modal="true" aria-labelledby="panelDialogTitle" aria-hidden="true">
@@ -4339,7 +5034,19 @@
 
       /* ================= State ================= */
       const STEP_LABELS = ["문화 장면", "핵심 개념", "공식 해부", "예문", "함정 체크"];
-      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const MOTION_KEY = "grammar_s2_motion_off";
+      const reducedMotionMql = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      let systemReducedMotion = Boolean(reducedMotionMql && reducedMotionMql.matches);
+      let userMotionOff = false;
+      try {
+        userMotionOff = localStorage.getItem(MOTION_KEY) === "1";
+      } catch (_) {
+        userMotionOff = false;
+      }
+
+      function isMotionOff() {
+        return userMotionOff || systemReducedMotion;
+      }
 
       let completedUnits = new Set();
       try {
@@ -4352,7 +5059,10 @@
       let unitSteps = []; // 11 steps: 5 for point A, 5 for point B, 1 for unit-complete
       let currentUnitStepIdx = 0;
       let sceneFlipTimer = null;
+      let sceneTransitionTimer = null;
+      let sceneTransitionToken = 0;
       let panelOpen = false;
+      let settingsOpen = false;
 
       // Per-topic interactive state (persists while navigating back/forth in session)
       const formulaRevealedCount = {}; // topicId -> number of revealed pieces (starts at 1)
@@ -4413,6 +5123,17 @@
       const prevBtn = document.getElementById("prevBtn");
       const nextBtn = document.getElementById("nextBtn");
 
+      const settingsDock = document.getElementById("settingsDock");
+      const settingsGearBtn = document.getElementById("settingsGearBtn");
+      const settingsPanel = document.getElementById("settingsPanel");
+      const settingSoundToggle = document.getElementById("settingSoundToggle");
+      const settingSoundPill = document.getElementById("settingSoundPill");
+      const settingMotionToggle = document.getElementById("settingMotionToggle");
+      const settingMotionPill = document.getElementById("settingMotionPill");
+      const settingMotionHint = document.getElementById("settingMotionHint");
+      const settingFullscreenToggle = document.getElementById("settingFullscreenToggle");
+      const settingFullscreenPill = document.getElementById("settingFullscreenPill");
+
       const panelBackdrop = document.getElementById("panelBackdrop");
       const panelBody = panelBackdrop.querySelector(".panel-body");
       const closePanelBtn = document.getElementById("closePanelBtn");
@@ -4432,6 +5153,98 @@
           clearTimeout(sceneFlipTimer);
           sceneFlipTimer = null;
         }
+      }
+
+      function clearTransitionTimer() {
+        if (sceneTransitionTimer) {
+          clearTimeout(sceneTransitionTimer);
+          sceneTransitionTimer = null;
+        }
+      }
+
+      function getTransitionForStep(step) {
+        if (!step) return "rise";
+        if (step.kind === "complete") return "page";
+        switch (step.stepNum) {
+          case 1: return "rise";
+          case 2: return "tip";
+          case 3: return "note";
+          case 4: return "pan";
+          case 5: return "deck";
+          default: return "rise";
+        }
+      }
+
+      function stripSlideIds(slideEl) {
+        if (!slideEl) return;
+        slideEl.removeAttribute("id");
+        slideEl.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+        slideEl.querySelectorAll("[data-scene]").forEach((el) => el.removeAttribute("data-scene"));
+        slideEl.querySelectorAll("[data-art-scene]").forEach((el) => el.removeAttribute("data-art-scene"));
+      }
+
+      function wrapWordsInNode(parentEl, state) {
+        const children = Array.from(parentEl.childNodes);
+        children.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const text = node.nodeValue;
+            if (!text || !text.trim()) return;
+            const frag = document.createDocumentFragment();
+            const parts = text.split(/(\s+)/);
+            parts.forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                const span = document.createElement("span");
+                span.className = "w-rise";
+                span.style.setProperty("--wi", String(Math.min(state.idx, 16)));
+                state.idx += 1;
+                span.textContent = part;
+                frag.appendChild(span);
+              }
+            });
+            parentEl.replaceChild(frag, node);
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            if (
+              node.tagName === "BUTTON" ||
+              node.tagName === "SVG" ||
+              node.classList.contains("blank-btn") ||
+              node.classList.contains("trap-pill")
+            ) {
+              return;
+            }
+            wrapWordsInNode(node, state);
+          }
+        });
+      }
+
+      function applyWordRise(slideEl) {
+        if (!slideEl) return;
+        const applyGroup = (selector, baseStart, stepOffset) => {
+          slideEl.querySelectorAll(selector).forEach((el, idx) => {
+            el.style.setProperty("--w-base", `${(baseStart + idx * stepOffset).toFixed(2)}s`);
+            wrapWordsInNode(el, { idx: 0 });
+          });
+        };
+        applyGroup(".topic-heading", 0.12, 0);
+        applyGroup(".core-image-headline", 0.24, 0);
+        applyGroup(".concept-lead", 0.22, 0);
+        applyGroup(".contrast-ex", 0.28, 0.12);
+        applyGroup(".example-en", 0.20, 0.14);
+        applyGroup(".trap-line", 0.22, 0.14);
+        applyGroup(".complete-title", 0.18, 0);
+      }
+
+      function setBlankBtnState(btn, answer, revealed) {
+        if (!btn) return;
+        btn.classList.toggle("is-revealed", revealed);
+        btn.setAttribute("aria-pressed", String(revealed));
+        btn.setAttribute("aria-label", revealed ? `정답: ${answer}` : "정답 확인");
+        const front = btn.querySelector(".blank-face--front");
+        const back = btn.querySelector(".blank-face--back");
+        if (front) front.setAttribute("aria-hidden", String(revealed));
+        if (back) back.setAttribute("aria-hidden", String(!revealed));
       }
 
       function attachImageFallback(container, img) {
@@ -4460,23 +5273,163 @@
         }
       }
 
-      /* ================= Sound Toggle UI ================= */
+      /* ================= Sound, Motion & Fullscreen Controls (Settings Dock) ================= */
       function updateSoundUI() {
         soundToggleBtn.setAttribute("aria-pressed", String(!isMuted));
         soundToggleBtn.classList.toggle("ctrl-btn--muted", isMuted);
         soundToggleText.textContent = isMuted ? "소리 OFF" : "소리 ON";
         soundIconOn.style.display = isMuted ? "none" : "";
         soundIconOff.style.display = isMuted ? "" : "none";
+        if (settingSoundToggle) settingSoundToggle.setAttribute("aria-pressed", String(!isMuted));
+        if (settingSoundPill) settingSoundPill.textContent = isMuted ? "OFF" : "ON";
       }
-      updateSoundUI();
 
-      soundToggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
+      function toggleSound() {
         unlockAudio();
         isMuted = !isMuted;
         try { localStorage.setItem(SOUND_KEY, isMuted ? "1" : "0"); } catch (_) {}
         updateSoundUI();
         if (!isMuted) playSfx("click");
+      }
+
+      function applyMotionUI() {
+        const off = isMotionOff();
+        document.documentElement.classList.toggle("motion-off", off);
+        if (settingMotionToggle) {
+          settingMotionToggle.disabled = systemReducedMotion;
+          settingMotionToggle.setAttribute("aria-pressed", String(!off));
+        }
+        if (settingMotionPill) settingMotionPill.textContent = off ? "OFF" : "ON";
+        if (settingMotionHint) settingMotionHint.hidden = !systemReducedMotion;
+        if (off) {
+          clearTransitionTimer();
+          unitView.querySelectorAll(".scene-slide.is-leaving").forEach((el) => el.remove());
+          const curSlide = unitView.querySelector(".scene-slide.is-current");
+          if (curSlide) {
+            curSlide.className = "scene-slide is-current is-painted";
+          }
+        }
+      }
+
+      function getFullscreenElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+      }
+
+      function isFullscreenSupported() {
+        return Boolean(
+          document.fullscreenEnabled ||
+          document.webkitFullscreenEnabled ||
+          document.documentElement.requestFullscreen ||
+          document.documentElement.webkitRequestFullscreen
+        );
+      }
+
+      function updateFullscreenUI() {
+        if (!settingFullscreenToggle || !settingFullscreenPill) return;
+        const supported = isFullscreenSupported();
+        const isFs = Boolean(getFullscreenElement());
+        settingFullscreenToggle.disabled = !supported;
+        settingFullscreenToggle.setAttribute("aria-pressed", String(isFs));
+        settingFullscreenPill.textContent = !supported ? "미지원" : isFs ? "ON" : "OFF";
+      }
+
+      function toggleFullscreen() {
+        if (!isFullscreenSupported()) return;
+        unlockAudio();
+        playSfx("click");
+        try {
+          if (getFullscreenElement()) {
+            const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exitFn) {
+              const p = exitFn.call(document);
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+          } else {
+            const reqFn = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+            if (reqFn) {
+              const p = reqFn.call(document.documentElement);
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+          }
+        } catch (_) {}
+      }
+
+      function setSettingsOpen(open, restoreFocus = false) {
+        settingsOpen = Boolean(open);
+        if (settingsPanel) settingsPanel.hidden = !settingsOpen;
+        if (settingsGearBtn) {
+          settingsGearBtn.setAttribute("aria-expanded", String(settingsOpen));
+          settingsGearBtn.setAttribute("aria-label", settingsOpen ? "화면 및 모션 설정 닫기" : "화면 및 모션 설정 열기");
+          if (!settingsOpen && restoreFocus) settingsGearBtn.focus();
+        }
+      }
+
+      updateSoundUI();
+      applyMotionUI();
+      updateFullscreenUI();
+
+      if (reducedMotionMql) {
+        const onReducedMotionChange = (e) => {
+          systemReducedMotion = Boolean(e.matches);
+          applyMotionUI();
+        };
+        if (typeof reducedMotionMql.addEventListener === "function") {
+          reducedMotionMql.addEventListener("change", onReducedMotionChange);
+        } else if (typeof reducedMotionMql.addListener === "function") {
+          reducedMotionMql.addListener(onReducedMotionChange);
+        }
+      }
+
+      document.addEventListener("fullscreenchange", updateFullscreenUI);
+      document.addEventListener("webkitfullscreenchange", updateFullscreenUI);
+
+      soundToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleSound();
+      });
+
+      if (settingsDock) {
+        settingsDock.addEventListener("click", (e) => e.stopPropagation());
+      }
+
+      if (settingsGearBtn) {
+        settingsGearBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          unlockAudio();
+          playSfx("click");
+          setSettingsOpen(!settingsOpen);
+        });
+      }
+
+      if (settingSoundToggle) {
+        settingSoundToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleSound();
+        });
+      }
+
+      if (settingMotionToggle) {
+        settingMotionToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          unlockAudio();
+          userMotionOff = !userMotionOff;
+          try { localStorage.setItem(MOTION_KEY, userMotionOff ? "1" : "0"); } catch (_) {}
+          applyMotionUI();
+          playSfx("click");
+        });
+      }
+
+      if (settingFullscreenToggle) {
+        settingFullscreenToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFullscreen();
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (settingsOpen && settingsDock && !settingsDock.contains(e.target)) {
+          setSettingsOpen(false);
+        }
       });
 
       /* ================= Render Unit Picker ================= */
@@ -4574,21 +5527,26 @@
       /* ================= Mode Switching ================= */
       function showPicker(withSound = true) {
         clearFlipTimer();
+        clearTransitionTimer();
+        sceneTransitionToken += 1;
         activeMode = "picker";
         activeUnitId = null;
         pickerView.classList.add("is-active");
         unitView.classList.remove("is-active");
+        unitView.innerHTML = "";
         deckViewport.classList.remove("is-unit-mode");
         backToPickerBtn.classList.add("is-hidden");
         bottomStepLabel.classList.add("is-hidden");
         navControls.classList.add("is-hidden");
         renderPicker();
         if (withSound) playSfx("prev");
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        window.scrollTo({ top: 0, behavior: isMotionOff() ? "auto" : "smooth" });
       }
 
       function openUnit(unitId, startIdx = 0, playStartSound = true) {
         clearFlipTimer();
+        clearTransitionTimer();
+        sceneTransitionToken += 1;
         activeMode = "unit";
         activeUnitId = unitId;
         unitSteps = buildUnitSteps(unitId);
@@ -4596,12 +5554,13 @@
 
         pickerView.classList.remove("is-active");
         unitView.classList.add("is-active");
+        unitView.innerHTML = "";
         deckViewport.classList.add("is-unit-mode");
         backToPickerBtn.classList.remove("is-hidden");
         bottomStepLabel.classList.remove("is-hidden");
         navControls.classList.remove("is-hidden");
 
-        renderCurrentUnitStep();
+        renderCurrentUnitStep("enter", null);
         if (playStartSound) playSfx("start");
       }
 
@@ -4610,9 +5569,10 @@
         const clamped = Math.max(0, Math.min(unitSteps.length - 1, nextIdx));
         if (clamped === currentUnitStepIdx) return;
 
+        const prevStep = unitSteps[currentUnitStepIdx];
         currentUnitStepIdx = clamped;
         const step = unitSteps[currentUnitStepIdx];
-        renderCurrentUnitStep();
+        renderCurrentUnitStep(direction || (clamped > unitSteps.indexOf(prevStep) ? "next" : "prev"), prevStep);
 
         if (step.kind === "complete") {
           playSfx("summary");
@@ -4640,21 +5600,22 @@
       }
 
       /* ================= Trigger Motion Scene (Step 1) ================= */
-      function triggerScene(topicId, withFlipSound) {
+      function triggerScene(topicId, withFlipSound, scopeEl) {
         clearFlipTimer();
-        const artCard = unitView.querySelector(`.art-card[data-art-scene="${topicId}"]`);
+        const scope = scopeEl || unitView.querySelector(".scene-slide.is-current") || unitView;
+        const artCard = scope.querySelector(`.art-card[data-art-scene="${topicId}"]`);
         if (artCard) {
           artCard.classList.remove("is-playing");
           void artCard.offsetWidth;
           artCard.classList.add("is-playing");
         }
-        const stage = unitView.querySelector(`.scene-stage[data-scene="${topicId}"]`);
+        const stage = scope.querySelector(`.scene-stage[data-scene="${topicId}"]`);
         if (!stage) return;
         stage.classList.remove("is-playing");
         void stage.offsetWidth;
         stage.classList.add("is-playing");
 
-        if (withFlipSound && !prefersReducedMotion) {
+        if (withFlipSound && !isMotionOff()) {
           const topic = getTopic(topicId);
           if (topic && topic.flipDelayMs) {
             sceneFlipTimer = setTimeout(() => {
@@ -4672,24 +5633,68 @@
         }
       }
 
-      /* ================= Render Active Step Inside Unit ================= */
-      function renderCurrentUnitStep() {
+      /* ================= Render Active Step Inside Unit (with 3D Stage Transitions) ================= */
+      function renderCurrentUnitStep(direction = "enter", prevStep = null) {
         clearFlipTimer();
+        clearTransitionTimer();
+        const myToken = ++sceneTransitionToken;
+
         const step = unitSteps[currentUnitStepIdx];
         const total = unitSteps.length;
+        const motionOff = isMotionOff();
+
+        // Remove any previously leaving ghost slides immediately on rapid navigation
+        unitView.querySelectorAll(".scene-slide.is-leaving").forEach((el) => el.remove());
+
+        const oldSlide = unitView.querySelector(".scene-slide.is-current");
+        const trType = direction === "prev" && prevStep ? getTransitionForStep(prevStep) : getTransitionForStep(step);
+        const dirCls = direction === "prev" ? "dir-rev" : "dir-fwd";
+
+        if (motionOff) {
+          unitView.innerHTML = "";
+        } else if (oldSlide) {
+          stripSlideIds(oldSlide);
+          oldSlide.setAttribute("aria-hidden", "true");
+          oldSlide.className = `scene-slide is-leaving tr-${trType} ${dirCls}`;
+        }
+
+        const newSlide = document.createElement("div");
+        newSlide.className = motionOff
+          ? "scene-slide is-current is-painted"
+          : `scene-slide is-current is-entering tr-${trType} ${dirCls}`;
+        unitView.appendChild(newSlide);
 
         if (step.kind === "complete") {
           markUnitCompleted(step.unitId);
-          renderUnitComplete(step.unitId);
+          renderUnitComplete(step.unitId, newSlide, false);
         } else {
-          renderTopicStep(step);
+          renderTopicStep(step, newSlide);
+        }
+
+        applyWordRise(newSlide);
+
+        if (!motionOff) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              if (myToken === sceneTransitionToken && newSlide.isConnected) {
+                newSlide.classList.add("is-painted");
+              }
+            });
+          });
+
+          sceneTransitionTimer = setTimeout(() => {
+            if (myToken !== sceneTransitionToken) return;
+            if (oldSlide && oldSlide.parentNode) oldSlide.remove();
+            newSlide.classList.remove("is-entering", `tr-${trType}`, dirCls);
+            sceneTransitionTimer = null;
+          }, 1150);
         }
 
         bottomStepLabel.innerHTML = `<span class="step-num">${currentUnitStepIdx + 1} / ${total}</span> · ${step.label}`;
         prevBtn.disabled = currentUnitStepIdx === 0;
         nextBtn.disabled = currentUnitStepIdx === total - 1;
         updateProgressBar();
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        window.scrollTo({ top: 0, behavior: motionOff ? "auto" : "smooth" });
       }
 
       /* ================= Topic Header (Shared across Steps 1–5) ================= */
@@ -4714,7 +5719,8 @@
         `;
       }
 
-      function renderTopicStep(step) {
+      function renderTopicStep(step, targetSlide) {
+        const slideEl = targetSlide || unitView.querySelector(".scene-slide.is-current") || unitView;
         const topic = getTopic(step.topicId);
         const s = step.stepNum;
         let bodyHtml = "";
@@ -4824,7 +5830,7 @@
             </div>
           `;
         } else if (s === 4) {
-          /* STEP 4: 예문 (Korean first, blank reveal, 3 examples incl. stretch) */
+          /* STEP 4: 예문 (Korean first, paper-flip blank reveal, 3 examples incl. stretch) */
           const itemsHtml = topic.examples.map((ex, idx) => {
             const key = `${topic.id}-${idx}`;
             const isRev = Boolean(exampleRevealed[key]);
@@ -4835,7 +5841,7 @@
                   ${ex.stretch ? '<span class="stretch-badge">실전 확장 ★</span>' : ""}
                 </div>
                 <div class="example-en">
-                  ${ex.before}<button type="button" class="blank-btn${isRev ? " is-revealed" : ""}" data-ex-idx="${idx}" aria-label="${isRev ? "정답: " + ex.answer : "정답 확인"}">${isRev ? ex.answer : "___"}</button>${ex.after}
+                  ${ex.before}<button type="button" class="blank-btn${isRev ? " is-revealed" : ""}" data-ex-idx="${idx}" aria-pressed="${isRev ? "true" : "false"}" aria-label="${isRev ? "정답: " + ex.answer : "정답 확인"}"><span class="blank-sizer" aria-hidden="true">${ex.answer}</span><span class="blank-flipper"><span class="blank-face blank-face--front" aria-hidden="${isRev ? "true" : "false"}">___</span><span class="blank-face blank-face--back" aria-hidden="${isRev ? "false" : "true"}">${ex.answer}</span></span></button>${ex.after}
                 </div>
               </div>
             `;
@@ -4881,10 +5887,10 @@
           `;
         }
 
-        unitView.innerHTML = buildTopicHeaderHtml(topic, s) + bodyHtml;
+        slideEl.innerHTML = buildTopicHeaderHtml(topic, s) + bodyHtml;
 
         // Wire step-pill direct jumps inside the current grammar point
-        unitView.querySelectorAll(".step-pill[data-jump-step]").forEach((pill) => {
+        slideEl.querySelectorAll(".step-pill[data-jump-step]").forEach((pill) => {
           pill.addEventListener("click", (e) => {
             e.stopPropagation();
             unlockAudio();
@@ -4898,27 +5904,27 @@
 
         // Wire per-step interactive behaviors
         if (s === 1) {
-          const stageEl = document.getElementById("activeSceneStage");
+          const stageEl = slideEl.querySelector("#activeSceneStage");
           const tpl = document.getElementById(`tpl-scene-${topic.id}`);
           if (stageEl && tpl) {
             stageEl.appendChild(tpl.content.cloneNode(true));
           }
-          const artCard = unitView.querySelector(".art-card");
+          const artCard = slideEl.querySelector(".art-card");
           if (artCard) attachImageFallback(artCard, artCard.querySelector(".art-card-img"));
-          const replayBtn = document.getElementById("replaySceneBtn");
+          const replayBtn = slideEl.querySelector("#replaySceneBtn");
           if (replayBtn) {
             replayBtn.addEventListener("click", (e) => {
               e.stopPropagation();
               unlockAudio();
               playSfx("click");
-              triggerScene(topic.id, true);
+              triggerScene(topic.id, true, slideEl);
             });
           }
-          triggerScene(topic.id, true);
+          triggerScene(topic.id, true, slideEl);
         } else if (s === 3) {
           renderFormulaPieces(topic, -1);
-          const nextPieceBtn = document.getElementById("nextPieceBtn");
-          const toggleAllBtn = document.getElementById("toggleAllPiecesBtn");
+          const nextPieceBtn = slideEl.querySelector("#nextPieceBtn");
+          const toggleAllBtn = slideEl.querySelector("#toggleAllPiecesBtn");
           const totalPieces = topic.formula.pieces.length;
 
           nextPieceBtn.addEventListener("click", (e) => {
@@ -4951,7 +5957,7 @@
             }
           });
 
-          const sticky = unitView.querySelector(".sticky-note");
+          const sticky = slideEl.querySelector(".sticky-note");
           if (sticky) {
             sticky.addEventListener("click", (e) => {
               e.stopPropagation();
@@ -4968,7 +5974,7 @@
             });
           }
         } else if (s === 4) {
-          unitView.querySelectorAll(".example-item").forEach((item) => {
+          slideEl.querySelectorAll(".example-item").forEach((item) => {
             item.addEventListener("click", (e) => {
               e.stopPropagation();
               unlockAudio();
@@ -4978,24 +5984,15 @@
               exampleRevealed[key] = nextVal;
               const btn = item.querySelector(".blank-btn");
               const ex = topic.examples[idx];
-              if (nextVal) {
-                btn.textContent = ex.answer;
-                btn.classList.add("is-revealed");
-                btn.setAttribute("aria-label", `정답: ${ex.answer}`);
-                playSfx("reveal");
-              } else {
-                btn.textContent = "___";
-                btn.classList.remove("is-revealed");
-                btn.setAttribute("aria-label", "정답 확인");
-                playSfx("click");
-              }
+              setBlankBtnState(btn, ex.answer, nextVal);
+              playSfx(nextVal ? "reveal" : "click");
               const allNow = topic.examples.every((_, i) => Boolean(exampleRevealed[`${topic.id}-${i}`]));
-              const allBtn = document.getElementById("revealAllExamplesBtn");
+              const allBtn = slideEl.querySelector("#revealAllExamplesBtn");
               if (allBtn) allBtn.textContent = allNow ? "빈칸으로 숨기기" : "정답 모두 보기";
             });
           });
 
-          const allBtn = document.getElementById("revealAllExamplesBtn");
+          const allBtn = slideEl.querySelector("#revealAllExamplesBtn");
           if (allBtn) {
             allBtn.addEventListener("click", (e) => {
               e.stopPropagation();
@@ -5003,12 +6000,8 @@
               const anyHidden = topic.examples.some((_, i) => !exampleRevealed[`${topic.id}-${i}`]);
               topic.examples.forEach((ex, i) => {
                 exampleRevealed[`${topic.id}-${i}`] = anyHidden;
-                const btn = unitView.querySelector(`.blank-btn[data-ex-idx="${i}"]`);
-                if (btn) {
-                  btn.textContent = anyHidden ? ex.answer : "___";
-                  btn.classList.toggle("is-revealed", anyHidden);
-                  btn.setAttribute("aria-label", anyHidden ? `정답: ${ex.answer}` : "정답 확인");
-                }
+                const btn = slideEl.querySelector(`.blank-btn[data-ex-idx="${i}"]`);
+                setBlankBtnState(btn, ex.answer, anyHidden);
               });
               allBtn.textContent = anyHidden ? "빈칸으로 숨기기" : "정답 모두 보기";
               playSfx(anyHidden ? "reveal" : "click");
@@ -5016,7 +6009,7 @@
           }
         } else if (s === 5) {
           renderTrapQuiz(topic);
-          const resetTrapBtn = document.getElementById("resetTrapBtn");
+          const resetTrapBtn = slideEl.querySelector("#resetTrapBtn");
           if (resetTrapBtn) {
             resetTrapBtn.addEventListener("click", (e) => {
               e.stopPropagation();
@@ -5158,7 +6151,8 @@
       }
 
       /* ================= Step 11: Unit-Complete Screen ================= */
-      function renderUnitComplete(unitId) {
+      function renderUnitComplete(unitId, targetSlide, isInPlaceRerender = false) {
+        const slideEl = targetSlide || unitView.querySelector(".scene-slide.is-current") || unitView;
         const unitIdx = UNITS.findIndex((u) => u.id === unitId);
         const unit = UNITS[unitIdx];
         const nextUnit = UNITS[unitIdx + 1] || null;
@@ -5169,12 +6163,12 @@
         const score = miniState.filter((x) => x.correct).length;
         const done = miniState.filter((x) => x.answered).length;
 
-        unitView.innerHTML = `
+        slideEl.innerHTML = `
           <div class="complete-card">
             <div class="complete-hero">
               <div>
                 <span class="section-kicker section-kicker--green">✓ UNIT COMPLETE · ${unit.numberLabel}</span>
-                <h2 class="complete-title">${unit.numberLabel} <span>${unit.theme}</span> 완료!</h2>
+                <h2 class="complete-title">${unit.numberLabel} <span class="hl-sweep">${unit.theme}</span> 완료!</h2>
               </div>
               <div class="complete-actions">
                 <button type="button" class="ctrl-btn" id="completeBackTopBtn">← 단원 목록으로</button>
@@ -5301,7 +6295,7 @@
               const isRight = cIdx === q.answer;
               miniState[qIdx] = { answered: true, chosen: cIdx, correct: isRight };
               playSfx(isRight ? "reveal" : "wrong");
-              renderUnitComplete(unitId);
+              renderUnitComplete(unitId, slideEl, true);
             });
 
             choicesEl.appendChild(btn);
@@ -5371,7 +6365,7 @@
             unlockAudio();
             playSfx("click");
             unitMiniQuizState[unitId] = unit.miniQuiz.map(() => ({ answered: false, chosen: -1, correct: false }));
-            renderUnitComplete(unitId);
+            renderUnitComplete(unitId, slideEl, true);
           });
         }
       }
@@ -5589,6 +6583,13 @@
 
       /* ================= Keyboard Navigation ================= */
       document.addEventListener("keydown", (e) => {
+        if (settingsOpen && e.key === "Escape") {
+          e.preventDefault();
+          setSettingsOpen(false, true);
+          playSfx("click");
+          return;
+        }
+
         if (panelOpen) {
           if (e.key === "Escape") {
             e.preventDefault();
@@ -5601,7 +6602,7 @@
         const isInteractiveFocus = tag === "BUTTON" || tag === "A" || tag === "INPUT";
 
         if (e.key.toLowerCase() === "m") {
-          soundToggleBtn.click();
+          toggleSound();
           return;
         }
 

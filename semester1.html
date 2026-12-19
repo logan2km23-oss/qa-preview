@@ -33,6 +33,9 @@
     --radius-hand: 16px 20px 18px 15px / 18px 15px 20px 16px;
     --ease-pop: cubic-bezier(0.22, 1.25, 0.36, 1);
     --ease-smooth: cubic-bezier(0.25, 0.85, 0.35, 1);
+    --dur-scene: 1.1s;
+    --ease-glide: cubic-bezier(0.35, 0.05, 0.2, 1);
+    --ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
   }
 
   * {
@@ -196,7 +199,7 @@
   .bottom-controls {
     position: fixed;
     bottom: max(22px, env(safe-area-inset-bottom, 0px));
-    left: 18px;
+    left: 70px;
     right: 18px;
     display: flex;
     justify-content: space-between;
@@ -258,7 +261,7 @@
     flex-shrink: 0;
   }
 
-  /* ===== Main Stage ===== */
+  /* ===== Main Stage (3D Scene Perspective) ===== */
   .deck {
     position: fixed;
     inset: 0;
@@ -272,6 +275,16 @@
     background-image:
       radial-gradient(rgba(22, 40, 68, 0.065) 1.2px, transparent 1.2px);
     background-size: 24px 24px;
+  }
+
+  .stage-3d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    perspective: 110rem;
+    perspective-origin: 50% 48%;
+    transform-style: preserve-3d;
   }
 
   .stage-view {
@@ -289,10 +302,30 @@
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(rgba(22, 40, 68, 0.065) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    z-index: 2;
+  }
+
+  .stage-view.is-outgoing {
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+    box-shadow: 0 24px 56px rgba(22, 40, 68, 0.22);
+    will-change: transform, opacity;
+  }
+
+  .stage-view.is-incoming {
+    z-index: 2;
+    will-change: transform, opacity;
   }
 
   body.is-picker .stage-view {
-    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 
   .stage-view::after {
@@ -302,12 +335,390 @@
   }
 
   .step-animate {
-    animation: stepFadeIn 0.28s var(--ease-smooth) both;
+    /* Motion handled by 3D stage transitions & word/highlighter choreography */
   }
 
-  @keyframes stepFadeIn {
-    0% { opacity: 0; transform: translateY(12px); }
-    100% { opacity: 1; transform: translateY(0); }
+  /* ===== 3D Scene Transitions (~1.1s, glide & spring) ===== */
+  /* 1) RISE (Step 1 culture scene: new floats up, old recedes up/back) */
+  .stage-view.is-outgoing[data-trans="rise"][data-dir="fwd"] {
+    animation: transRiseOutFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="rise"][data-dir="fwd"] {
+    animation: transRiseInFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-outgoing[data-trans="rise"][data-dir="back"] {
+    animation: transRiseOutBack var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="rise"][data-dir="back"] {
+    animation: transRiseInBack var(--dur-scene) var(--ease-glide) both;
+  }
+
+  @keyframes transRiseOutFwd {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+    72%  { opacity: 0.14; }
+    100% { opacity: 0; transform: translate3d(0, -18vh, -16rem) rotateX(9deg) scale(0.9); }
+  }
+  @keyframes transRiseInFwd {
+    0%   { opacity: 0; transform: translate3d(0, 24vh, -6rem) scale(0.94); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes transRiseOutBack {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+    72%  { opacity: 0.14; }
+    100% { opacity: 0; transform: translate3d(0, 24vh, -8rem) rotateX(-7deg) scale(0.93); }
+  }
+  @keyframes transRiseInBack {
+    0%   { opacity: 0; transform: translate3d(0, -18vh, -14rem) rotateX(6deg) scale(0.91); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+  }
+
+  /* 2) TIP (Step 2 core concept: old tips back rotateX, new stands up from front) */
+  .stage-view[data-trans="tip"] {
+    transform-origin: 50% 88%;
+  }
+  .stage-view.is-outgoing[data-trans="tip"][data-dir="fwd"] {
+    animation: transTipOutFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="tip"][data-dir="fwd"] {
+    animation: transTipInFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-outgoing[data-trans="tip"][data-dir="back"] {
+    animation: transTipOutBack var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="tip"][data-dir="back"] {
+    animation: transTipInBack var(--dur-scene) var(--ease-glide) both;
+  }
+
+  @keyframes transTipOutFwd {
+    0%   { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0); }
+    68%  { opacity: 0.2; }
+    100% { opacity: 0; transform: rotateX(72deg) translate3d(0, -10vh, -14rem); }
+  }
+  @keyframes transTipInFwd {
+    0%   { opacity: 0; transform: rotateX(-60deg) translate3d(0, 12vh, -6rem); }
+    100% { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0); }
+  }
+  @keyframes transTipOutBack {
+    0%   { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0); }
+    68%  { opacity: 0.2; }
+    100% { opacity: 0; transform: rotateX(-64deg) translate3d(0, 12vh, -8rem); }
+  }
+  @keyframes transTipInBack {
+    0%   { opacity: 0; transform: rotateX(68deg) translate3d(0, -10vh, -14rem); }
+    100% { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0); }
+  }
+
+  /* 3) NOTE (Step 3 formula: big sticky-note rises with spring) */
+  .stage-view[data-trans="note"] {
+    transform-origin: 50% 82%;
+  }
+  .stage-view.is-outgoing[data-trans="note"][data-dir="fwd"] {
+    animation: transNoteOutFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="note"][data-dir="fwd"] {
+    animation: transNoteInFwd var(--dur-scene) var(--ease-spring) both;
+  }
+  .stage-view.is-outgoing[data-trans="note"][data-dir="back"] {
+    animation: transNoteOutBack var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="note"][data-dir="back"] {
+    animation: transNoteInBack var(--dur-scene) var(--ease-glide) both;
+  }
+
+  @keyframes transNoteOutFwd {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    58%  { opacity: 0; transform: translate3d(0, -8vh, -14rem) scale(0.91); }
+    100% { opacity: 0; transform: translate3d(0, -10vh, -16rem) scale(0.9); }
+  }
+  @keyframes transNoteInFwd {
+    0%   { opacity: 0; transform: translate3d(0, 36vh, -4rem) rotateZ(-4.5deg) rotateX(14deg) scale(0.88); }
+    24%  { opacity: 1; }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg) scale(1); }
+  }
+  @keyframes transNoteOutBack {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg) scale(1); }
+    72%  { opacity: 0.15; }
+    100% { opacity: 0; transform: translate3d(0, 36vh, 3rem) rotateZ(4.5deg) rotateX(-12deg) scale(0.9); }
+  }
+  @keyframes transNoteInBack {
+    0%   { opacity: 0.12; transform: translate3d(0, -9vh, -14rem) scale(0.91); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  /* 4) PAN (Step 4 examples: camera pans sideways) */
+  .stage-view.is-outgoing[data-trans="pan"][data-dir="fwd"] {
+    animation: transPanOutFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="pan"][data-dir="fwd"] {
+    animation: transPanInFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-outgoing[data-trans="pan"][data-dir="back"] {
+    animation: transPanOutBack var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="pan"][data-dir="back"] {
+    animation: transPanInBack var(--dur-scene) var(--ease-glide) both;
+  }
+
+  @keyframes transPanOutFwd {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
+    76%  { opacity: 0.85; }
+    100% { opacity: 0; transform: translate3d(-104%, 0, -4rem) rotateY(8deg); }
+  }
+  @keyframes transPanInFwd {
+    0%   { opacity: 0.3; transform: translate3d(104%, 0, -4rem) rotateY(-8deg); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
+  }
+  @keyframes transPanOutBack {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
+    76%  { opacity: 0.85; }
+    100% { opacity: 0; transform: translate3d(104%, 0, -4rem) rotateY(-8deg); }
+  }
+  @keyframes transPanInBack {
+    0%   { opacity: 0.3; transform: translate3d(-104%, 0, -4rem) rotateY(8deg); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
+  }
+
+  /* 5) DECK (Step 5 trap check: top card flies off, next card rises) */
+  .stage-view.is-outgoing[data-trans="deck"][data-dir="fwd"] {
+    animation: transDeckOutFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="deck"][data-dir="fwd"] {
+    animation: transDeckInFwd var(--dur-scene) var(--ease-spring) both;
+  }
+  .stage-view.is-outgoing[data-trans="deck"][data-dir="back"] {
+    animation: transDeckOutBack var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="deck"][data-dir="back"] {
+    animation: transDeckInBack var(--dur-scene) var(--ease-spring) both;
+  }
+
+  @keyframes transDeckOutFwd {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg); }
+    68%  { opacity: 0.35; }
+    100% { opacity: 0; transform: translate3d(-76%, -18vh, 10rem) rotateZ(-14deg) rotateY(10deg); }
+  }
+  @keyframes transDeckInFwd {
+    0%   { opacity: 0.2; transform: translate3d(0, 7vh, -16rem) scale(0.9); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes transDeckOutBack {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg); }
+    68%  { opacity: 0.35; }
+    100% { opacity: 0; transform: translate3d(76%, -18vh, 10rem) rotateZ(14deg) rotateY(-10deg); }
+  }
+  @keyframes transDeckInBack {
+    0%   { opacity: 0.2; transform: translate3d(0, 7vh, -16rem) scale(0.9); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  /* 6) PAGE (Unit Complete: page flip rotateY around left edge) */
+  .stage-view[data-trans="page"] {
+    transform-origin: 0% 50%;
+  }
+  .stage-view.is-outgoing[data-trans="page"][data-dir="fwd"] {
+    animation: transPageOutFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="page"][data-dir="fwd"] {
+    animation: transPageInFwd var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-outgoing[data-trans="page"][data-dir="back"] {
+    animation: transPageOutBack var(--dur-scene) var(--ease-glide) both;
+  }
+  .stage-view.is-incoming[data-trans="page"][data-dir="back"] {
+    animation: transPageInBack var(--dur-scene) var(--ease-glide) both;
+  }
+
+  @keyframes transPageOutFwd {
+    0%   { opacity: 1; transform: rotateY(0deg); box-shadow: 0 24px 56px rgba(22, 40, 68, 0.2); }
+    66%  { opacity: 0.92; box-shadow: 24px 24px 64px rgba(22, 40, 68, 0.32); }
+    100% { opacity: 0; transform: rotateY(-104deg); box-shadow: 30px 24px 70px rgba(22, 40, 68, 0.35); }
+  }
+  @keyframes transPageInFwd {
+    0%   { opacity: 0.35; transform: translate3d(0, 0, -5rem) scale(0.975); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes transPageOutBack {
+    0%   { opacity: 1; transform: rotateY(0deg); box-shadow: 0 24px 56px rgba(22, 40, 68, 0.2); }
+    66%  { opacity: 0.92; }
+    100% { opacity: 0; transform: rotateY(104deg); box-shadow: -24px 24px 64px rgba(22, 40, 68, 0.3); }
+  }
+  @keyframes transPageInBack {
+    0%   { opacity: 0.35; transform: translate3d(0, 0, -5rem) scale(0.975); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  /* ===== Highlighter Sweep (left-to-right yellow paint + underline) ===== */
+  .hl-sweep,
+  .contrast-en mark {
+    background-color: transparent;
+    background-image:
+      linear-gradient(to top, rgba(214, 69, 65, 0.62) 0 3px, transparent 3px),
+      linear-gradient(110deg, rgba(242, 201, 76, 0.72) 0%, rgba(242, 201, 76, 0.96) 100%);
+    background-repeat: no-repeat;
+    background-position: 0 100%, 0 86%;
+    background-size: 0% 100%, 0% 78%;
+    padding: 0 5px 2px;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 0.72s var(--ease-glide) var(--hl-delay, 0.44s);
+  }
+
+  .stage-view.is-entered .hl-sweep,
+  .stage-view.is-entered .contrast-en mark {
+    background-size: 100% 100%, 100% 78%;
+  }
+
+  /* ===== Word-by-word Rise ===== */
+  .wr-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 0.52em, 0);
+    transition:
+      opacity 0.44s var(--ease-glide) calc(var(--wr-base, 0.22s) + var(--wi, 0) * 0.045s),
+      transform 0.56s var(--ease-spring) calc(var(--wr-base, 0.22s) + var(--wi, 0) * 0.045s);
+  }
+
+  .stage-view.is-entered .wr-word {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* ===== Subtle Settings Gear Dock (Bottom-Left) ===== */
+  .settings-dock {
+    position: fixed;
+    bottom: max(22px, env(safe-area-inset-bottom, 0px));
+    left: 18px;
+    z-index: 58;
+    display: flex;
+    align-items: center;
+  }
+
+  .settings-gear-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 252, 244, 0.9);
+    color: var(--ink-soft);
+    border: 2px solid rgba(22, 40, 68, 0.45);
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 rgba(22, 40, 68, 0.28);
+    opacity: 0.74;
+    transition: opacity 0.18s ease, transform 0.28s var(--ease-spring), border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .settings-gear-btn svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.42s var(--ease-spring);
+  }
+
+  .settings-gear-btn:hover,
+  .settings-gear-btn:focus-visible,
+  .settings-dock.is-open .settings-gear-btn {
+    opacity: 1;
+    color: var(--ink);
+    background: var(--cream);
+    border-color: var(--ink);
+    box-shadow: var(--shadow-ink-sm);
+  }
+
+  .settings-dock.is-open .settings-gear-btn {
+    background: var(--yellow);
+  }
+
+  .settings-dock.is-open .settings-gear-btn svg {
+    transform: rotate(60deg);
+  }
+
+  .settings-popover {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    width: 224px;
+    padding: 12px;
+    background: var(--cream);
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: var(--shadow-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform-origin: bottom left;
+    transform: translateY(8px) scale(0.92);
+    transition: opacity 0.2s var(--ease-glide), transform 0.28s var(--ease-spring), visibility 0.2s ease;
+  }
+
+  .settings-dock.is-open .settings-popover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .settings-popover__title {
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    padding: 0 2px 4px;
+    border-bottom: 1.5px dashed rgba(22, 40, 68, 0.22);
+  }
+
+  .settings-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 9px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--ink);
+    transition: background-color 0.14s ease, transform 0.14s ease;
+  }
+
+  .settings-row:hover:not(:disabled) {
+    background: var(--yellow-soft);
+    transform: translateY(-1px);
+  }
+
+  .settings-row:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .settings-row__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .settings-pill {
+    display: inline-block;
+    min-width: 40px;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1.8px solid var(--ink);
+    font-size: 0.72rem;
+    font-weight: 900;
+    background: var(--paper-deep);
+    color: var(--ink-soft);
+  }
+
+  .settings-row[aria-pressed="true"] .settings-pill {
+    background: var(--yellow);
+    color: var(--ink);
   }
 
   /* =========================================================
@@ -804,8 +1215,7 @@
 
   .core-image-headline .core-quote {
     color: var(--red);
-    text-decoration: underline wavy rgba(214, 69, 65, 0.45);
-    text-underline-offset: 4px;
+    display: inline;
   }
 
   .core-image-sub {
@@ -1110,10 +1520,7 @@
   }
 
   .contrast-en mark {
-    background: var(--yellow);
     color: var(--ink);
-    padding: 0 4px;
-    border-radius: 4px;
   }
 
   .contrast-note {
@@ -1554,34 +1961,64 @@
   }
 
   .blank-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
+    display: inline-grid;
+    vertical-align: baseline;
     min-width: 82px;
-    padding: 1px 12px;
+    padding: 0;
     margin: 0 3px;
-    background: var(--yellow-soft);
-    color: var(--ink-soft);
-    border: 2.5px dashed var(--ink);
-    border-radius: 8px;
+    background: transparent;
+    border: none;
     font-family: var(--font-serif);
     font-size: inherit;
     font-weight: 700;
     line-height: 1.35;
-    vertical-align: baseline;
-    transition: transform 0.16s var(--ease-pop), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    perspective: 42rem;
   }
 
-  .blank-btn:hover:not(.is-revealed) {
+  .blank-slip {
+    display: inline-grid;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+    transition: transform 0.62s var(--ease-spring);
+  }
+
+  .blank-face {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 12px;
+    border-radius: 8px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    white-space: nowrap;
+  }
+
+  .blank-face--front {
+    background: var(--yellow-soft);
+    color: var(--ink-soft);
+    border: 2.5px dashed var(--ink);
+    box-shadow: 0 2px 0 rgba(22, 40, 68, 0.22);
+    transform: rotateX(0deg);
+    transition: background-color 0.16s ease, transform 0.18s var(--ease-glide);
+  }
+
+  .blank-btn:hover:not(.is-revealed) .blank-face--front {
     background: var(--yellow);
-    transform: translateY(-2px);
+    transform: translateY(-1px) rotateX(12deg);
   }
 
-  .blank-btn.is-revealed {
+  .blank-face--back {
     background: var(--red-soft);
-    border: 2.5px solid var(--red);
     color: var(--red);
-    animation: stampReveal 0.34s var(--ease-pop);
+    border: 2.5px solid var(--red);
+    box-shadow: 0 2px 0 rgba(214, 69, 65, 0.28);
+    transform: rotateX(180deg);
+  }
+
+  .blank-btn.is-revealed .blank-slip {
+    transform: rotateX(180deg);
   }
 
   @keyframes stampReveal {
@@ -2715,10 +3152,30 @@
 
     .bottom-controls {
       bottom: max(12px, env(safe-area-inset-bottom, 0px));
-      left: 10px;
+      left: 56px;
       right: 10px;
       gap: 8px;
       align-items: center;
+    }
+
+    .settings-dock {
+      bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      left: 10px;
+    }
+
+    .settings-gear-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+    }
+
+    .settings-gear-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .settings-popover {
+      width: min(216px, calc(100vw - 24px));
     }
 
     .stage-view {
@@ -2869,13 +3326,67 @@
     }
   }
 
-  /* ===== Reduced Motion Accessibility ===== */
+  /* ===== Reduced Motion Accessibility (OS preference & Settings toggle) ===== */
+  body.is-reduced-motion *,
+  body.is-reduced-motion *::before,
+  body.is-reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body.is-reduced-motion .hl-sweep,
+  body.is-reduced-motion .contrast-en mark {
+    background-size: 100% 100%, 100% 78% !important;
+  }
+
+  body.is-reduced-motion .wr-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body.is-reduced-motion .s2-tag-group,
+  body.is-reduced-motion .s3-ticket,
+  body.is-reduced-motion .s5-now-badge {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body.is-reduced-motion .s2-arrow-path,
+  body.is-reduced-motion .s5-grow-line {
+    stroke-dashoffset: 0 !important;
+  }
+
+  body.is-reduced-motion .s3-rain-drop {
+    opacity: 0.65 !important;
+  }
+
+  body.is-reduced-motion .scene-art-img,
+  body.is-reduced-motion .scene-art-card.is-enter {
+    animation: none !important;
+    will-change: auto !important;
+    transform: none !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
       scroll-behavior: auto !important;
+    }
+
+    .hl-sweep,
+    .contrast-en mark {
+      background-size: 100% 100%, 100% 78% !important;
+    }
+
+    .wr-word {
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     .s2-tag-group,
@@ -2949,7 +3460,9 @@
 
   <!-- Main Stage -->
   <main class="deck" id="deck" aria-label="중2 영어 1학기 문법 모션 수업">
-    <div class="stage-view" id="stageView"></div>
+    <div class="stage-3d" id="stage3d">
+      <div class="stage-view is-active" id="stageView"></div>
+    </div>
   </main>
 
   <!-- Bottom Floating Controls (Visible inside a unit, raised & solid background) -->
@@ -2970,6 +3483,31 @@
       </button>
     </nav>
   </footer>
+
+  <!-- Subtle Bottom-Left Settings Gear & Popover -->
+  <div class="settings-dock" id="settingsDock">
+    <button type="button" class="settings-gear-btn" id="settingsToggle" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPopover" aria-label="설정 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+    <div class="settings-popover" id="settingsPopover" role="region" aria-label="화면 및 소리 설정">
+      <div class="settings-popover__title">수업 설정</div>
+      <button type="button" class="settings-row" id="settingSoundToggle" aria-pressed="true">
+        <span class="settings-row__label"><span>🔊</span><span>효과음</span></span>
+        <span class="settings-pill" id="settingSoundState">ON</span>
+      </button>
+      <button type="button" class="settings-row" id="settingMotionToggle" aria-pressed="true">
+        <span class="settings-row__label"><span>✦</span><span>3D 모션</span></span>
+        <span class="settings-pill" id="settingMotionState">ON</span>
+      </button>
+      <button type="button" class="settings-row" id="settingFullscreenToggle" aria-pressed="false">
+        <span class="settings-row__label"><span>⛶</span><span>전체 화면</span></span>
+        <span class="settings-pill" id="settingFullscreenState">OFF</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Overall Summary & 8-Question Practice Modal Panel -->
   <div class="panel-backdrop" id="panelBackdrop" aria-hidden="true">
@@ -2997,6 +3535,7 @@
      1. SOUND SYSTEM (assets/sfx/*.wav, throttled, persisted)
      ========================================================= */
   const SOUND_KEY = 'grammar_s1_sound_enabled';
+  const MOTION_KEY = 'grammar_s1_motion_enabled';
   const COMPLETED_KEY = 'grammar_s1_completed_units';
 
   const SFX_FILES = {
@@ -3054,12 +3593,19 @@
       const iconOn = document.getElementById('soundIconOn');
       const iconOff = document.getElementById('soundIconOff');
       const label = document.getElementById('soundLabel');
-      if (!btn) return;
-      btn.setAttribute('aria-pressed', String(this.enabled));
-      btn.classList.toggle('ui-btn--muted', !this.enabled);
-      iconOn.style.display = this.enabled ? 'block' : 'none';
-      iconOff.style.display = this.enabled ? 'none' : 'block';
-      label.textContent = this.enabled ? '소리 ON' : '소리 OFF';
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(this.enabled));
+        btn.classList.toggle('ui-btn--muted', !this.enabled);
+        iconOn.style.display = this.enabled ? 'block' : 'none';
+        iconOff.style.display = this.enabled ? 'none' : 'block';
+        label.textContent = this.enabled ? '소리 ON' : '소리 OFF';
+      }
+      const setBtn = document.getElementById('settingSoundToggle');
+      const setState = document.getElementById('settingSoundState');
+      if (setBtn && setState) {
+        setBtn.setAttribute('aria-pressed', String(this.enabled));
+        setState.textContent = this.enabled ? 'ON' : 'OFF';
+      }
     },
 
     play(name, forceUnlock) {
@@ -3079,6 +3625,149 @@
         const p = node.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
       } catch (e) { /* ignore autoplay restrictions */ }
+    }
+  };
+
+  /* =========================================================
+     1B. MOTION & FULLSCREEN SETTINGS (persisted, prefers-reduced-motion)
+     ========================================================= */
+  const MotionPrefs = {
+    userPref: null, // null = follow OS prefers-reduced-motion, true = on, false = off
+
+    osReduced() {
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    },
+
+    isEnabled() {
+      return this.userPref !== null ? this.userPref : !this.osReduced();
+    },
+
+    init() {
+      try {
+        const saved = localStorage.getItem(MOTION_KEY);
+        if (saved === 'true') this.userPref = true;
+        else if (saved === 'false') this.userPref = false;
+      } catch (e) { /* storage unavailable */ }
+
+      this.apply();
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const onChange = () => {
+          if (this.userPref === null) this.apply();
+        };
+        if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onChange);
+        else if (typeof mq.addListener === 'function') mq.addListener(onChange);
+      }
+    },
+
+    apply() {
+      const enabled = this.isEnabled();
+      document.body.classList.toggle('is-reduced-motion', !enabled);
+      if (!enabled && typeof cleanupOutgoingStages === 'function') {
+        cleanupOutgoingStages();
+      }
+      this.syncUI();
+    },
+
+    toggle() {
+      this.userPref = !this.isEnabled();
+      try {
+        localStorage.setItem(MOTION_KEY, String(this.userPref));
+      } catch (e) { /* ignore */ }
+      this.apply();
+      SFX.play('click', true);
+    },
+
+    syncUI() {
+      const btn = document.getElementById('settingMotionToggle');
+      const state = document.getElementById('settingMotionState');
+      if (!btn || !state) return;
+      const enabled = this.isEnabled();
+      btn.setAttribute('aria-pressed', String(enabled));
+      state.textContent = enabled ? 'ON' : 'OFF';
+    }
+  };
+
+  const FullscreenCtrl = {
+    isSupported() {
+      const el = document.documentElement;
+      return Boolean(
+        document.fullscreenEnabled ||
+        document.webkitFullscreenEnabled ||
+        (el && (el.requestFullscreen || el.webkitRequestFullscreen))
+      );
+    },
+
+    isActive() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    },
+
+    init() {
+      this.syncUI();
+      document.addEventListener('fullscreenchange', () => this.syncUI());
+      document.addEventListener('webkitfullscreenchange', () => this.syncUI());
+    },
+
+    toggle() {
+      if (!this.isSupported()) return;
+      SFX.play('click', true);
+      try {
+        if (this.isActive()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) {
+            const p = exit.call(document);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        } else {
+          const el = document.documentElement;
+          const req = el.requestFullscreen || el.webkitRequestFullscreen;
+          if (req) {
+            const p = req.call(el);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        }
+      } catch (e) { /* ignore fullscreen rejection */ }
+    },
+
+    syncUI() {
+      const btn = document.getElementById('settingFullscreenToggle');
+      const state = document.getElementById('settingFullscreenState');
+      if (!btn || !state) return;
+      const supported = this.isSupported();
+      const active = this.isActive();
+      btn.disabled = !supported;
+      btn.setAttribute('aria-pressed', String(active));
+      state.textContent = !supported ? '미지원' : (active ? 'ON' : 'OFF');
+    }
+  };
+
+  const SettingsUI = {
+    open: false,
+
+    toggle() {
+      this.setOpen(!this.open);
+    },
+
+    close() {
+      this.setOpen(false);
+    },
+
+    setOpen(next) {
+      if (this.open === next) return;
+      this.open = next;
+      const dock = document.getElementById('settingsDock');
+      const btn = document.getElementById('settingsToggle');
+      if (dock) dock.classList.toggle('is-open', next);
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(next));
+        btn.setAttribute('aria-label', next ? '설정 닫기' : '설정 열기');
+      }
+      if (next) {
+        SFX.syncUI();
+        MotionPrefs.syncUI();
+        FullscreenCtrl.syncUI();
+      }
     }
   };
 
@@ -4553,15 +5242,16 @@
   }
 
   /* =========================================================
-     6. HELPERS & RENDERERS
+     6. HELPERS, 3D STAGE TRANSITIONS & RENDERERS
      ========================================================= */
-  const stageViewEl = document.getElementById('stageView');
+  const stage3dEl = document.getElementById('stage3d');
+  let activeStageEl = document.getElementById('stageView');
+  let stageTransitionTimer = null;
   const panelBodyEl = document.getElementById('panelBody');
   const panelBackdrop = document.getElementById('panelBackdrop');
   const panelToggleBtn = document.getElementById('panelToggle');
 
-  const prefersReducedMotion = () =>
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shouldReduceMotion = () => !MotionPrefs.isEnabled();
 
   function getTopic(id) {
     return TOPICS.find((t) => t.id === id);
@@ -4571,24 +5261,157 @@
     return UNITS.find((u) => u.id === id);
   }
 
+  function getTransitionType(item) {
+    if (!item) return 'rise';
+    if (item.type === 'unit-complete') return 'page';
+    switch (item.step) {
+      case 1: return 'rise';
+      case 2: return 'tip';
+      case 3: return 'note';
+      case 4: return 'pan';
+      case 5: return 'deck';
+      default: return 'rise';
+    }
+  }
+
+  function cleanupOutgoingStages() {
+    if (stageTransitionTimer) {
+      clearTimeout(stageTransitionTimer);
+      stageTransitionTimer = null;
+    }
+    if (stage3dEl) {
+      stage3dEl.querySelectorAll('.stage-view.is-outgoing').forEach((el) => el.remove());
+    }
+    if (activeStageEl) {
+      activeStageEl.classList.remove('is-incoming');
+      activeStageEl.removeAttribute('data-trans');
+      activeStageEl.removeAttribute('data-dir');
+    }
+  }
+
+  function mountStage(html, opts) {
+    const options = opts || {};
+    const reduce = shouldReduceMotion();
+    const isInitial = Boolean(options.initial);
+    const instant = Boolean(options.instant) || reduce || isInitial || !activeStageEl || !activeStageEl.innerHTML.trim();
+
+    cleanupOutgoingStages();
+
+    if (instant) {
+      if (!activeStageEl) {
+        activeStageEl = document.createElement('div');
+        activeStageEl.className = 'stage-view is-active';
+        stage3dEl.appendChild(activeStageEl);
+      }
+      activeStageEl.className = (isInitial && !reduce) ? 'stage-view is-active' : 'stage-view is-active is-entered';
+      activeStageEl.removeAttribute('data-trans');
+      activeStageEl.removeAttribute('data-dir');
+      activeStageEl.innerHTML = html;
+      activeStageEl.scrollTop = 0;
+      bindArtErrorFallbacks(activeStageEl);
+      if (isInitial && !reduce) {
+        const target = activeStageEl;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (activeStageEl === target) target.classList.add('is-entered');
+          });
+        });
+      }
+      return activeStageEl;
+    }
+
+    const trans = options.trans || 'rise';
+    const dir = options.dir || 'fwd';
+
+    /* Outgoing scene stays on top (z-index: 5) while leaving */
+    const outgoing = activeStageEl;
+    outgoing.classList.remove('is-active', 'is-incoming');
+    outgoing.classList.add('is-outgoing');
+    outgoing.dataset.trans = trans;
+    outgoing.dataset.dir = dir;
+    outgoing.setAttribute('aria-hidden', 'true');
+    try { outgoing.inert = true; } catch (e) { /* unsupported */ }
+    outgoing.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+
+    /* Incoming scene enters underneath (z-index: 2) */
+    const incoming = document.createElement('div');
+    incoming.className = 'stage-view is-active is-incoming';
+    incoming.dataset.trans = trans;
+    incoming.dataset.dir = dir;
+    incoming.innerHTML = html;
+    incoming.scrollTop = 0;
+    bindArtErrorFallbacks(incoming);
+
+    stage3dEl.appendChild(incoming);
+    activeStageEl = incoming;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (activeStageEl === incoming) incoming.classList.add('is-entered');
+      });
+    });
+
+    const finishTransition = () => {
+      if (outgoing.parentNode) outgoing.remove();
+      if (activeStageEl === incoming) {
+        incoming.classList.remove('is-incoming');
+        incoming.removeAttribute('data-trans');
+        incoming.removeAttribute('data-dir');
+      }
+      stageTransitionTimer = null;
+    };
+
+    outgoing.addEventListener('animationend', (e) => {
+      if (e.target === outgoing) {
+        if (stageTransitionTimer) clearTimeout(stageTransitionTimer);
+        finishTransition();
+      }
+    }, { once: true });
+
+    stageTransitionTimer = setTimeout(finishTransition, 1220);
+    return incoming;
+  }
+
+  function wrapWords(text, startIdx) {
+    let wi = startIdx || 0;
+    const html = String(text).split(/(\s+)/).map((tok) => {
+      if (!tok || /^\s+$/.test(tok)) return tok;
+      const span = `<span class="wr-word" style="--wi:${wi}">${tok}</span>`;
+      wi++;
+      return span;
+    }).join('');
+    return { html, nextIdx: wi };
+  }
+
   function renderExampleParts(parts) {
     let out = '';
+    let wi = 0;
+    const wrapChunk = (str) => str.split(/(\s+)/).map((tok) => {
+      if (!tok || /^\s+$/.test(tok)) return tok;
+      const span = `<span class="wr-word" style="--wi:${wi}">${tok}</span>`;
+      wi++;
+      return span;
+    }).join('');
+
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];
       if (typeof p === 'string') {
-        out += p;
+        out += wrapChunk(p);
       } else {
-        const btn = `<button type="button" class="blank-btn" data-answer="${p.blank}" aria-label="빈칸 정답 보기">_____</button>`;
+        const btn = `<button type="button" class="blank-btn" data-answer="${p.blank}" aria-label="빈칸 정답 보기"><span class="blank-slip" aria-hidden="true"><span class="blank-face blank-face--front">_____</span><span class="blank-face blank-face--back">${p.blank}</span></span></button>`;
         const next = parts[i + 1];
         if (typeof next === 'string') {
           const punctMatch = next.match(/^([.,!?;:]+)([\s\S]*)$/);
           if (punctMatch) {
-            out += `<span class="blank-wrap">${btn}${punctMatch[1]}</span>${punctMatch[2]}`;
+            out += `<span class="blank-wrap wr-word" style="--wi:${wi}">${btn}${punctMatch[1]}</span>`;
+            wi++;
+            if (punctMatch[2]) out += wrapChunk(punctMatch[2]);
             i++;
             continue;
           }
         }
-        out += btn;
+        out += `<span class="wr-word" style="--wi:${wi}">${btn}</span>`;
+        wi++;
       }
     }
     return out;
@@ -4765,7 +5588,7 @@
     if (!cards.length) return;
     cards.forEach((c) => c.classList.remove('is-flipped', 'is-winner'));
     const eliminateOrder = [5, 0, 3, 1, 4];
-    if (prefersReducedMotion()) {
+    if (shouldReduceMotion()) {
       eliminateOrder.forEach((i) => cards[i].classList.add('is-flipped'));
       cards[2].classList.add('is-winner');
       return;
@@ -4904,7 +5727,7 @@
     switch (topicId) {
       case 1:
         setMoodRing('happy', isReplay);
-        if (!prefersReducedMotion()) {
+        if (!shouldReduceMotion()) {
           addSceneInterval(() => {
             const next = MOODS[(s1Index + 1) % MOODS.length];
             setMoodRing(next.key, false);
@@ -4929,14 +5752,14 @@
         break;
       case 7:
         setChoreForce('let', false);
-        if (!prefersReducedMotion()) {
+        if (!shouldReduceMotion()) {
           addSceneTimeout(() => setChoreForce('have', false), 850);
           addSceneTimeout(() => setChoreForce('make', isReplay), 1750);
         }
         break;
       case 8:
         setFishStage(0, false);
-        if (!prefersReducedMotion() && !isReplay) {
+        if (!shouldReduceMotion() && !isReplay) {
           addSceneTimeout(() => setFishStage(1, false), 550);
         } else if (isReplay) {
           setFishStage(1, true);
@@ -4982,7 +5805,9 @@
   }
 
   /* --- Render: Unit Picker --- */
-  function renderPicker() {
+  function renderPicker(opts) {
+    const options = opts || {};
+    const wasUnit = AppState.mode === 'unit';
     clearSceneTimers();
     AppState.mode = 'picker';
     AppState.unitId = null;
@@ -5037,12 +5862,12 @@
       `;
     }).join('');
 
-    stageViewEl.innerHTML = `
+    const pickerHTML = `
       <section class="picker-shell step-animate" aria-label="1학기 단원 선택">
         <div class="picker-hero">
           <div class="picker-tape">★ 중2 영어 모션 문법 수업</div>
           <div class="picker-title-col">
-            <h1 class="picker-title">1학기 문법</h1>
+            <h1 class="picker-title">${wrapWords('1학기 문법', 0).html}</h1>
             <p class="picker-sub"><span class="en-sub">Lesson 1–4</span> 단원을 선택해 핵심 이미지부터 함정 체크까지 5단계로 배워 보세요.</p>
           </div>
           <div class="picker-hero-actions">
@@ -5059,8 +5884,12 @@
       </section>
     `;
 
-    bindArtErrorFallbacks(stageViewEl);
-    stageViewEl.scrollTop = 0;
+    mountStage(
+      pickerHTML,
+      options.initial
+        ? { initial: true }
+        : { trans: 'rise', dir: 'back', instant: !wasUnit || Boolean(options.instant) }
+    );
 
     /* Reset progress bar on picker */
     document.getElementById('progressFill').style.width = '0%';
@@ -5069,7 +5898,7 @@
   }
 
   /* --- Render: Topic 5-Step Screen --- */
-  function renderTopicStep(item) {
+  function renderTopicStep(item, opts) {
     const u = getUnit(item.unitId);
     const t = getTopic(item.topicId);
     const s = item.step;
@@ -5085,13 +5914,15 @@
 
     /* STEP 1: Culture Scene + Core Image */
     if (s === 1) {
+      const coreTitleWords = wrapWords(`${t.coreImageTitle} =`, 0);
+      const coreQuoteWords = wrapWords(t.coreImageQuote, coreTitleWords.nextIdx);
       bodyHTML = `
         <div class="core-image-banner">
           <div class="core-image-banner__top">
             <span class="core-badge">CORE IMAGE · 핵심 이미지</span>
             <span style="font-size:0.84rem;font-weight:800;color:var(--ink-soft);">${u.label} · 포인트 ${item.pointOrder}/2</span>
           </div>
-          <h3 class="core-image-headline">${t.coreImageTitle} = <span class="core-quote">${t.coreImageQuote}</span></h3>
+          <h3 class="core-image-headline">${coreTitleWords.html} <span class="core-quote hl-sweep">${coreQuoteWords.html}</span></h3>
           <p class="core-image-sub">${t.coreImageOneLiner}</p>
         </div>
 
@@ -5195,7 +6026,7 @@
             </div>
 
             <div class="formula-summary-bar">
-              <div class="formula-summary-full">${t.formulaMain}</div>
+              <div class="formula-summary-full"><span class="hl-sweep">${t.formulaMain}</span></div>
               <span class="formula-sub">${t.formulaSub}</span>
             </div>
           </div>
@@ -5234,7 +6065,7 @@
                   ${ex.stretch ? '<span class="example-stretch-badge">실전 확장 ★</span>' : ''}
                 </div>
                 <div class="example-ko">${ex.ko}</div>
-                <div class="example-en">${renderExampleParts(ex.parts)}</div>
+                <div class="example-en" style="--wr-base:${(0.24 + idx * 0.14).toFixed(2)}s">${renderExampleParts(ex.parts)}</div>
               </div>
             `).join('')}
           </div>
@@ -5292,13 +6123,13 @@
       `;
     }
 
-    stageViewEl.innerHTML = `
+    const topicHTML = `
       <section class="topic-shell step-animate" aria-label="${u.label} ${t.title} ${s}단계 ${STEP_NAMES[s - 1]}">
         <div class="topic-header">
           <div class="topic-title-group">
             <span class="lesson-badge">${u.code}</span>
             <span class="point-order-pill">포인트 ${item.pointOrder}/2</span>
-            <h2 class="topic-heading">${t.title}</h2>
+            <h2 class="topic-heading">${wrapWords(t.title, 0).html}</h2>
             <span class="motif-pill">${t.motif}</span>
           </div>
           <div class="step-pills" role="group" aria-label="5단계 바로가기">
@@ -5309,18 +6140,22 @@
       </section>
     `;
 
-    bindArtErrorFallbacks(stageViewEl);
-    stageViewEl.scrollTop = 0;
+    mountStage(topicHTML, opts);
 
     if (s === 1) {
-      enterScene(t.id, false);
+      clearSceneTimers();
+      if (!shouldReduceMotion() && !(opts && opts.instant)) {
+        addSceneTimeout(() => enterScene(t.id, false), 220);
+      } else {
+        enterScene(t.id, false);
+      }
     } else {
       clearSceneTimers();
     }
   }
 
   /* --- Render: Unit Complete Screen --- */
-  function renderUnitComplete(unitId) {
+  function renderUnitComplete(unitId, opts) {
     clearSceneTimers();
     ProgressStore.markDone(unitId);
 
@@ -5377,13 +6212,13 @@
         : `<button type="button" class="ui-btn ui-btn--accent" data-open-overview="quiz">★ 전체 핵심 정리 · 8문항 도전</button>`}
     `;
 
-    stageViewEl.innerHTML = `
+    const completeHTML = `
       <section class="unit-complete-shell step-animate" aria-label="${u.label} 학습 완료">
         <div class="unit-complete-hero">
           <div>
             <h2 class="unit-complete-title">
               <span class="lesson-badge">${u.label} 완료!</span>
-              <span>${u.theme}</span>
+              <span>${wrapWords(u.theme, 0).html}</span>
             </h2>
             <p class="unit-complete-sub">✓ 이번 단원 2가지 문법을 모두 마쳤습니다. 아래 표로 정리하고 4문항을 확인해 보세요!</p>
           </div>
@@ -5414,7 +6249,7 @@
       </section>
     `;
 
-    stageViewEl.scrollTop = 0;
+    mountStage(completeHTML, opts);
   }
 
   /* --- Apply Unit Step State --- */
@@ -5423,7 +6258,14 @@
     const timeline = getUnitTimeline(unitId);
     const clamped = Math.max(0, Math.min(timeline.length - 1, stepIdx || 0));
     const wasPicker = AppState.mode === 'picker';
+    const prevUnitId = AppState.unitId;
     const prevIdx = AppState.unitStepIdx;
+    const prevItem = (!wasPicker && prevUnitId != null)
+      ? getUnitTimeline(prevUnitId)[prevIdx]
+      : null;
+
+    const isSame = !wasPicker && prevUnitId === unitId && clamped === prevIdx;
+    const isBack = !wasPicker && prevUnitId === unitId && clamped < prevIdx;
 
     AppState.mode = 'unit';
     AppState.unitId = unitId;
@@ -5431,10 +6273,17 @@
     document.body.classList.remove('is-picker');
 
     const item = timeline[clamped];
+    const transOpts = isSame
+      ? { instant: true }
+      : {
+          dir: isBack ? 'back' : 'fwd',
+          trans: isBack ? getTransitionType(prevItem) : getTransitionType(item)
+        };
+
     if (item.type === 'topic-step') {
-      renderTopicStep(item);
+      renderTopicStep(item, transOpts);
     } else {
-      renderUnitComplete(unitId);
+      renderUnitComplete(unitId, transOpts);
     }
 
     /* Update Top Progress Bar & Bottom Controls */
@@ -5737,8 +6586,38 @@
       }
     });
 
-    /* Main Stage Delegation */
-    stageViewEl.addEventListener('click', (e) => {
+    /* Subtle Bottom-Left Settings Gear & Popover */
+    document.getElementById('settingsToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      SettingsUI.toggle();
+      SFX.play('click', true);
+    });
+
+    document.getElementById('settingSoundToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      SFX.toggle();
+    });
+
+    document.getElementById('settingMotionToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      MotionPrefs.toggle();
+    });
+
+    document.getElementById('settingFullscreenToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      FullscreenCtrl.toggle();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (SettingsUI.open && !e.target.closest('#settingsDock')) {
+        SettingsUI.close();
+      }
+    });
+
+    /* Main Stage Delegation (bound on 3D stage wrapper; ignores outgoing views) */
+    stage3dEl.addEventListener('click', (e) => {
+      if (e.target.closest('.stage-view.is-outgoing')) return;
+      if (SettingsUI.open) SettingsUI.close();
       /* Open Unit Card or Next Unit */
       const openUnitBtn = e.target.closest('[data-open-unit]');
       if (openUnitBtn) {
@@ -5901,13 +6780,12 @@
         return;
       }
 
-      /* Step 4 Blank Reveal */
+      /* Step 4 Blank Reveal (3D paper-slip rotateX flip) */
       const blank = e.target.closest('.blank-btn');
       if (blank) {
         e.stopPropagation();
         if (!blank.classList.contains('is-revealed')) {
           blank.classList.add('is-revealed');
-          blank.textContent = blank.dataset.answer;
           blank.setAttribute('aria-label', `정답: ${blank.dataset.answer}`);
           SFX.play('reveal', true);
         }
@@ -5917,17 +6795,22 @@
       const revAll = e.target.closest('[data-reveal-all]');
       if (revAll) {
         e.stopPropagation();
-        const blanks = Array.from(stageViewEl.querySelectorAll('.blank-btn'));
+        const blanks = Array.from(activeStageEl.querySelectorAll('.blank-btn'));
         const anyHidden = blanks.some((b) => !b.classList.contains('is-revealed'));
-        blanks.forEach((b) => {
-          if (anyHidden) {
-            b.classList.add('is-revealed');
-            b.textContent = b.dataset.answer;
-            b.setAttribute('aria-label', `정답: ${b.dataset.answer}`);
+        blanks.forEach((b, idx) => {
+          const applyState = () => {
+            if (anyHidden) {
+              b.classList.add('is-revealed');
+              b.setAttribute('aria-label', `정답: ${b.dataset.answer}`);
+            } else {
+              b.classList.remove('is-revealed');
+              b.setAttribute('aria-label', '빈칸 정답 보기');
+            }
+          };
+          if (anyHidden && !shouldReduceMotion() && idx > 0) {
+            setTimeout(applyState, idx * 70);
           } else {
-            b.classList.remove('is-revealed');
-            b.textContent = '_____';
-            b.setAttribute('aria-label', '빈칸 정답 보기');
+            applyState();
           }
         });
         revAll.textContent = anyHidden ? '다시 가리기' : '모두 보기';
@@ -5946,7 +6829,7 @@
         const isRight = choiceIdx === q.answer;
         AppState.trapAnswers[tid] = choiceIdx;
 
-        stageViewEl.querySelectorAll('[data-trap-topic]').forEach((b, i) => {
+        activeStageEl.querySelectorAll('[data-trap-topic]').forEach((b, i) => {
           b.classList.remove('is-correct', 'is-wrong');
           if (i === q.answer && isRight) b.classList.add('is-correct');
           else if (i === choiceIdx && !isRight) b.classList.add('is-wrong');
@@ -6005,7 +6888,7 @@
         const u = getUnit(AppState.unitId);
         u.miniQuiz.forEach((_, i) => { delete AppState.unitMiniAnswers[`${u.id}-${i}`]; });
         SFX.play('click', true);
-        renderUnitComplete(u.id);
+        renderUnitComplete(u.id, { instant: true });
         return;
       }
 
@@ -6028,6 +6911,12 @@
         if (panelOpen) {
           e.preventDefault();
           closePanel();
+          return;
+        }
+        if (SettingsUI.open) {
+          e.preventDefault();
+          SettingsUI.close();
+          document.getElementById('settingsToggle').focus();
           return;
         }
         if (AppState.mode === 'unit') {
@@ -6083,7 +6972,7 @@
       } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) {
         const cur = getUnitTimeline(AppState.unitId)[AppState.unitStepIdx];
         if (cur && cur.type === 'topic-step' && cur.step === 4) {
-          const hiddenBlank = stageViewEl.querySelector('.blank-btn:not(.is-revealed)');
+          const hiddenBlank = activeStageEl.querySelector('.blank-btn:not(.is-revealed)');
           if (hiddenBlank) {
             e.preventDefault();
             hiddenBlank.click();
@@ -6100,14 +6989,14 @@
     let touchStartY = 0;
     let touchInTable = false;
 
-    stageViewEl.addEventListener('touchstart', (e) => {
+    stage3dEl.addEventListener('touchstart', (e) => {
       if (panelOpen || AppState.mode !== 'unit' || e.touches.length !== 1) return;
       touchInTable = Boolean(e.target.closest('.table-wrap'));
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
 
-    stageViewEl.addEventListener('touchend', (e) => {
+    stage3dEl.addEventListener('touchend', (e) => {
       if (panelOpen || AppState.mode !== 'unit' || touchInTable || e.changedTouches.length !== 1) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
@@ -6122,11 +7011,13 @@
      13. BOOT
      ========================================================= */
   SFX.init();
+  MotionPrefs.init();
+  FullscreenCtrl.init();
   ProgressStore.init();
   preloadArtImages();
   renderOverallPanel();
   bindEvents();
-  renderPicker();
+  renderPicker({ initial: true });
 })();
 </script>
 </body>
