@@ -162,26 +162,31 @@
   }
 
   #startOverlay .overlay-card {
-    width: min(100%, 660px);
-    background: rgba(12, 11, 36, 0.76);
+    width: min(62%, 500px);
+    background: rgba(12, 11, 36, 0.78);
     border: 1.5px solid rgba(176, 206, 255, 0.34);
-    padding: 14px 18px 12px;
+    padding: 10px 14px 9px;
     backdrop-filter: blur(8px);
   }
 
   .title-banner-wrap {
     position: relative;
-    display: inline-block;
-    margin: 0 auto 6px;
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+    padding-left: 34px;
+    margin: 0 auto 5px;
   }
 
   .title-banner {
-    width: min(100%, 340px);
-    max-height: 126px;
+    width: min(100%, 260px);
+    max-height: 94px;
     object-fit: cover;
     border-radius: 11px;
     display: block;
-    margin: 0 auto;
+    margin: 0;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 212, 71, 0.22);
     border: 1.5px solid rgba(255, 212, 71, 0.36);
     animation: titleFloat 3.4s ease-in-out infinite;
@@ -193,39 +198,41 @@
   }
 
   .version-badge {
-    position: absolute;
-    top: 6px;
-    right: 6px;
+    position: static;
+    flex-shrink: 0;
+    margin-top: 2px;
     background: linear-gradient(135deg, #ffd447, #ff8f2b);
     color: #150e33;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 900;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 999px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    line-height: 1.4;
   }
 
   .subtitle-tagline {
-    font-size: clamp(12px, 1.75vw, 15px);
+    font-size: clamp(11.5px, 1.5vw, 13.5px);
     color: var(--cyan);
     font-weight: 700;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
+    word-break: keep-all;
   }
 
   /* Difficulty selector */
   .diff-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin: 8px 0 10px;
+    gap: 6px;
+    margin: 6px 0 8px;
   }
 
   .diff-btn {
     border: 1.5px solid rgba(255, 255, 255, 0.18);
     background: rgba(255, 255, 255, 0.06);
     color: var(--text);
-    border-radius: 11px;
-    padding: 7px 6px;
+    border-radius: 10px;
+    padding: 5px 5px;
     cursor: pointer;
     font-family: inherit;
     transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
@@ -276,15 +283,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     background: rgba(255, 212, 71, 0.11);
     border: 1px solid rgba(255, 212, 71, 0.34);
     border-radius: 999px;
-    padding: 4px 14px;
-    font-size: clamp(11px, 1.4vw, 13px);
+    padding: 3px 12px;
+    font-size: clamp(10.5px, 1.25vw, 12px);
     color: #ffe89e;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .best-record-bar strong {
@@ -296,19 +303,19 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px 12px;
-    margin-top: 9px;
-    font-size: clamp(10.5px, 1.3vw, 12px);
+    gap: 4px 10px;
+    margin-top: 7px;
+    font-size: clamp(10px, 1.15vw, 11.5px);
     color: var(--muted);
   }
 
   .how-to-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 10px;
     text-align: left;
-    margin: 10px 0 12px;
-    font-size: clamp(11px, 1.45vw, 13px);
+    margin: 12px 0 14px;
+    font-size: clamp(11.5px, 1.45vw, 13px);
     color: var(--muted);
   }
 
@@ -316,12 +323,26 @@
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 10px;
-    padding: 8px 10px;
-    line-height: 1.4;
+    padding: 10px 12px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .how-item strong {
     color: var(--gold);
+  }
+
+  .how-heading {
+    color: var(--gold);
+    font-weight: 800;
+    margin-bottom: 5px;
+    font-size: 1.04em;
+  }
+
+  .how-line {
+    line-height: 1.6;
+    margin-top: 3px;
   }
 
   .keycap {
@@ -362,8 +383,8 @@
   }
 
   .primary-btn.pulse-start {
-    padding: 11px 30px;
-    font-size: clamp(15px, 2vw, 18px);
+    padding: 9px 24px;
+    font-size: clamp(13.5px, 1.75vw, 16px);
     animation: startPulse 1.65s ease-in-out infinite;
   }
 
@@ -527,11 +548,17 @@
     background: rgba(108, 229, 255, 0.1);
     border: 1px solid rgba(108, 229, 255, 0.34);
     border-radius: 10px;
-    padding: 9px 13px;
+    padding: 10px 14px;
     margin: 8px 0 4px;
     font-size: clamp(11.5px, 1.55vw, 13.5px);
     color: #e9f8ff;
-    line-height: 1.48;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .rule-box .rule-line + .rule-line {
+    margin-top: 4px;
   }
 
   .rule-box strong {
@@ -623,9 +650,11 @@
   @media (max-width: 640px) {
     .app-shell { padding: 4px; gap: 5px; }
     .overlay { padding: 8px 10px; }
-    .overlay-card, #startOverlay .overlay-card { padding: 10px 12px; }
-    .title-banner { max-height: 92px; }
-    .how-to-grid { grid-template-columns: 1fr; gap: 6px; }
+    .overlay-card { padding: 10px 12px; }
+    #startOverlay .overlay-card { width: min(82%, 440px); padding: 8px 10px; }
+    .title-banner-wrap { padding-left: 0; gap: 6px; }
+    .title-banner { width: min(100%, 210px); max-height: 76px; }
+    .how-to-grid { grid-template-columns: 1fr; gap: 8px; }
     .t-btn { width: 56px; height: 52px; font-size: 14px; }
     .t-btn.attack-btn { width: 66px; }
     .t-btn.jump-btn { width: 60px; }
@@ -698,8 +727,18 @@
         <h2 class="overlay-title cyan">일시정지 (PAUSED)</h2>
         <div class="rule-box" id="pauseRuleBox"></div>
         <div class="how-to-grid">
-          <div class="how-item"><strong>이동 &amp; 점프:</strong> ← → (A/D), Space / W / ↑ (발판 위에서 ↓로 내려오기)</div>
-          <div class="how-item"><strong>전투 &amp; 설정:</strong> J/Z 검 베기, K/X 회피 대시, P 재개, M 음소거</div>
+          <div class="how-item">
+            <div class="how-heading">이동 &amp; 점프</div>
+            <div class="how-line"><span class="keycap">←</span><span class="keycap">→</span> / <span class="keycap">A</span><span class="keycap">D</span> 이동</div>
+            <div class="how-line"><span class="keycap">Space</span> / <span class="keycap">W</span> / <span class="keycap">↑</span> 점프</div>
+            <div class="how-line">발판 위에서 <span class="keycap">↓</span> 내려오기</div>
+          </div>
+          <div class="how-item">
+            <div class="how-heading">전투 &amp; 설정</div>
+            <div class="how-line"><span class="keycap">J</span> / <span class="keycap">Z</span> 검 베기</div>
+            <div class="how-line"><span class="keycap">K</span> / <span class="keycap">X</span> 회피 대시</div>
+            <div class="how-line"><span class="keycap">P</span> 재개 · <span class="keycap">M</span> 음소거</div>
+          </div>
         </div>
         <div class="btn-row">
           <button class="primary-btn" id="btnResume" type="button">계속하기 (P)</button>
@@ -1702,6 +1741,7 @@
     feedbackTimer: 0,
     feedbackDuration: 1.65,
     feedbackData: null,
+    graceTimer: 0,
     stageIntroTimer: 0,
     stageIntroDuration: 1.85,
     stageIntroStage: 0,
@@ -1754,10 +1794,13 @@
       dropTimer: 0,
       hp: hp != null ? hp : getDiff().maxHp,
       invuln: 0,
+      knockbackTimer: 0,
       attackTimer: 0,
       attackDuration: 0.18,
       attackCooldown: 0,
       attackHitIds: new Set(),
+      attackDidHit: false,
+      missWhooshShown: false,
       slashTrail: [],
       dashTimer: 0,
       dashCooldown: 0,
@@ -1888,6 +1931,44 @@
       x, y, vx: 0, vy: 0, size: maxRadius, color,
       life: duration, maxLife: duration, gravity: 0, shape: 'ring', rot: 0, vrot: 0
     });
+  }
+
+  function spawnMissWhoosh(x, y, facing) {
+    // Sleek wind-arc whoosh particle in facing direction
+    particles.push({
+      x: x + facing * 14,
+      y,
+      vx: facing * 150,
+      vy: 0,
+      size: 56,
+      color: 'rgba(182, 232, 255, 0.85)',
+      life: 0.24,
+      maxLife: 0.24,
+      gravity: 0,
+      shape: 'whoosh',
+      rot: facing >= 0 ? 0 : Math.PI,
+      vrot: 0
+    });
+    // Directional air wisps
+    for (let i = 0; i < 6; i++) {
+      const spreadY = rand(-22, 22);
+      const maxL = rand(0.18, 0.3);
+      particles.push({
+        x: x + facing * rand(22, 54),
+        y: y + spreadY,
+        vx: facing * rand(130, 230),
+        vy: rand(-24, 24),
+        size: rand(3, 5.5),
+        color: i % 2 === 0 ? 'rgba(210, 242, 255, 0.8)' : 'rgba(130, 214, 255, 0.7)',
+        life: maxL,
+        maxLife: maxL,
+        gravity: 0,
+        shape: 'circle',
+        rot: 0,
+        vrot: 0
+      });
+    }
+    addFloatingText(x + facing * 52, y - 14, '휙!', '#b8e8ff', 14, 0.42);
   }
 
   function spawnConfettiBurst(count = 90) {
@@ -2096,6 +2177,7 @@
     state.mode = 'start';
     state.distanceStep = 0;
     state.visualDistance = 2.2; // warm twilight scenic preview on title
+    state.graceTimer = 0;
     state.hitStopTimer = 0;
     state.slowMoTimer = 0;
     refreshTitleBestUI();
@@ -2128,6 +2210,7 @@
     state.bossBeam = null;
     state.feedbackData = null;
     state.feedbackTimer = 0;
+    state.graceTimer = 0;
     state.questionCompleted = false;
     state.hitStopTimer = 0;
     state.slowMoTimer = 0;
@@ -2188,6 +2271,7 @@
     state.bossBeam = null;
     state.feedbackData = null;
     state.feedbackTimer = 0;
+    state.graceTimer = 0;
     state.questionCompleted = false;
     state.hitStopTimer = 0;
     state.slowMoTimer = 0;
@@ -2405,9 +2489,9 @@
       sound.setDucked(true);
       const stg = currentStage();
       pauseRuleBox.innerHTML = `
-        <strong>${stg.name}: ${stg.title}</strong> (${getDiff().label})<br>
-        공식: <strong>${stg.formula}</strong><br>
-        ${stg.tip}
+        <div class="rule-line"><strong>${stg.name}: ${stg.title}</strong> (${getDiff().label})</div>
+        <div class="rule-line">공식: <strong>${stg.formula}</strong></div>
+        <div class="rule-line">${stg.tip}</div>
       `;
       pauseOverlay.classList.remove('hidden');
       btnPause.classList.add('active');
@@ -2469,33 +2553,71 @@
      10. COMBAT, BOSS & PHYSICS (FIXED TIMESTEP)
      ========================================================= */
   function getSwordHitbox() {
-    const reach = 78;
-    const height = 58;
-    const cx = player.facing > 0 ? player.x + player.w - 6 : player.x - reach + 6;
-    const cy = player.y - 7;
-    return { x: cx, y: cy, w: reach, h: height };
+    const reach = 104;
+    const backPad = 18;
+    const height = 84;
+    const totalW = reach + backPad;
+    const cx = player.facing > 0
+      ? player.x + player.w * 0.5 - backPad
+      : player.x + player.w * 0.5 - reach;
+    const cy = player.y - 22;
+    return { x: cx, y: cy, w: totalW, h: height };
+  }
+
+  function isEnemyInSlashZone(box, e) {
+    if (rectsOverlap(box, e)) return true;
+    const px = player.x + player.w * 0.5;
+    const ex = e.x + e.w * 0.5;
+    const inFacingHalfPlane = player.facing > 0 ? (ex >= px - 14) : (ex <= px + 14);
+    if (inFacingHalfPlane) {
+      const expandedPlayer = {
+        x: player.x - 14,
+        y: player.y - 18,
+        w: player.w + 28,
+        h: player.h + 26
+      };
+      if (rectsOverlap(expandedPlayer, e)) return true;
+    }
+    return false;
   }
 
   function damagePlayer(sourceX, reasonText, isWrongAnswer = false) {
+    if (state.mode !== 'playing') return;
+    if (!isWrongAnswer && state.graceTimer > 0) return;
     if (player.invuln > 0 || player.dashTimer > 0) return;
     const lostIdx = Math.max(0, player.hp - 1);
     player.hp = Math.max(0, player.hp - 1);
     state.heartHurt[lostIdx] = 1.0;
-    player.invuln = 1.25;
+    player.invuln = Math.max(player.invuln, 1.2);
     player.hurtFlash = 0.28;
-    player.hurtPoseTimer = 1.25;
+    player.hurtPoseTimer = 0.42;
+    player.knockbackTimer = 0.24;
     state.combo = 0;
     state.comboScale = 1;
     state.damageTaken += 1;
     if (isWrongAnswer) state.wrongHits += 1;
 
     const px = player.x + player.w * 0.5;
-    const dir = px >= sourceX ? 1 : -1;
-    player.vx = dir * 320;
-    player.vy = -310;
+    let dir = px >= sourceX ? 1 : -1;
+    // If pinned directly against a wall, still knock away from the enemy with strong separation
+    player.vx = dir * 450;
+    player.vy = -360;
     player.grounded = false;
     player.scaleX = 0.8;
     player.scaleY = 1.22;
+
+    // Push nearby enemies away immediately so they cannot stack on the player
+    for (const e of enemies) {
+      const ex = e.x + e.w * 0.5;
+      const distX = ex - px;
+      const distY = (e.y + e.h * 0.5) - (player.y + player.h * 0.5);
+      if (Math.abs(distX) < 150 && Math.abs(distY) < 96) {
+        const awayDir = distX >= 0 ? 1 : -1;
+        e.knockbackTimer = Math.max(e.knockbackTimer, 0.4);
+        e.vx = awayDir * 255;
+        e.vy = Math.min(e.vy, -135);
+      }
+    }
 
     sound.play(isWrongAnswer ? 'wrong' : 'damage', 0.65);
     if (isWrongAnswer) sound.play('damage', 0.42);
@@ -2660,6 +2782,7 @@
     if (attackPressedQueue > 0) attackPressedQueue -= dt;
     if (dashPressedQueue > 0) dashPressedQueue -= dt;
     if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
+    if (player.knockbackTimer > 0) player.knockbackTimer = Math.max(0, player.knockbackTimer - dt);
     if (player.hurtFlash > 0) player.hurtFlash = Math.max(0, player.hurtFlash - dt);
     if (player.hurtPoseTimer > 0) player.hurtPoseTimer = Math.max(0, player.hurtPoseTimer - dt);
     if (player.attackCooldown > 0) player.attackCooldown = Math.max(0, player.attackCooldown - dt);
@@ -2690,6 +2813,8 @@
       player.attackTimer = player.attackDuration;
       player.attackCooldown = 0.30;
       player.attackHitIds.clear();
+      player.attackDidHit = false;
+      player.missWhooshShown = false;
       player.slashTrail = [];
       sound.play('hit', 0.44);
     }
@@ -2709,6 +2834,11 @@
         tilt: !player.grounded ? clamp(player.vy * 0.00032, -0.22, 0.22) * player.facing : 0,
         life: 0.22, maxLife: 0.22
       });
+    } else if (player.knockbackTimer > 0) {
+      const kbDrag = player.grounded ? 950 : 320;
+      if (Math.abs(player.vx) <= kbDrag * dt) player.vx = 0;
+      else player.vx -= Math.sign(player.vx) * kbDrag * dt;
+      player.vy = Math.min(920, player.vy + GRAVITY * dt);
     } else {
       const moveInput = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
       const targetVx = moveInput * 305;
@@ -2757,7 +2887,7 @@
     player.x += player.vx * dt;
     player.y += player.vy * dt;
 
-    player.x = clamp(player.x, 12, W - 12 - player.w);
+    player.x = clamp(player.x, 44, W - 44 - player.w);
     if (player.y < HUD_BOTTOM + 4) {
       player.y = HUD_BOTTOM + 4;
       if (player.vy < 0) player.vy = 0;
@@ -2829,11 +2959,12 @@
         for (const e of enemies) {
           if (e.spawnTimer > 0.25) continue;
           if (player.attackHitIds.has(e.uid)) continue;
-          if (rectsOverlap(box, e)) {
+          if (isEnemyInSlashZone(box, e)) {
             overlapping.push(e);
           }
         }
         if (overlapping.length > 0) {
+          player.attackDidHit = true;
           const correctHit = overlapping.find((e) => e.isCorrect);
           if (correctHit) {
             player.attackHitIds.add(correctHit.uid);
@@ -2842,13 +2973,18 @@
             const wrongEnemy = overlapping[0];
             player.attackHitIds.add(wrongEnemy.uid);
             wrongEnemy.wrongFlash = 0.5;
-            wrongEnemy.knockbackTimer = 0.3;
+            wrongEnemy.knockbackTimer = 0.35;
             const pushDir = (wrongEnemy.x + wrongEnemy.w * 0.5) >= (player.x + player.w * 0.5) ? 1 : -1;
             wrongEnemy.vx = pushDir * 250;
             wrongEnemy.vy = -145;
             damagePlayer(wrongEnemy.x + wrongEnemy.w * 0.5, '앗! 오답!', true);
           }
         }
+      }
+
+      if (player.attackTimer <= 0 && state.mode === 'playing' && !player.attackDidHit && !player.missWhooshShown) {
+        player.missWhooshShown = true;
+        spawnMissWhoosh(px, py, player.facing);
       }
     }
 
@@ -2859,7 +2995,9 @@
   }
 
   function updateBossAndShockwaves(dt) {
-    if (bossEntity && state.mode === 'playing') {
+    if (state.mode !== 'playing') return;
+
+    if (bossEntity) {
       const b = bossEntity;
       const diff = getDiff();
       const phaseCfg = BOSS_PHASES[b.phase] || BOSS_PHASES[0];
@@ -2956,7 +3094,7 @@
       }
 
       // Boss body contact damage during charge (or direct collision)
-      if (state.mode === 'playing' && player.invuln <= 0 && player.dashTimer <= 0) {
+      if (state.mode === 'playing' && state.graceTimer <= 0 && player.invuln <= 0 && player.dashTimer <= 0) {
         const pBox = { x: player.x + 6, y: player.y + 6, w: player.w - 12, h: player.h - 12 };
         const bBox = { x: b.x + 14, y: b.y + 12, w: b.w - 28, h: b.h - 22 };
         if (rectsOverlap(pBox, bBox)) {
@@ -2974,7 +3112,7 @@
         shockwaves.splice(i, 1);
         continue;
       }
-      if (state.mode === 'playing' && player.invuln <= 0 && player.dashTimer <= 0) {
+      if (state.mode === 'playing' && state.graceTimer <= 0 && player.invuln <= 0 && player.dashTimer <= 0) {
         const pBox = { x: player.x + 6, y: player.y + 8, w: player.w - 12, h: player.h - 10 };
         const swBox = { x: sw.x - sw.w * 0.42, y: sw.y - sw.h + 4, w: sw.w * 0.84, h: sw.h - 4 };
         if (rectsOverlap(pBox, swBox)) {
@@ -2986,12 +3124,16 @@
   }
 
   function updateEnemies(dt) {
+    if (state.mode !== 'playing') return;
+
     const stg = currentStage();
     const diff = getDiff();
     const px = player.x + player.w * 0.5;
     const py = player.y + player.h * 0.5;
+    const keepPlayerStandoff = player.invuln > 0 || state.graceTimer > 0;
 
-    for (const e of enemies) {
+    for (let idx = 0; idx < enemies.length; idx++) {
+      const e = enemies[idx];
       if (e.spawnTimer > 0) e.spawnTimer = Math.max(0, e.spawnTimer - dt);
       if (e.wrongFlash > 0) e.wrongFlash = Math.max(0, e.wrongFlash - dt);
       if (e.knockbackTimer > 0) e.knockbackTimer = Math.max(0, e.knockbackTimer - dt);
@@ -3005,14 +3147,31 @@
 
       const ex = e.x + e.w * 0.5;
       const ey = e.y + e.h * 0.5;
-      const dx = px - ex;
+      // Spread target slightly per enemy so all 3 do not converge onto the exact same pixel
+      const flankOffset = (idx - (enemies.length - 1) * 0.5) * 62;
+      const targetX = clamp(px + flankOffset, 48, W - 48);
+      const dx = targetX - ex;
+      const rawDx = px - ex;
       const dy = py - ey;
 
       if (e.knockbackTimer <= 0) {
-        if (e.kind === 'walker') {
+        if (keepPlayerStandoff && Math.abs(rawDx) < 138 && Math.abs(dy) < 92) {
+          // Back off while player has invulnerability or post-banner grace so enemies never camp/stack on player
+          const awayDir = rawDx >= 0 ? -1 : 1;
+          e.vx = lerp(e.vx, awayDir * e.speed * 1.15, Math.min(1, dt * 7));
+          e.facing = rawDx >= 0 ? 1 : -1;
+          if (e.kind === 'charger' && (e.chargeState === 'telegraph' || e.chargeState === 'charge')) {
+            e.chargeState = 'stalk';
+            e.chargeTimer = 0.9;
+          }
+          if (e.kind !== 'walker' && e.kind !== 'charger') {
+            const awayY = dy >= 0 ? -1 : 1;
+            e.vy = lerp(e.vy, awayY * e.speed * 0.6, Math.min(1, dt * 5));
+          }
+        } else if (e.kind === 'walker') {
           const desiredVx = Math.sign(dx || 1) * e.speed;
           e.vx = lerp(e.vx, desiredVx, Math.min(1, dt * 6));
-          e.facing = dx >= 0 ? 1 : -1;
+          e.facing = rawDx >= 0 ? 1 : -1;
           e.jumpCd -= dt;
           if (e.grounded && e.jumpCd <= 0 && (dy < -52 || Math.random() < 0.22)) {
             e.vy = -560;
@@ -3025,17 +3184,17 @@
           if (e.chargeState === 'stalk') {
             const desiredVx = Math.sign(dx || 1) * e.speed * 0.82;
             e.vx = lerp(e.vx, desiredVx, Math.min(1, dt * 5.5));
-            e.facing = dx >= 0 ? 1 : -1;
+            e.facing = rawDx >= 0 ? 1 : -1;
             e.jumpCd -= dt;
             if (e.grounded && e.jumpCd <= 0 && dy < -56) {
               e.vy = -555;
               e.grounded = false;
               e.jumpCd = rand(1.6, 2.7);
             }
-            if (e.spawnTimer <= 0 && e.chargeTimer <= 0 && Math.abs(dx) > 90 && Math.abs(dx) < 380 && Math.abs(dy) < 90) {
+            if (e.spawnTimer <= 0 && !keepPlayerStandoff && e.chargeTimer <= 0 && Math.abs(rawDx) > 90 && Math.abs(rawDx) < 380 && Math.abs(dy) < 90) {
               e.chargeState = 'telegraph';
               e.chargeTimer = 0.62 * diff.telegraphMult;
-              e.chargeDir = dx >= 0 ? 1 : -1;
+              e.chargeDir = rawDx >= 0 ? 1 : -1;
               e.facing = e.chargeDir;
               e.vx = 0;
             }
@@ -3071,7 +3230,7 @@
           const targetVy = clamp((desiredY - ey) * 2.2, -e.speed * 1.1, e.speed * 1.1);
           e.vx = lerp(e.vx, targetVx, Math.min(1, dt * 3.8));
           e.vy = lerp(e.vy, targetVy, Math.min(1, dt * 4.2));
-          e.facing = dx >= 0 ? 1 : -1;
+          e.facing = rawDx >= 0 ? 1 : -1;
         } else {
           // Boss-summoned Runic Minion
           const dist = Math.hypot(dx, dy) || 1;
@@ -3080,7 +3239,7 @@
           const targetVy = ((dy + hoverOffset) / dist) * e.speed * 0.9;
           e.vx = lerp(e.vx, targetVx, Math.min(1, dt * 4.5));
           e.vy = lerp(e.vy, targetVy, Math.min(1, dt * 4.5));
-          e.facing = dx >= 0 ? 1 : -1;
+          e.facing = rawDx >= 0 ? 1 : -1;
         }
       }
 
@@ -3089,7 +3248,7 @@
       }
     }
 
-    // Separation so enemies & verb labels never stack
+    // Strong separation so enemies & verb labels never stack on each other or on the player
     for (let i = 0; i < enemies.length; i++) {
       for (let j = i + 1; j < enemies.length; j++) {
         const a = enemies[i];
@@ -3098,17 +3257,31 @@
         const bx = b.x + b.w * 0.5, by = b.y + b.h * 0.5;
         let dx = bx - ax;
         let dy = by - ay;
-        if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) dx = 1;
+        if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) dx = (i % 2 === 0 ? 1 : -1);
 
-        const minSepX = 132;
-        const minSepY = 78;
+        const minSepX = 148;
+        const minSepY = 82;
         if (Math.abs(dx) < minSepX && Math.abs(dy) < minSepY) {
-          const pushX = (minSepX - Math.abs(dx)) * Math.sign(dx || 1);
-          const pushY = (minSepY - Math.abs(dy)) * Math.sign(dy || 1);
-          a.x -= pushX * dt * 2.4;
-          b.x += pushX * dt * 2.4;
-          if (a.kind !== 'walker' && a.kind !== 'charger') a.y -= pushY * dt * 1.4;
-          if (b.kind !== 'walker' && b.kind !== 'charger') b.y += pushY * dt * 1.4;
+          const signX = Math.sign(dx || 1);
+          const signY = Math.sign(dy || 1);
+          const overlapX = minSepX - Math.abs(dx);
+          const overlapY = minSepY - Math.abs(dy);
+          const pushX = overlapX * signX;
+          const pushY = overlapY * signY;
+          a.x -= pushX * dt * 4.5;
+          b.x += pushX * dt * 4.5;
+          a.vx -= signX * overlapX * dt * 3.0;
+          b.vx += signX * overlapX * dt * 3.0;
+          if (a.kind !== 'walker' && a.kind !== 'charger') a.y -= pushY * dt * 2.2;
+          if (b.kind !== 'walker' && b.kind !== 'charger') b.y += pushY * dt * 2.2;
+
+          // Hard non-overlap guarantee so enemy sprites never collapse onto the same spot
+          const hardMinX = 72;
+          if (Math.abs(dx) < hardMinX && Math.abs(dy) < 58) {
+            const corr = (hardMinX - Math.abs(dx)) * 0.5 * signX;
+            a.x -= corr;
+            b.x += corr;
+          }
         }
       }
     }
@@ -3151,7 +3324,7 @@
       }
 
       // Contact damage check
-      if (state.mode === 'playing' && e.spawnTimer <= 0 && player.invuln <= 0 && player.dashTimer <= 0) {
+      if (state.mode === 'playing' && state.graceTimer <= 0 && e.spawnTimer <= 0 && player.invuln <= 0 && player.dashTimer <= 0) {
         const pBox = { x: player.x + 5, y: player.y + 6, w: player.w - 10, h: player.h - 10 };
         const eBox = { x: e.x + 5, y: e.y + 5, w: e.w - 10, h: e.h - 10 };
         if (rectsOverlap(pBox, eBox)) {
@@ -3280,10 +3453,14 @@
       state.stageIntroTimer -= dt;
       if (state.stageIntroTimer <= 0) {
         state.mode = 'playing';
+        state.graceTimer = 1.0;
         beginQuestion(state.questionIndex);
       }
     } else if (state.mode === 'playing') {
       state.runTime += dt;
+      if (state.graceTimer > 0) {
+        state.graceTimer = Math.max(0, state.graceTimer - dt);
+      }
       if (getDiff().hasTimerBonus && state.questionTimer > 0) {
         state.questionTimer = Math.max(0, state.questionTimer - dt);
       }
@@ -3306,6 +3483,7 @@
           showStageClear(false);
         } else {
           beginQuestion(nextIdx);
+          state.graceTimer = 1.0;
           state.mode = 'playing';
         }
       }
@@ -4014,8 +4192,9 @@
     if (!entry) return false;
     const spr = facing >= 0 ? entry.right : entry.left;
     const lungeX = spriteKey === 'heroAttack' ? facing * 8 : 0;
-    const cx = x + player.w * 0.5 + lungeX;
-    const footY = y + player.h + 4;
+    const halfDrawW = drawH * 0.5 * Math.abs(scaleX);
+    const cx = clamp(x + player.w * 0.5 + lungeX, halfDrawW, W - halfDrawW);
+    const footY = clamp(y + player.h + 4, drawH, H);
 
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -4096,46 +4275,60 @@
     // Soft ellipse shadow projected onto nearest platform or ground
     drawSoftShadow(player.x + player.w * 0.5, player.y + player.h, hasHeroSprite ? 24 : 18);
 
-    // Blink during invulnerability frames
-    const blinkHide = player.invuln > 0 && Math.floor(player.invuln * 18) % 2 === 0;
-    if (!blinkHide) {
-      const idleBob = spriteKey === 'heroIdle' ? Math.sin(state.time * 4.2) * 2.4 : 0;
-      const jumpTilt = spriteKey === 'heroJump'
-        ? clamp(player.vy * 0.00028, -0.2, 0.2) * player.facing
-        : 0;
-      const spriteScaleY = spriteKey === 'heroIdle'
-        ? player.scaleY * (1 + Math.sin(state.time * 4.2) * 0.015)
-        : player.scaleY;
+    // Subtle post-banner grace aura ring (player protected without hurt blink)
+    if (state.graceTimer > 0 && player.invuln <= 0) {
+      const gx = player.x + player.w * 0.5;
+      const gy = player.y + player.h * 0.5;
+      const gAlpha = clamp(state.graceTimer, 0, 1) * (0.28 + 0.14 * Math.sin(state.time * 12));
+      ctx.save();
+      ctx.strokeStyle = `rgba(108, 229, 255, ${gAlpha})`;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 34, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
 
-      const drewSprite = drawHeroSpriteFrame(
-        spriteKey,
-        player.x,
-        player.y,
-        player.facing,
-        player.scaleX,
-        spriteScaleY,
-        jumpTilt,
-        idleBob,
-        1,
-        118
-      );
+    // Blink during invulnerability frames (never fully invisible; min alpha 0.35)
+    const heroAlpha = player.invuln > 0
+      ? (Math.floor(player.invuln * 16) % 2 === 0 ? 0.38 : 1)
+      : 1;
+    const idleBob = spriteKey === 'heroIdle' ? Math.sin(state.time * 4.2) * 2.4 : 0;
+    const jumpTilt = spriteKey === 'heroJump'
+      ? clamp(player.vy * 0.00028, -0.2, 0.2) * player.facing
+      : 0;
+    const spriteScaleY = spriteKey === 'heroIdle'
+      ? player.scaleY * (1 + Math.sin(state.time * 4.2) * 0.015)
+      : player.scaleY;
 
-      if (!drewSprite) {
-        drawScarfChain(player.scarf, player.hurtFlash > 0 ? '#ff99aa' : null, 1);
-        const fallbackBob = player.grounded && Math.abs(player.vx) <= 22 ? Math.sin(state.time * 4.2) * 1.4 : 0;
-        drawPlayerShape(player.x, player.y, player.facing, {
-          alpha: 1,
-          tint: player.hurtFlash > 0 ? '#ff6b86' : null,
-          scaleX: player.scaleX,
-          scaleY: player.scaleY,
-          runPhase: player.runPhase,
-          vx: player.vx,
-          vy: player.vy,
-          grounded: player.grounded,
-          attacking: player.attackTimer > 0,
-          idleBob: fallbackBob
-        });
-      }
+    const drewSprite = drawHeroSpriteFrame(
+      spriteKey,
+      player.x,
+      player.y,
+      player.facing,
+      player.scaleX,
+      spriteScaleY,
+      jumpTilt,
+      idleBob,
+      heroAlpha,
+      118
+    );
+
+    if (!drewSprite) {
+      drawScarfChain(player.scarf, player.hurtFlash > 0 ? '#ff99aa' : null, heroAlpha);
+      const fallbackBob = player.grounded && Math.abs(player.vx) <= 22 ? Math.sin(state.time * 4.2) * 1.4 : 0;
+      drawPlayerShape(player.x, player.y, player.facing, {
+        alpha: heroAlpha,
+        tint: player.hurtFlash > 0 ? '#ff6b86' : null,
+        scaleX: player.scaleX,
+        scaleY: player.scaleY,
+        runPhase: player.runPhase,
+        vx: player.vx,
+        vy: player.vy,
+        grounded: player.grounded,
+        attacking: player.attackTimer > 0,
+        idleBob: fallbackBob
+      });
     }
 
     // Sword Slash Motion Trail & Sweeping Arc VFX
@@ -4525,9 +4718,9 @@
           ctx.scale(sx, sy);
           ctx.drawImage(spr, -drawH * 0.5, -drawH, drawH, drawH);
         } else if (e.kind === 'floater' || e.kind === 'boss_minion') {
-          // Purple ghost (~96px tall) with sine bob and slight tilt
+          // Purple ghost (~96px tall) with gentle sine bob and slight tilt
           const drawH = 96;
-          const bobY = Math.sin(e.bobPhase * 1.5) * 5.5;
+          const bobY = Math.sin(e.bobPhase * 1.5) * 3.2;
           const tilt = clamp(e.vx * 0.0011, -0.16, 0.16) + Math.sin(e.bobPhase * 1.1) * 0.05;
           const spr = isWrong
             ? (faceRight ? sprEntry.wrongRight : sprEntry.wrongLeft)
@@ -4752,22 +4945,25 @@
       }
     }
 
-    // 2) Draw crisp verb-form pill badges above sprites (100% uniform styling regardless of correctness!)
+    // 2) Draw crisp verb-form pill badges directly above sprites (100% uniform styling regardless of correctness!)
     const labelMinY = (currentQuestion() && currentQuestion().isBoss) ? HUD_BOTTOM + 40 : HUD_BOTTOM + 8;
     ctx.font = '800 15px system-ui, sans-serif';
     const labelCount = Math.min(enemies.length, LABEL_RECTS_POOL.length);
     for (let i = 0; i < labelCount; i++) {
       const e = enemies[i];
-      const bobY = Math.sin(e.labelBobPhase) * 3.2;
+      const bobY = Math.sin(e.labelBobPhase) * 0.9;
+      const spriteBobY = (e.kind === 'floater' || e.kind === 'boss_minion')
+        ? Math.sin(e.bobPhase * 1.5) * 3.2
+        : 0;
       const textW = ctx.measureText(e.label).width;
       const pw = Math.max(68, textW + 24);
-      const ph = 29;
+      const ph = 28;
       const hasSpr = Boolean(getEnemySpriteEntry(e.kind));
       const sprHeadOffset = hasSpr
-        ? (e.kind === 'walker' ? 20 : e.kind === 'charger' ? 22 : 25)
-        : 13;
+        ? (e.kind === 'walker' ? 9 : e.kind === 'charger' ? 11 : 12)
+        : 8;
       const px = clamp(e.x + e.w * 0.5 - pw * 0.5, 8, W - 8 - pw);
-      const py = clamp(e.y - ph - sprHeadOffset + bobY, labelMinY, GROUND_Y - ph - 10);
+      const py = clamp(e.y - ph - sprHeadOffset + bobY + spriteBobY, labelMinY, GROUND_Y - ph - 10);
       const lr = LABEL_RECTS_POOL[i];
       lr.e = e;
       lr.x = px;
@@ -4776,7 +4972,7 @@
       lr.h = ph;
     }
 
-    // Anti-overlap pass for verb pills
+    // Gentle anti-overlap pass so verb pills stay close to their sprites
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 0; i < labelCount; i++) {
         for (let j = i + 1; j < labelCount; j++) {
@@ -4785,8 +4981,8 @@
           if (rectsOverlap(a, b)) {
             const top = a.y <= b.y ? a : b;
             const bot = top === a ? b : a;
-            top.y = Math.max(labelMinY, top.y - 16);
-            bot.y = Math.min(GROUND_Y - bot.h - 10, bot.y + 10);
+            top.y = Math.max(labelMinY, top.y - 10);
+            bot.y = Math.min(GROUND_Y - bot.h - 10, bot.y + 6);
           }
         }
       }
@@ -4806,9 +5002,9 @@
       // Pointer stem
       ctx.fillStyle = isWrong ? '#6e162a' : 'rgba(13, 15, 44, 0.94)';
       ctx.beginPath();
-      ctx.moveTo(clamp(ex - 6, lr.x + 10, lr.x + lr.w - 16), lr.y + lr.h - 2);
-      ctx.lineTo(clamp(ex + 6, lr.x + 16, lr.x + lr.w - 10), lr.y + lr.h - 2);
-      ctx.lineTo(clamp(ex, lr.x + 12, lr.x + lr.w - 12), lr.y + lr.h + 7);
+      ctx.moveTo(clamp(ex - 5, lr.x + 10, lr.x + lr.w - 15), lr.y + lr.h - 2);
+      ctx.lineTo(clamp(ex + 5, lr.x + 15, lr.x + lr.w - 10), lr.y + lr.h - 2);
+      ctx.lineTo(clamp(ex, lr.x + 12, lr.x + lr.w - 12), lr.y + lr.h + 5);
       ctx.closePath();
       ctx.fill();
 
@@ -4840,10 +5036,10 @@
     ctx.bezierCurveTo(size * 0.78, -size * 0.38, size * 0.98, size * 0.56, 0, size * 1.08);
     ctx.bezierCurveTo(-size * 0.98, size * 0.56, -size * 0.78, -size * 0.38, 0, size * 0.35);
     ctx.closePath();
-    ctx.fillStyle = hurt > 0 ? '#ffffff' : filled ? '#ff5278' : 'rgba(255, 255, 255, 0.14)';
+    ctx.fillStyle = hurt > 0 ? '#ffffff' : filled ? '#ff5278' : 'rgba(74, 88, 138, 0.62)';
     ctx.fill();
-    ctx.strokeStyle = filled ? '#ffc6d4' : 'rgba(255, 255, 255, 0.24)';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = filled ? '#ffd4df' : 'rgba(218, 232, 255, 0.88)';
+    ctx.lineWidth = filled ? 1.5 : 1.9;
     ctx.stroke();
     if (filled && hurt <= 0) {
       ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
@@ -4896,14 +5092,14 @@
 
     // Row 1: Hearts with pop animation
     for (let i = 0; i < diff.maxHp; i++) {
-      drawHeart(20 + i * 20, 12, 8.6, i < player.hp, state.heartPop[i] || 0, state.heartHurt[i] || 0);
+      drawHeart(18 + i * 19, 11, 8.6, i < player.hp, state.heartPop[i] || 0, state.heartHurt[i] || 0);
     }
 
     // Stage & Question pill
     const stg = currentStage();
-    const stgPillX = 20 + diff.maxHp * 20 + 6;
+    const stgPillX = 18 + diff.maxHp * 19 + 8;
     ctx.fillStyle = 'rgba(108, 229, 255, 0.15)';
-    roundRectPath(stgPillX, 7, 134, 24, 7);
+    roundRectPath(stgPillX, 6, 124, 24, 7);
     ctx.fill();
     ctx.strokeStyle = 'rgba(108, 229, 255, 0.45)';
     ctx.lineWidth = 1;
@@ -4911,36 +5107,41 @@
     ctx.fillStyle = '#8ef0ff';
     ctx.font = '800 12px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`${stg.name} · Q ${state.questionIndex + 1}/12`, stgPillX + 67, 23);
+    ctx.fillText(`${stg.name} · Q ${state.questionIndex + 1}/12`, stgPillX + 62, 22);
 
     // Score
-    const scoreX = stgPillX + 144;
+    const scoreX = stgPillX + 132;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#ffd447';
     ctx.font = '900 13px system-ui, sans-serif';
-    ctx.fillText(`SCORE ${state.score.toLocaleString()}`, scoreX, 23);
+    const scoreText = `SCORE ${state.score.toLocaleString()}`;
+    const scoreW = ctx.measureText(scoreText).width;
+    ctx.fillText(scoreText, scoreX, 22);
 
-    // Combo multiplier badge that grows & shakes!
+    // Clearer combo multiplier badge ("콤보 x1") that grows & shakes!
     if (state.combo > 0) {
       const mult = getComboMultiplier(state.combo);
-      const comboX = scoreX + 132;
+      const comboText = state.combo > mult ? `콤보 x${mult} (${state.combo})` : `콤보 x${mult}`;
+      ctx.font = '900 11.5px system-ui, sans-serif';
+      const pillW = Math.max(66, ctx.measureText(comboText).width + 16);
+      const comboX = Math.min(scoreX + scoreW + 14 + pillW * 0.5, 440 - pillW * 0.5);
       const shakeX = state.comboShake > 0 ? Math.sin(state.time * 60) * 2.5 * (state.comboShake / 0.32) : 0;
       const shakeY = state.comboShake > 0 ? Math.cos(state.time * 52) * 2 * (state.comboShake / 0.32) : 0;
       const badgeColor = mult >= 5 ? '#ffd447' : mult >= 3 ? '#6ce5ff' : '#53f2a3';
 
       ctx.save();
-      ctx.translate(comboX + shakeX, 19 + shakeY);
+      ctx.translate(comboX + shakeX, 18 + shakeY);
       ctx.scale(state.comboScale, state.comboScale);
       ctx.fillStyle = mult >= 5 ? 'rgba(255, 212, 71, 0.22)' : 'rgba(83, 242, 163, 0.16)';
-      roundRectPath(-31, -10, 62, 20, 10);
+      roundRectPath(-pillW * 0.5, -10, pillW, 20, 10);
       ctx.fill();
       ctx.strokeStyle = badgeColor;
       ctx.lineWidth = 1.4;
       ctx.stroke();
       ctx.fillStyle = badgeColor;
-      ctx.font = '900 11px system-ui, sans-serif';
+      ctx.font = '900 11.5px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`x${mult} (${state.combo})`, 0, 4);
+      ctx.fillText(comboText, 0, 4);
       ctx.restore();
     }
 
@@ -4998,16 +5199,21 @@
     if (!q) return;
 
     ctx.fillStyle = 'rgba(26, 23, 66, 0.88)';
-    roundRectPath(16, 37, W - 32, 59, 10);
+    roundRectPath(16, 35, W - 32, 65, 10);
     ctx.fill();
     ctx.strokeStyle = state.questionCompleted ? 'rgba(83, 242, 163, 0.85)' : 'rgba(162, 192, 255, 0.36)';
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // Korean meaning
+    // Larger Korean meaning hint (auto-fit)
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffe38e';
-    ctx.font = '700 15px system-ui, sans-serif';
+    ctx.fillStyle = '#ffe594';
+    let koFontSize = 19;
+    do {
+      ctx.font = `800 ${koFontSize}px system-ui, sans-serif`;
+      if (ctx.measureText(q.ko).width <= W - 180 || koFontSize <= 16) break;
+      koFontSize -= 1;
+    } while (koFontSize > 16);
     ctx.fillText(q.ko, W * 0.5, 58);
 
     // English blank sentence (auto-fit)
@@ -5025,7 +5231,7 @@
     } while (hudFontSize > 14);
 
     let curX = W * 0.5 - totalW * 0.5;
-    const baseY = 84;
+    const baseY = 88;
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#ffffff';
@@ -5053,7 +5259,7 @@
       const pct = clamp(state.questionTimer / state.questionTimerMax, 0, 1);
       const barX = 24;
       const barW = W - 48;
-      const barY = 93;
+      const barY = 95;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
       roundRectPath(barX, barY, barW, 4, 2);
       ctx.fill();
@@ -5063,9 +5269,9 @@
         ctx.fill();
       }
       ctx.fillStyle = pct > 0.2 ? '#aef3ff' : '#ff8aa0';
-      ctx.font = '800 10px system-ui, sans-serif';
+      ctx.font = '800 10.5px system-ui, sans-serif';
       ctx.textAlign = 'right';
-      ctx.fillText(`보너스 타이머 ${state.questionTimer.toFixed(1)}s`, W - 24, 52);
+      ctx.fillText(`보너스 타이머 ${state.questionTimer.toFixed(1)}s`, W - 24, 51);
     }
   }
 
@@ -5246,6 +5452,22 @@
         ctx.lineWidth = 4 * a;
         ctx.beginPath();
         ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (p.shape === 'whoosh') {
+        const prog = 1 - a;
+        const rad = lerp(p.size * 0.65, p.size * 1.12, prog);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 4.5 * a;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(0, 0, rad, -0.82, 0.82);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${a * 0.75})`;
+        ctx.lineWidth = 2.0 * a;
+        ctx.beginPath();
+        ctx.arc(6, 0, rad * 0.78, -0.62, 0.62);
         ctx.stroke();
       } else {
         ctx.translate(p.x, p.y);

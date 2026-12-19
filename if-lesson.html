@@ -2427,4 +2427,46 @@ updateBridgeLayout();
 })();
 </script>
 
+
+<!-- ===== 개선판 패치 3: QA 수정 ===== -->
+<script>
+(function(){
+  var toast=document.getElementById('imp-toast'),panel=document.getElementById('imp-panel');
+  function noteReady(){
+    var h=document.querySelector('.rule-note-handle');
+    if(!h)return false;
+    var r=h.getBoundingClientRect();
+    return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;
+  }
+  function syncToast(){
+    var summary=document.getElementById('rule-summary');
+    var expanded=summary&&(summary.classList.contains('note-open')||summary.classList.contains('note-expanded'));
+    if(toast)toast.style.display=(!summary||summary.hidden||expanded||!noteReady())?'none':'block';
+  }
+  setInterval(syncToast,400);syncToast();
+  document.addEventListener('keydown',function(e){
+    if(panel&&panel.classList.contains('open')){
+      if(e.key==='Escape')panel.classList.remove('open');
+      e.stopPropagation();
+    }
+  },true);
+  var card=panel?panel.querySelector('.imp-card'):null;
+  if(card&&!document.getElementById('imp-retry')){
+    var b=document.createElement('button');b.id='imp-retry';b.type='button';b.textContent='연습 다시 풀기';
+    b.style.cssText='margin:10px 0;padding:9px 16px;border-radius:999px;border:2px solid #162844;background:#f2c94c;color:#162844;font:800 14px system-ui,sans-serif;cursor:pointer';
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.imp-q').forEach(function(q){
+        delete q.dataset.done;
+        q.querySelectorAll('.imp-choice').forEach(function(c){c.classList.remove('right','wrong')});
+        var f=q.querySelector('.imp-feed');if(f)f.textContent='';
+      });
+      var s=document.getElementById('imp-score');if(s)s.textContent='';
+      location.hash='';
+    });
+    var quiz=document.getElementById('imp-quiz');
+    if(quiz)card.insertBefore(b,quiz);
+  }
+})();
+</script>
+
 </body></html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="15d5094a-09da-433a-a70d-3f56f50967e8" data-app-host="app.netlify.com" data-account-tier="free"></script>

@@ -451,6 +451,8 @@
       font-weight: 700;
       color: var(--ink-soft);
       text-align: center;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     /* ================= Step 2 & Step 3 Content Column ================= */
@@ -531,6 +533,8 @@
       line-height: 1.5;
       color: var(--ink);
       margin-bottom: 14px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .formula-box {
@@ -544,6 +548,8 @@
       line-height: 1.55;
       color: var(--ink);
       box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .formula-box .hl {
@@ -574,6 +580,8 @@
       line-height: 1.48;
       color: var(--ink);
       cursor: pointer;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .sticky-note::before {
@@ -669,6 +677,8 @@
       font-weight: 700;
       color: var(--ink-soft);
       margin-bottom: 6px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .example-en {
@@ -772,6 +782,8 @@
       border-top: 2px dashed rgba(22, 40, 68, 0.22);
       vertical-align: top;
       line-height: 1.45;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .summary-table tbody tr {
@@ -1100,6 +1112,8 @@
       font-weight: 800;
       line-height: 1.45;
       display: none;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .quiz-feedback.is-show {
@@ -1206,6 +1220,8 @@
       transform-origin: center;
       opacity: 1;
     }
+    .s2-bought { transform: translateX(0); }
+    .s2-yesterday { transform: translateX(0); }
     .s2-bridge { opacity: 0; transform-box: fill-box; transform-origin: center; }
     .s2-merged { opacity: 0; }
 
@@ -1238,6 +1254,20 @@
       55% { transform: scale(0.55) rotate(16deg); opacity: 0.9; }
       80% { transform: scale(0.25) rotate(-28deg) translateY(-16px); opacity: 0.5; }
       100% { transform: scale(0) rotate(45deg) translateY(-28px); opacity: 0; }
+    }
+
+    .scene-stage.is-playing .s2-bought {
+      animation: s2CloseBought 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+    }
+    @keyframes s2CloseBought {
+      to { transform: translateX(22px); }
+    }
+
+    .scene-stage.is-playing .s2-yesterday {
+      animation: s2CloseYesterday 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+    }
+    @keyframes s2CloseYesterday {
+      to { transform: translateX(-25px); }
     }
 
     .scene-stage.is-playing .s2-bridge {
@@ -1581,7 +1611,7 @@
       animation: s8MoveHe 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
     }
     @keyframes s8MoveHe {
-      to { transform: translateX(-72px); }
+      to { transform: translateX(-68px); }
     }
 
     .s8-tile-live { transform: translateX(0); }
@@ -1589,7 +1619,7 @@
       animation: s8MoveLive 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
     }
     @keyframes s8MoveLive {
-      to { transform: translateX(-72px); }
+      to { transform: translateX(-68px); }
     }
 
     .s8-s-badge {
@@ -1687,6 +1717,8 @@
       .s2-card-a { opacity: 1; transform: translateX(18px); }
       .s2-card-b { opacity: 1; transform: translateX(-18px); }
       .s2-it-card { opacity: 0; }
+      .s2-bought { transform: translateX(22px); }
+      .s2-yesterday { transform: translateX(-25px); }
       .s2-bridge, .s2-merged { opacity: 1; }
 
       .s3-beam { transform: rotate(-27deg); }
@@ -1705,8 +1737,8 @@
 
       .s8-prefix, .s8-s-badge, .s8-order-tag { opacity: 1; transform: none; }
       .s8-tile-does { opacity: 0; }
-      .s8-tile-he { transform: translateX(-72px); }
-      .s8-tile-live { transform: translateX(-72px); }
+      .s8-tile-he { transform: translateX(-68px); }
+      .s8-tile-live { transform: translateX(-68px); }
     }
   </style>
 </head>
@@ -1770,28 +1802,28 @@
             <!-- Dashed guide line -->
             <path d="M24 66 Q140 22 280 66 T536 66" stroke="#162844" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.45"/>
             <!-- Card 1: L5 -->
-            <g transform="translate(36,24) rotate(-4)">
-              <rect x="0" y="0" width="108" height="68" rx="10" fill="#fdf5d7" stroke="#162844" stroke-width="3"/>
-              <text x="54" y="28" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">L5</text>
-              <text x="54" y="50" text-anchor="middle" fill="#162844" font-weight="800" font-size="13">-ing · 관계대명사</text>
+            <g transform="translate(18,24) rotate(-4)">
+              <rect x="0" y="0" width="118" height="68" rx="10" fill="#fdf5d7" stroke="#162844" stroke-width="3"/>
+              <text x="59" y="28" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">L5</text>
+              <text x="59" y="50" text-anchor="middle" fill="#162844" font-weight="800" font-size="11.5">-ing · 관계대명사</text>
             </g>
             <!-- Card 2: L6 -->
-            <g transform="translate(168,18) rotate(3)">
-              <rect x="0" y="0" width="108" height="68" rx="10" fill="#fffef9" stroke="#162844" stroke-width="3"/>
-              <text x="54" y="28" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">L6</text>
-              <text x="54" y="50" text-anchor="middle" fill="#162844" font-weight="800" font-size="13">수동태 · to부정사</text>
+            <g transform="translate(152,18) rotate(3)">
+              <rect x="0" y="0" width="118" height="68" rx="10" fill="#fffef9" stroke="#162844" stroke-width="3"/>
+              <text x="59" y="28" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">L6</text>
+              <text x="59" y="50" text-anchor="middle" fill="#162844" font-weight="800" font-size="11.5">수동태 · to부정사</text>
             </g>
             <!-- Card 3: L7 -->
-            <g transform="translate(298,26) rotate(-2.5)">
-              <rect x="0" y="0" width="108" height="68" rx="10" fill="#fdeceb" stroke="#162844" stroke-width="3"/>
-              <text x="54" y="28" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">L7</text>
-              <text x="54" y="50" text-anchor="middle" fill="#162844" font-weight="800" font-size="13">while · not only</text>
+            <g transform="translate(286,26) rotate(-2.5)">
+              <rect x="0" y="0" width="118" height="68" rx="10" fill="#fdeceb" stroke="#162844" stroke-width="3"/>
+              <text x="59" y="28" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">L7</text>
+              <text x="59" y="50" text-anchor="middle" fill="#162844" font-weight="800" font-size="11.5">while · not only</text>
             </g>
             <!-- Card 4: L8 -->
-            <g transform="translate(426,20) rotate(4)">
-              <rect x="0" y="0" width="108" height="68" rx="10" fill="#f2c94c" stroke="#162844" stroke-width="3"/>
-              <text x="54" y="28" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">L8</text>
-              <text x="54" y="50" text-anchor="middle" fill="#162844" font-weight="800" font-size="13">since · 간접의문</text>
+            <g transform="translate(420,20) rotate(4)">
+              <rect x="0" y="0" width="118" height="68" rx="10" fill="#f2c94c" stroke="#162844" stroke-width="3"/>
+              <text x="59" y="28" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">L8</text>
+              <text x="59" y="50" text-anchor="middle" fill="#162844" font-weight="800" font-size="11.5">since · 간접의문문</text>
             </g>
           </svg>
         </div>
@@ -1869,8 +1901,10 @@
 
                 <!-- Creak comic caption -->
                 <g class="s1-creak-txt">
-                  <rect x="148" y="118" width="84" height="26" rx="8" fill="#fffcf4" stroke="#162844" stroke-width="2.2" transform="rotate(-6 148 118)"/>
-                  <text x="190" y="135" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="13" transform="rotate(-6 190 135)">CREAK...</text>
+                  <g transform="rotate(-6 166 127)">
+                    <rect x="124" y="114" width="84" height="26" rx="8" fill="#fffcf4" stroke="#162844" stroke-width="2.2"/>
+                    <text x="166" y="132" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="13">CREAK...</text>
+                  </g>
                 </g>
 
                 <!-- Floating hand-drawn Ghost -->
@@ -2009,13 +2043,17 @@
                 <!-- Card B: I bought [it] yesterday -->
                 <g class="s2-card-b">
                   <rect x="246" y="122" width="210" height="58" rx="12" fill="#fdf5d7" stroke="#162844" stroke-width="3"/>
-                  <text x="292" y="156" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="15">I bought</text>
-                  <text x="412" y="156" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="15">yesterday.</text>
+                  <g class="s2-bought">
+                    <text x="324" y="156" text-anchor="end" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="15">I bought</text>
+                  </g>
+                  <g class="s2-yesterday">
+                    <text x="377" y="156" text-anchor="start" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="15">yesterday.</text>
+                  </g>
                   <!-- Repeated "it" card that crumples -->
                   <g class="s2-it-card">
-                    <rect x="334" y="133" width="38" height="34" rx="7" fill="#fdeceb" stroke="#d64541" stroke-width="2.8"/>
-                    <text x="353" y="155" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">it</text>
-                    <line x1="337" y1="136" x2="369" y2="164" stroke="#d64541" stroke-width="2.2"/>
+                    <rect x="332" y="133" width="38" height="34" rx="7" fill="#fdeceb" stroke="#d64541" stroke-width="2.8"/>
+                    <text x="351" y="155" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">it</text>
+                    <line x1="335" y1="136" x2="367" y2="164" stroke="#d64541" stroke-width="2.2"/>
                   </g>
                 </g>
 
@@ -2515,7 +2553,7 @@
 
                 <!-- Top BOGO Hanging Banner -->
                 <line x1="0" y1="30" x2="480" y2="30" stroke="#162844" stroke-width="2.5"/>
-                <polygon points="154,30 326,30 314,68 166,68" fill="#f2c94c" stroke="#162844" stroke-width="3"/>
+                <polygon points="122,30 358,30 344,68 136,68" fill="#f2c94c" stroke="#162844" stroke-width="3"/>
                 <text x="240" y="55" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="18">1 + 1 BOGO SALE!</text>
 
                 <!-- Store Shelf Plank -->
@@ -2767,8 +2805,8 @@
                 <g transform="translate(330,152)">
                   <rect x="0" y="34" width="122" height="66" rx="6" fill="#162844"/>
                   <rect x="-8" y="24" width="138" height="14" rx="4" fill="#f2c94c" stroke="#162844" stroke-width="2.5"/>
-                  <rect x="18" y="52" width="86" height="28" rx="6" fill="#fffcf4"/>
-                  <text x="61" y="71" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="13">LONDON INFO</text>
+                  <rect x="8" y="52" width="106" height="28" rx="6" fill="#fffcf4"/>
+                  <text x="61" y="70" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="11">LONDON INFO</text>
                   <!-- Reception bell -->
                   <path d="M18 24 C18 12 38 12 38 24 Z" fill="#d64541" stroke="#162844" stroke-width="2"/>
                 </g>
@@ -2796,44 +2834,44 @@
 
                 <!-- Polite Question Prefix -->
                 <g class="s8-prefix">
-                  <rect x="20" y="34" width="136" height="44" rx="10" fill="#162844"/>
-                  <text x="88" y="61" text-anchor="middle" fill="#f2c94c" font-family="Georgia,serif" font-weight="700" font-size="16">Do you know</text>
+                  <rect x="16" y="34" width="132" height="44" rx="10" fill="#162844"/>
+                  <text x="82" y="61" text-anchor="middle" fill="#f2c94c" font-family="Georgia,serif" font-weight="700" font-size="16">Do you know</text>
                 </g>
 
                 <!-- Rearranging Word Tiles -->
                 <!-- Tile: where -->
                 <g>
-                  <rect x="166" y="34" width="70" height="44" rx="10" fill="#f2c94c" stroke="#162844" stroke-width="2.8"/>
-                  <text x="201" y="61" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">where</text>
+                  <rect x="156" y="34" width="68" height="44" rx="10" fill="#f2c94c" stroke="#162844" stroke-width="2.8"/>
+                  <text x="190" y="61" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">where</text>
                 </g>
 
                 <!-- Tile: does (drops away!) -->
                 <g class="s8-tile-does">
-                  <rect x="244" y="34" width="64" height="44" rx="10" fill="#fdeceb" stroke="#d64541" stroke-width="2.8" stroke-dasharray="5 3"/>
-                  <text x="276" y="61" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">does</text>
-                  <line x1="250" y1="40" x2="302" y2="72" stroke="#d64541" stroke-width="2.5"/>
+                  <rect x="232" y="34" width="60" height="44" rx="10" fill="#fdeceb" stroke="#d64541" stroke-width="2.8" stroke-dasharray="5 3"/>
+                  <text x="262" y="61" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="16">does</text>
+                  <line x1="238" y1="40" x2="286" y2="72" stroke="#d64541" stroke-width="2.5"/>
                 </g>
 
                 <!-- Tile: he (slides left) -->
                 <g class="s8-tile-he">
-                  <rect x="316" y="34" width="52" height="44" rx="10" fill="#fffef9" stroke="#162844" stroke-width="2.8"/>
-                  <text x="342" y="61" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">he</text>
+                  <rect x="300" y="34" width="50" height="44" rx="10" fill="#fffef9" stroke="#162844" stroke-width="2.8"/>
+                  <text x="325" y="61" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">he</text>
                 </g>
 
                 <!-- Tile: live -> lives (slides left) -->
                 <g class="s8-tile-live">
-                  <rect x="376" y="34" width="76" height="44" rx="10" fill="#fffef9" stroke="#162844" stroke-width="2.8"/>
-                  <text x="406" y="61" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">live</text>
+                  <rect x="358" y="34" width="92" height="44" rx="10" fill="#fffef9" stroke="#162844" stroke-width="2.8"/>
+                  <text x="410" y="61" text-anchor="end" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">live</text>
                   <g class="s8-s-badge">
-                    <text x="427" y="61" text-anchor="middle" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="18">s</text>
-                    <text x="441" y="61" text-anchor="middle" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">?</text>
+                    <text x="411" y="61" text-anchor="start" fill="#d64541" font-family="Georgia,serif" font-weight="700" font-size="17">s</text>
+                    <text x="422" y="61" text-anchor="start" fill="#162844" font-family="Georgia,serif" font-weight="700" font-size="16">?</text>
                   </g>
                 </g>
 
                 <!-- Order Rule Tag -->
                 <g class="s8-order-tag">
-                  <rect x="166" y="92" width="228" height="32" rx="16" fill="#fdeceb" stroke="#d64541" stroke-width="2.4"/>
-                  <text x="280" y="113" text-anchor="middle" fill="#d64541" font-weight="900" font-size="13">★ 어순: 의문사 + 주어 + 동사!</text>
+                  <rect x="156" y="92" width="226" height="32" rx="16" fill="#fdeceb" stroke="#d64541" stroke-width="2.4"/>
+                  <text x="269" y="113" text-anchor="middle" fill="#d64541" font-weight="900" font-size="13">★ 어순: 의문사 + 주어 + 동사!</text>
                 </g>
               </svg>
             </div>
@@ -3244,6 +3282,7 @@
       const openPanelBtn = document.getElementById("openPanelBtn");
       const summaryQuizBtn = document.getElementById("summaryQuizBtn");
       const panelBackdrop = document.getElementById("panelBackdrop");
+      const panelBody = panelBackdrop.querySelector(".panel-body");
       const closePanelBtn = document.getElementById("closePanelBtn");
       const tabSummaryBtn = document.getElementById("tabSummaryBtn");
       const tabQuizBtn = document.getElementById("tabQuizBtn");
@@ -3626,6 +3665,7 @@
         tabQuizBtn.setAttribute("aria-selected", String(isQuiz));
         paneSummary.classList.toggle("is-active", !isQuiz);
         paneQuiz.classList.toggle("is-active", isQuiz);
+        if (panelBody) panelBody.scrollTop = 0;
       }
 
       function openPanel(defaultTab) {
@@ -3634,6 +3674,7 @@
         switchPanelTab(defaultTab || "summary");
         panelBackdrop.classList.add("is-open");
         panelBackdrop.setAttribute("aria-hidden", "false");
+        if (panelBody) panelBody.scrollTop = 0;
         playSfx("note");
         closePanelBtn.focus();
       }

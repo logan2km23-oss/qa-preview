@@ -2,10 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>중2 영어 문법 모션 수업 — 1학기 (1~4과)</title>
 <style>
   :root {
+    color-scheme: light;
     --cream: #fffcf4;
     --paper: #f7f1e1;
     --paper-deep: #efe6d0;
@@ -38,12 +40,13 @@
     padding: 0;
     width: 100%;
     height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
     background-color: var(--cream);
     background-image:
-      radial-gradient(rgba(22, 40, 68, 0.065) 1.2px, transparent 1.2px),
-      linear-gradient(180deg, rgba(242, 201, 76, 0.04) 0%, rgba(255, 252, 244, 0) 40%);
-    background-size: 24px 24px, 100% 100%;
+      radial-gradient(rgba(22, 40, 68, 0.065) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -161,10 +164,14 @@
     flex-shrink: 0;
   }
 
+  .top-controls .ui-btn {
+    white-space: nowrap;
+  }
+
   /* ===== Bottom Controls (Raised above any corner badges) ===== */
   .bottom-controls {
     position: fixed;
-    bottom: 28px;
+    bottom: max(22px, env(safe-area-inset-bottom, 0px));
     left: 18px;
     right: 18px;
     display: flex;
@@ -188,10 +195,14 @@
     box-shadow: var(--shadow-ink-sm);
     font-size: 0.88rem;
     font-weight: 700;
-    max-width: min(62vw, 460px);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    max-width: min(62vw, 480px);
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  #stepTopicText {
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .step-label__count {
@@ -203,6 +214,7 @@
     font-size: 0.8rem;
     font-weight: 800;
     flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .nav-group {
@@ -214,25 +226,43 @@
     padding: 5px;
     border-radius: 15px;
     border: 2px dashed rgba(22, 40, 68, 0.25);
+    flex-shrink: 0;
   }
 
   /* ===== Main Deck Stage ===== */
   .deck {
-    position: relative;
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
     cursor: pointer;
+    z-index: 1;
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(rgba(22, 40, 68, 0.065) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
   }
 
   .slide {
     position: absolute;
     inset: 0;
-    padding: 72px 28px 92px;
+    width: 100%;
+    height: 100%;
+    padding: 78px 28px 108px;
+    scroll-padding-top: 78px;
+    scroll-padding-bottom: 108px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(rgba(22, 40, 68, 0.065) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    background-attachment: local;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -240,6 +270,13 @@
     transition: opacity 0.32s var(--ease-smooth), transform 0.32s var(--ease-smooth), visibility 0.32s;
     overflow-y: auto;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .slide::after {
+    content: "";
+    display: block;
+    flex: 0 0 1px;
   }
 
   .slide.is-active {
@@ -467,6 +504,10 @@
     align-items: stretch;
   }
 
+  .topic-body > * {
+    min-width: 0;
+  }
+
   /* ===== Cards ===== */
   .sketch-card {
     background: var(--cream);
@@ -645,8 +686,9 @@
 
   .sticky-note {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
+    max-width: 100%;
     padding: 8px 13px;
     border: 2px solid var(--ink);
     border-radius: 8px;
@@ -711,6 +753,11 @@
     margin-bottom: 10px;
   }
 
+  .examples-head > div {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
   .examples-hint {
     font-size: 0.78rem;
     font-weight: 700;
@@ -718,13 +765,15 @@
   }
 
   .reveal-all-btn {
-    padding: 4px 10px;
+    padding: 5px 10px;
     background: var(--paper);
     border: 2px solid var(--ink);
     border-radius: 8px;
     font-size: 0.78rem;
     font-weight: 800;
     box-shadow: 2px 2px 0 var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .reveal-all-btn:hover {
@@ -757,6 +806,14 @@
     font-weight: 700;
     line-height: 1.6;
     color: var(--ink);
+  }
+
+  .blank-wrap {
+    white-space: nowrap;
+  }
+
+  .blank-wrap .blank-btn {
+    margin-right: 1px;
   }
 
   .blank-btn {
@@ -799,6 +856,8 @@
   /* ===== Final Summary Slide ===== */
   .summary-shell {
     width: min(1160px, 100%);
+    max-width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -830,7 +889,10 @@
 
   .table-wrap {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     background: var(--cream);
     border: 3px solid var(--ink);
     border-radius: 16px;
@@ -904,7 +966,7 @@
     inset: 0;
     background: rgba(22, 40, 68, 0.52);
     backdrop-filter: blur(2px);
-    z-index: 80;
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -923,6 +985,7 @@
 
   .study-panel {
     width: min(920px, 100%);
+    max-width: 100%;
     max-height: min(88vh, 820px);
     background: var(--cream);
     border: 3.5px solid var(--ink);
@@ -952,7 +1015,9 @@
 
   .panel-tabs {
     display: inline-flex;
+    flex-wrap: wrap;
     gap: 8px;
+    min-width: 0;
   }
 
   .panel-tab {
@@ -963,6 +1028,12 @@
     font-size: 0.92rem;
     font-weight: 800;
     box-shadow: 2px 2px 0 var(--ink);
+    white-space: nowrap;
+  }
+
+  #panelCloseBtn {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .panel-tab.is-active {
@@ -973,11 +1044,16 @@
   .panel-body {
     padding: 18px;
     overflow-y: auto;
+    overflow-x: hidden;
     flex: 1;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
   }
 
   .panel-view {
     display: none;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .panel-view.is-active {
@@ -1560,8 +1636,28 @@
   /* ===== Responsive (Tablets & Student Phones) ===== */
   @media (max-width: 920px) {
     .slide {
-      padding: 68px 16px 88px;
+      padding: calc(74px + env(safe-area-inset-top, 0px)) 16px calc(112px + env(safe-area-inset-bottom, 0px));
+      scroll-padding-top: 74px;
+      scroll-padding-bottom: 112px;
       justify-content: flex-start;
+    }
+
+    .topic-shell,
+    .summary-shell {
+      margin: 0;
+    }
+
+    .intro-wrap {
+      margin-top: 18px;
+    }
+
+    .panel-backdrop {
+      padding: calc(66px + env(safe-area-inset-top, 0px)) 14px calc(20px + env(safe-area-inset-bottom, 0px));
+      align-items: flex-start;
+    }
+
+    .study-panel {
+      max-height: calc(100dvh - 86px);
     }
 
     .topic-body[data-step="2"],
@@ -1575,29 +1671,201 @@
     }
   }
 
+  @media (max-width: 700px) {
+    .table-wrap {
+      overflow-x: visible;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .summary-table {
+      display: block;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .summary-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .summary-table tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-table tbody tr {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 10px;
+      padding: 12px 13px;
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .summary-table td {
+      display: block;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    .summary-table td.td-lesson {
+      grid-column: 1;
+      align-self: center;
+      padding: 2px 8px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 7px;
+      font-size: 0.82rem;
+    }
+
+    .summary-table td.td-title {
+      grid-column: 2;
+      align-self: center;
+      font-size: 0.95rem;
+      word-break: keep-all;
+    }
+
+    .summary-table td.td-formula,
+    .summary-table td.td-example,
+    .summary-table td.td-note {
+      grid-column: 1 / -1;
+      padding-top: 6px;
+      border-top: 1.5px dashed rgba(22, 40, 68, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .summary-table td.td-formula::before,
+    .summary-table td.td-example::before,
+    .summary-table td.td-note::before {
+      content: attr(data-label);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .summary-table td.td-note::before {
+      color: var(--red);
+    }
+  }
+
   @media (max-width: 600px) {
     .top-controls {
-      top: 12px;
+      top: calc(12px + env(safe-area-inset-top, 0px));
       left: 10px;
       right: 10px;
+      gap: 6px;
     }
 
     .bottom-controls {
-      bottom: 22px;
+      bottom: max(12px, env(safe-area-inset-bottom, 0px));
       left: 10px;
       right: 10px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .slide {
+      padding: calc(70px + env(safe-area-inset-top, 0px)) 12px calc(114px + env(safe-area-inset-bottom, 0px));
+      scroll-padding-top: 70px;
+      scroll-padding-bottom: 114px;
+    }
+
+    .sketch-card {
+      padding: 14px 14px;
     }
 
     .ui-btn {
-      padding: 7px 10px;
-      font-size: 0.82rem;
-      min-height: 40px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      min-height: 38px;
+      gap: 5px;
     }
 
     .step-label {
-      padding: 6px 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: none;
+      padding: 6px 9px;
+      min-height: 38px;
+      border-radius: 14px;
+      font-size: 0.73rem;
+      line-height: 1.25;
+      gap: 6px;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    .step-label__count {
+      padding: 2px 6px;
+      font-size: 0.69rem;
+    }
+
+    .nav-group {
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .nav-group .ui-btn {
+      padding: 6px 9px;
       font-size: 0.78rem;
-      max-width: 48vw;
+      min-height: 36px;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .panel-backdrop {
+      padding: calc(64px + env(safe-area-inset-top, 0px)) 10px calc(16px + env(safe-area-inset-bottom, 0px));
+      align-items: flex-start;
+    }
+
+    .study-panel {
+      max-height: calc(100dvh - 82px);
+    }
+
+    .panel-header {
+      padding: 10px 10px;
+      gap: 6px;
+    }
+
+    .panel-tabs {
+      gap: 6px;
+    }
+
+    .panel-tab {
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    #panelCloseBtn {
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      min-height: 34px;
+    }
+
+    .panel-body {
+      padding: 12px;
     }
 
     .step-pills {
@@ -1609,7 +1877,9 @@
     }
 
     .s4-board {
-      grid-template-columns: repeat(3, minmax(66px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      max-width: 310px;
       gap: 6px;
       padding: 8px;
     }
@@ -2221,7 +2491,7 @@
               <rect x="30" y="98" width="24" height="12" rx="2" fill="#fff6d1" stroke="#162844" stroke-width="2.2" />
               <line x1="194" y1="146" x2="194" y2="108" stroke="#162844" stroke-width="3" />
               <rect x="182" y="98" width="24" height="12" rx="2" fill="#fff6d1" stroke="#162844" stroke-width="2.2" />
-              <text x="117" y="136" text-anchor="middle" font-size="11" font-weight="900" fill="#162844">STADIUM</text>
+              <text x="117" y="125" text-anchor="middle" font-size="11" font-weight="900" fill="#162844">STADIUM</text>
 
               <!-- Conditional Arrow -->
               <path d="M208,144 Q226,136 238,144" fill="none" stroke="#d64541" stroke-width="3" stroke-dasharray="4 3" />
@@ -2559,20 +2829,36 @@
   const deckEl = document.getElementById('deck');
 
   function renderExampleParts(parts) {
-    return parts.map((p) => {
-      if (typeof p === 'string') return p;
-      return `<button type="button" class="blank-btn" data-answer="${p.blank}" aria-label="빈칸 정답 보기">_____</button>`;
-    }).join('');
+    let out = '';
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      if (typeof p === 'string') {
+        out += p;
+      } else {
+        const btn = `<button type="button" class="blank-btn" data-answer="${p.blank}" aria-label="빈칸 정답 보기">_____</button>`;
+        const next = parts[i + 1];
+        if (typeof next === 'string') {
+          const punctMatch = next.match(/^([.,!?;:]+)([\s\S]*)$/);
+          if (punctMatch) {
+            out += `<span class="blank-wrap">${btn}${punctMatch[1]}</span>${punctMatch[2]}`;
+            i++;
+            continue;
+          }
+        }
+        out += btn;
+      }
+    }
+    return out;
   }
 
   function buildSummaryTableHTML(forPanel) {
     const rows = TOPICS.map((t) => `
       <tr data-jump-slide="${t.id}" tabindex="0" role="button" aria-label="${t.lesson} ${t.title} 슬라이드로 이동">
-        <td class="td-lesson">${t.lesson}</td>
-        <td><strong>${t.title}</strong></td>
-        <td class="td-formula">${t.formulaMain.replace(/<br>/g, ' / ')}</td>
-        <td class="td-example">${t.summaryExample}</td>
-        <td>${t.stickyText}</td>
+        <td class="td-lesson" data-label="과">${t.lesson}</td>
+        <td class="td-title" data-label="문법 항목"><strong>${t.title}</strong></td>
+        <td class="td-formula" data-label="핵심 공식">${t.formulaMain.replace(/<br>/g, ' / ')}</td>
+        <td class="td-example" data-label="대표 예문">${t.summaryExample}</td>
+        <td class="td-note" data-label="주의 / 팁">${t.stickyText}</td>
       </tr>
     `).join('');
 
@@ -3118,6 +3404,38 @@
 
   let currentIdx = 0;
 
+  function getOffsetTopWithin(el, container) {
+    let top = 0;
+    let node = el;
+    while (node && node !== container) {
+      top += node.offsetTop;
+      node = node.offsetParent;
+    }
+    return top;
+  }
+
+  function scrollCardIntoView(slideEl, targetEl, instant) {
+    if (!slideEl || !targetEl) return;
+    if (slideEl.scrollHeight <= slideEl.clientHeight + 4) return;
+
+    const topControls = document.querySelector('.top-controls');
+    const bottomControls = document.querySelector('.bottom-controls');
+    const topSafe = topControls ? Math.max(70, topControls.getBoundingClientRect().bottom + 12) : 74;
+    const bottomSafe = bottomControls ? Math.max(90, window.innerHeight - bottomControls.getBoundingClientRect().top + 12) : 104;
+
+    const cardTop = getOffsetTopWithin(targetEl, slideEl);
+    const cardHeight = targetEl.offsetHeight;
+    const viewTop = slideEl.scrollTop + topSafe;
+    const viewBottom = slideEl.scrollTop + slideEl.clientHeight - bottomSafe;
+
+    if (cardTop >= viewTop - 2 && cardTop + cardHeight <= viewBottom + 2) return;
+
+    const maxScroll = Math.max(0, slideEl.scrollHeight - slideEl.clientHeight);
+    const desired = Math.max(0, Math.min(maxScroll, cardTop - topSafe));
+    const behavior = (instant || prefersReducedMotion()) ? 'auto' : 'smooth';
+    slideEl.scrollTo({ top: desired, behavior });
+  }
+
   function applyState(newIdx, opts) {
     const options = opts || {};
     const clamped = Math.max(0, Math.min(TIMELINE.length - 1, newIdx));
@@ -3160,14 +3478,30 @@
       if (prevItem.slide !== nextItem.slide || (nextItem.step === 1 && prevItem.step !== 1)) {
         enterScene(nextItem.slide, false);
       }
+
+      /* Scroll active card into view safely between top & bottom fixed controls */
+      if (slideEl) {
+        const isSlideSwitch = prevItem.slide !== nextItem.slide;
+        if (nextItem.step <= 1) {
+          if (isSlideSwitch) {
+            slideEl.scrollTop = 0;
+          } else {
+            slideEl.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          }
+        } else {
+          const activeCard = slideEl.querySelector(`[data-reveal-step="${nextItem.step}"]`);
+          requestAnimationFrame(() => {
+            scrollCardIntoView(slideEl, activeCard, isSlideSwitch);
+          });
+        }
+      }
     } else {
       clearSceneTimers();
-    }
-
-    /* Reset scroll on slide switch */
-    if (prevItem.slide !== nextItem.slide) {
-      const activeSlide = document.querySelector('.slide.is-active');
-      if (activeSlide) activeSlide.scrollTop = 0;
+      /* Reset scroll on non-topic slide switch */
+      if (prevItem.slide !== nextItem.slide) {
+        const activeSlide = document.querySelector('.slide.is-active');
+        if (activeSlide) activeSlide.scrollTop = 0;
+      }
     }
 
     /* Update Progress Bar & Labels */
@@ -3531,14 +3865,16 @@
     /* Touch Swipe Support for Student Phones */
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchInTable = false;
     deckEl.addEventListener('touchstart', (e) => {
       if (panelOpen || e.touches.length !== 1) return;
+      touchInTable = Boolean(e.target.closest('.table-wrap'));
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
 
     deckEl.addEventListener('touchend', (e) => {
-      if (panelOpen || e.changedTouches.length !== 1) return;
+      if (panelOpen || touchInTable || e.changedTouches.length !== 1) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
