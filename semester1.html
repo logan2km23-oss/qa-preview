@@ -24,12 +24,12 @@
     --font-serif: Georgia, "Times New Roman", serif;
     --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
     --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
-    --dur-pull: 0.9s;
-    /* Design v6: Classroom TV vh-based typography & diagram caps */
-    --text-display: clamp(36px, 7.5vh, 84px);
-    --text-body: clamp(16px, 2.6vh, 24px);
-    --text-label: clamp(13px, 2vh, 16px);
-    --diagram-max-h: 38vh;
+    --dur-pull: 0.85s;
+    /* Design v9: Reference composition — vast paper, huge centered type */
+    --text-display: clamp(44px, 8.5vh, 96px);
+    --text-body: clamp(18px, 2.8vh, 28px);
+    --text-label: clamp(13px, 1.85vh, 15px);
+    --diagram-max-h: 46vh;
   }
 
   * {
@@ -133,7 +133,7 @@
     font-size: var(--text-label);
     font-weight: 600;
     letter-spacing: -0.01em;
-    opacity: 0.72;
+    opacity: 0.46;
     position: relative;
     transition: opacity 0.22s ease, color 0.22s ease, transform 0.22s var(--ease-cine);
   }
@@ -218,22 +218,27 @@
     pointer-events: auto;
     display: inline-flex;
     align-items: baseline;
-    gap: 12px;
+    gap: 10px;
     padding: 4px 10px 4px 0;
     font-size: var(--text-label);
     font-weight: 600;
-    color: var(--ink-soft);
-    max-width: min(60vw, 540px);
+    color: var(--ink-faint);
+    max-width: min(56vw, 460px);
     min-width: 0;
     line-height: 1.3;
-    background: linear-gradient(90deg, rgba(246, 243, 235, 0.96) 75%, rgba(246, 243, 235, 0));
+    opacity: 0.65;
+    transition: opacity 0.2s ease;
+  }
+
+  .step-label:hover {
+    opacity: 1;
   }
 
   .step-label__count {
     font-family: var(--font-serif);
     font-size: var(--text-label);
     font-weight: 700;
-    color: var(--ink);
+    color: var(--ink-soft);
     letter-spacing: 0.02em;
     flex-shrink: 0;
     white-space: nowrap;
@@ -249,9 +254,8 @@
     pointer-events: auto;
     display: inline-flex;
     align-items: center;
-    gap: 24px;
+    gap: 22px;
     padding: 2px 4px 2px 16px;
-    background: linear-gradient(270deg, rgba(246, 243, 235, 0.96) 80%, rgba(246, 243, 235, 0));
     flex-shrink: 0;
   }
 
@@ -294,7 +298,7 @@
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    padding: calc(clamp(48px, 6.8vh, 72px) + env(safe-area-inset-top, 0px)) clamp(24px, 4vw, 64px) calc(clamp(50px, 7.2vh, 76px) + env(safe-area-inset-bottom, 0px));
+    padding: calc(clamp(56px, 8vh, 96px) + env(safe-area-inset-top, 0px)) clamp(40px, 8vw, 136px) calc(clamp(56px, 8vh, 96px) + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -305,7 +309,7 @@
   }
 
   body.is-picker .stage-view {
-    padding-bottom: calc(clamp(32px, 5vh, 60px) + env(safe-area-inset-bottom, 0px));
+    padding: calc(clamp(52px, 7vh, 84px) + env(safe-area-inset-top, 0px)) clamp(32px, 6vw, 96px) calc(clamp(36px, 5vh, 64px) + env(safe-area-inset-bottom, 0px));
   }
 
   .stage-view::after {
@@ -607,10 +611,10 @@
   }
 
   /* =========================================================
-     UNIT PICKER (MINIMAL EDITORIAL ROWS + HUGE NUMBERS)
+     UNIT PICKER (MINIMAL HUGE ROWS — LARGER TYPE, LESS TEXT)
      ========================================================= */
   .picker-shell {
-    width: min(1240px, 100%);
+    width: min(1260px, 100%);
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -623,28 +627,20 @@
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: clamp(8px, 1.4vh, 16px) 24px;
-    padding-bottom: clamp(12px, 2vh, 24px);
-    border-bottom: 1px solid var(--rule-strong);
+    gap: clamp(10px, 1.8vh, 20px) 24px;
+    padding-bottom: clamp(16px, 2.8vh, 32px);
+    border-bottom: 1.5px solid var(--rule-strong);
   }
 
   .picker-title-col {
     display: flex;
     flex-direction: column;
-    gap: clamp(4px, 0.8vh, 10px);
-  }
-
-  .picker-kicker {
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
+    gap: 4px;
   }
 
   .picker-title {
     margin: 0;
-    font-size: var(--text-display);
+    font-size: clamp(44px, 8.2vh, 92px);
     font-weight: 800;
     letter-spacing: -0.045em;
     line-height: 1.02;
@@ -653,24 +649,16 @@
     text-wrap: balance;
   }
 
-  .picker-sub {
-    margin: 2px 0 0;
-    font-size: clamp(16px, 2.3vh, 22px);
-    font-weight: 500;
-    color: var(--ink-soft);
-    line-height: 1.4;
-  }
-
   .picker-hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
   }
 
   .picker-progress-text {
-    font-size: var(--text-label);
-    font-weight: 600;
+    font-size: clamp(15px, 2.1vh, 19px);
+    font-weight: 700;
     color: var(--ink-soft);
     letter-spacing: 0.02em;
   }
@@ -690,10 +678,10 @@
     width: 100%;
     text-align: left;
     display: grid;
-    grid-template-columns: clamp(72px, 10vh, 120px) minmax(0, 1fr) auto 24px;
+    grid-template-columns: clamp(92px, 12vh, 144px) minmax(0, 1fr) auto 28px;
     align-items: center;
-    gap: 8px clamp(14px, 2.5vw, 32px);
-    padding: clamp(10px, 1.85vh, 24px) 4px;
+    gap: 10px clamp(18px, 3vw, 40px);
+    padding: clamp(16px, 2.8vh, 32px) 4px;
     border-bottom: 1px solid var(--rule);
     transition: border-color 0.25s ease, transform 0.3s var(--ease-cine);
   }
@@ -705,16 +693,16 @@
   .unit-row__num-col {
     display: flex;
     align-items: baseline;
-    gap: 8px;
+    gap: 10px;
   }
 
   .unit-num-huge {
-    font-size: clamp(34px, 5.6vh, 68px);
+    font-size: clamp(44px, 7vh, 84px);
     font-weight: 800;
     letter-spacing: -0.05em;
-    line-height: 0.95;
+    line-height: 0.94;
     color: transparent;
-    -webkit-text-stroke: 1.5px var(--ink);
+    -webkit-text-stroke: 1.7px var(--ink);
     transition: color 0.26s ease, -webkit-text-stroke-color 0.26s ease;
   }
 
@@ -723,7 +711,7 @@
   }
 
   .unit-done-check {
-    font-size: clamp(1rem, 2.2vh, 1.35rem);
+    font-size: clamp(1.2rem, 2.6vh, 1.65rem);
     font-weight: 800;
     color: var(--red);
     line-height: 1;
@@ -732,17 +720,17 @@
   .unit-row__info {
     display: flex;
     flex-direction: column;
-    gap: clamp(4px, 0.7vh, 8px);
+    gap: clamp(4px, 0.8vh, 10px);
     min-width: 0;
   }
 
   .unit-theme {
     margin: 0;
-    font-size: clamp(18px, 2.8vh, 28px);
+    font-size: clamp(24px, 3.8vh, 42px);
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     color: var(--ink);
-    line-height: 1.18;
+    line-height: 1.15;
     word-break: keep-all;
     text-wrap: balance;
   }
@@ -750,32 +738,21 @@
   .unit-points {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 18px;
+    gap: 4px 18px;
   }
 
   .unit-point-inline {
-    font-size: var(--text-label);
-    font-weight: 500;
+    font-size: clamp(15px, 2.2vh, 22px);
+    font-weight: 600;
     color: var(--ink-soft);
     display: inline-flex;
     align-items: baseline;
     gap: 6px;
   }
 
-  .unit-point-idx {
-    font-family: var(--font-serif);
-    font-size: var(--text-label);
-    color: var(--ink-faint);
-  }
-
   .unit-point-name {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .unit-point-motif {
     color: var(--ink-soft);
-    font-size: var(--text-label);
+    font-weight: 600;
   }
 
   /* Unframed small art thumbs melted into paper */
@@ -792,8 +769,8 @@
 
   .unit-thumb {
     margin: 0;
-    width: clamp(64px, 9.6vh, 92px);
-    height: clamp(42px, 6.2vh, 60px);
+    width: clamp(68px, 10vh, 96px);
+    height: clamp(44px, 6.4vh, 62px);
     overflow: hidden;
   }
 
@@ -806,7 +783,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    opacity: 0.72;
+    opacity: 0.68;
     mix-blend-mode: multiply;
     filter: saturate(0.75);
     -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 55%, transparent 100%);
@@ -816,210 +793,63 @@
 
   .unit-row:hover .unit-thumb__img {
     transform: scale(1.06);
-    opacity: 0.92;
+    opacity: 0.9;
     filter: saturate(0.95);
   }
 
   .unit-row__arrow {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     color: var(--ink-faint);
     transition: transform 0.28s var(--ease-cine), color 0.25s ease;
     justify-self: end;
   }
 
   .unit-row:hover .unit-row__arrow {
-    transform: translateX(5px);
+    transform: translateX(6px);
     color: var(--red);
   }
 
-  .picker-tip {
-    margin: clamp(10px, 1.8vh, 22px) 0 0;
-    font-size: var(--text-label);
-    font-weight: 500;
-    color: var(--ink-faint);
-    letter-spacing: 0.01em;
-  }
-
   /* =========================================================
-     TOPIC SHELL & MINIMAL 5-STEP BAR
+     TOPIC SHELL (DESIGN V9: VAST PAPER, CENTERED, ZERO CHROME)
      ========================================================= */
   .topic-shell {
-    width: min(1320px, 100%);
+    position: relative;
+    width: min(1280px, 100%);
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: clamp(10px, 1.8vh, 24px);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     margin: 0;
     padding: 0;
   }
 
-  .topic-meta-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 16px;
-    padding-bottom: clamp(8px, 1.3vh, 14px);
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .topic-meta-left {
+  /* Subtle sequential reveal dot rail (0 text elements) */
+  .v9-dots {
     display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px;
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--ink-soft);
-    letter-spacing: 0.02em;
-  }
-
-  .topic-meta-code {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    color: var(--ink);
-    font-size: var(--text-label);
-  }
-
-  .topic-meta-sep {
-    color: var(--ink-faint);
-  }
-
-  .step-nav {
-    display: inline-flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: clamp(12px, 1.6vw, 20px);
+    justify-content: center;
+    gap: 10px;
+    margin-top: clamp(18px, 3vh, 36px);
   }
 
-  .step-tab {
-    position: relative;
-    padding: 2px 0;
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--ink);
-    opacity: 0.36;
-    letter-spacing: -0.01em;
-    transition: opacity 0.22s ease, color 0.22s ease;
-    white-space: nowrap;
+  .v9-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(22, 40, 68, 0.16);
+    transition: background-color 0.35s ease, transform 0.35s var(--ease-cine);
+    padding: 0;
   }
 
-  .step-tab:hover {
-    opacity: 0.78;
+  .v9-dot:hover {
+    background: rgba(22, 40, 68, 0.44);
   }
 
-  .step-tab.is-done {
-    opacity: 0.62;
-  }
-
-  .step-tab.is-current {
-    opacity: 1;
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  .step-tab.is-current::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
-    height: 2px;
+  .v9-dot.is-active {
     background: var(--red);
-  }
-
-  /* =========================================================
-     STEP 1: OPEN HERO TYPOGRAPHY + QUIET ART + LINE-ART SCENE
-     ========================================================= */
-  .s1-hero-grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(140px, 21vh, 230px);
-    align-items: center;
-    gap: clamp(16px, 2.8vw, 40px);
-  }
-
-  .s1-hero-grid.is-art-failed {
-    grid-template-columns: 1fr;
-  }
-
-  .s1-hero-copy {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(6px, 1.1vh, 14px);
-    min-width: 0;
-    z-index: 2;
-  }
-
-  .scene-eyebrow {
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .scene-kicker {
-    font-size: var(--text-label);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: none;
-    color: var(--ink-soft);
-  }
-
-  .core-image-headline {
-    margin: 0;
-    font-size: clamp(36px, min(7.6vh, 5.1vw), 84px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.06;
-    color: var(--ink);
-    display: flex;
-    flex-direction: column;
-    gap: 0.1em;
-    word-break: keep-all;
-    text-wrap: balance;
-    max-width: 100%;
-  }
-
-  .core-term-outline {
-    display: block;
-    font-size: clamp(19px, min(3.3vh, 2.6vw), 36px);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-    color: transparent;
-    -webkit-text-stroke: 1.3px var(--ink);
-    word-break: keep-all;
-    text-wrap: balance;
-  }
-
-  .core-metaphor-solid {
-    display: block;
-    color: var(--ink);
-    word-break: keep-all;
-    text-wrap: balance;
-  }
-
-  .core-image-sub {
-    margin: 2px 0 0;
-    max-width: 44em;
-    font-size: clamp(16px, 2.35vh, 22px);
-    font-weight: 600;
-    color: var(--ink-soft);
-    line-height: 1.46;
-    word-break: keep-all;
-    text-wrap: balance;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .s1-eyebrow-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 12px;
+    transform: scale(1.28);
   }
 
   .kw-motif-arrow {
@@ -1046,42 +876,64 @@
     overflow: visible;
   }
 
-  .kw-recall-tag,
-  .kw-preview-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 8px;
-    border: 1px solid rgba(229, 57, 53, 0.36);
-    background: var(--red-faint);
-    color: var(--red);
-    font-size: clamp(11px, 1.55vh, 13px);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-    white-space: nowrap;
-  }
-
-  .kw-preview-tag {
-    border-style: dashed;
-  }
-
-  /* Quiet Unframed Art Illustration fading into #f6f3eb paper */
-  .scene-art-card {
-    margin: 0;
-    width: 100%;
+  /* =========================================================
+     STEP 1: 핵심 키워드 — GIANT KEYWORD + ONE-LINER + QUIET ART
+     CLICK -> FOCUS-PULL TO SIGNATURE MOTION SCENE
+     ========================================================= */
+  .s1-v9 {
     position: relative;
-  }
-
-  .scene-art-card.is-failed {
-    display: none;
-  }
-
-  .scene-art-media {
     width: 100%;
-    aspect-ratio: 1 / 1;
-    max-height: clamp(140px, 21vh, 230px);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .s1-v9-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3.2vh, 36px);
+    transition: opacity 0.65s var(--ease-cine), transform 0.65s var(--ease-cine), filter 0.65s var(--ease-cine);
+  }
+
+  .s1-v9-keyword {
+    margin: 0;
+    font-size: clamp(64px, 13vh, 150px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.06;
+    color: var(--ink);
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+
+  .s1-v9-oneliner {
+    margin: 0;
+    font-size: clamp(24px, 4vh, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.38;
+    color: var(--ink);
+    max-width: min(920px, 92%);
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+
+  .s1-v9-art {
+    margin: clamp(10px, 2vh, 24px) 0 0;
+    width: clamp(104px, 16vh, 168px);
+    height: clamp(104px, 16vh, 168px);
     overflow: hidden;
+    flex-shrink: 0;
+    transition: opacity 0.55s var(--ease-cine), transform 0.55s var(--ease-cine), filter 0.55s var(--ease-cine);
+  }
+
+  .s1-v9-art.is-failed {
+    display: none;
   }
 
   .scene-art-img {
@@ -1089,11 +941,11 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    opacity: 0.74;
+    opacity: 0.62;
     mix-blend-mode: multiply;
-    filter: saturate(0.76) contrast(0.96);
-    -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
-    mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
+    filter: saturate(0.72) contrast(0.95);
+    -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 42%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
+    mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 42%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
     transform-origin: center center;
     animation: kenBurnsWhisper 22s ease-in-out infinite alternate;
     will-change: transform;
@@ -1104,71 +956,64 @@
     100% { transform: scale(1.05) translate3d(-1%, -0.8%, 0); }
   }
 
-  /* Open Minimal Line-Art Stage */
-  .scene-open-stage {
-    padding-top: clamp(10px, 1.6vh, 18px);
-    border-top: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(4px, 0.9vh, 12px);
+  /* When clicked: hero softly recedes behind, scene motion rises sharp center stage */
+  .s1-v9.is-scene-active .s1-v9-hero {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    filter: blur(11px);
+    transform: scale(0.92);
+    pointer-events: none;
   }
 
-  .scene-open-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+  .s1-v9.is-scene-active .s1-v9-art {
+    opacity: 0;
+    pointer-events: none;
   }
 
-  .scene-open-label {
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .text-action-btn {
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--ink-soft);
-    padding: 2px 2px;
-    position: relative;
-    transition: color 0.2s ease;
-  }
-
-  .text-action-btn:hover:not(:disabled) {
-    color: var(--red);
-  }
-
-  .text-action-btn:disabled {
-    opacity: 0.28;
-    cursor: not-allowed;
-  }
-
-  .scene-stage {
-    width: 100%;
-    min-height: 0;
-    max-height: var(--diagram-max-h);
+  .s1-v9-motion {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(2px, 0.5vh, 8px) 0;
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.95) translateY(16px);
+    pointer-events: none;
+    transition: opacity 0.68s var(--ease-cine), transform 0.68s var(--ease-cine), filter 0.68s var(--ease-cine);
+  }
+
+  .s1-v9.is-scene-active .s1-v9-motion {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+  }
+
+  .scene-stage {
+    width: 100%;
+    max-width: min(860px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(6px, 1vh, 14px) 0;
   }
 
   .scene-controls {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 20px;
-    margin-top: clamp(4px, 0.8vh, 10px);
+    gap: 10px 26px;
+    margin-top: clamp(12px, 2vh, 22px);
   }
 
   .scene-chip-btn {
-    padding: 3px 2px;
+    padding: 4px 2px;
     font-family: var(--font-serif);
-    font-size: clamp(14px, 2.1vh, 17px);
+    font-size: clamp(18px, 2.6vh, 24px);
     font-weight: 700;
     color: var(--ink-soft);
     position: relative;
@@ -1201,64 +1046,114 @@
 
   .scene-chip-btn--ko {
     font-family: var(--font-sans);
+    font-size: clamp(16px, 2.3vh, 21px);
+    font-weight: 700;
+  }
+
+  .text-action-btn {
     font-size: var(--text-label);
     font-weight: 600;
+    color: var(--ink-soft);
+    padding: 2px 2px;
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .text-action-btn:hover:not(:disabled) {
+    color: var(--red);
+  }
+
+  .text-action-btn:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
   }
 
   /* =========================================================
-     STEP 2: CORE CONCEPT — 8 CONCEPT-NATIVE DIAGRAMS + SPARSE COPY
+     STEP 2: 개념 — GHOSTED KEYWORD BEHIND + ONE HUGE LINE ABOVE
+     + ONE LARGE CONCEPT-NATIVE DIAGRAM CENTER STAGE
      ========================================================= */
-  .concept-scene {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(10px, 1.7vh, 22px);
-  }
-
-  .concept-headline {
-    margin: 0;
-    font-size: clamp(26px, min(4.6vh, 3.6vw), 52px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-    color: var(--ink);
-    max-width: 100%;
-    word-break: keep-all;
-    text-wrap: balance;
-  }
-
-  /* Concept-Native Diagram Stage */
-  .concept-diagram-wrap {
+  .s2-v9 {
+    position: relative;
     width: 100%;
-    padding: clamp(8px, 1.4vh, 16px) 0 clamp(8px, 1.3vh, 14px);
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(4px, 0.8vh, 10px);
-  }
-
-  .concept-diagram-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .concept-visual-stage {
-    width: 100%;
-    min-height: 0;
-    max-height: 31vh;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(2px, 0.6vh, 8px) 0;
+    gap: clamp(22px, 4.2vh, 48px);
+    cursor: pointer;
+  }
+
+  .s2-v9-ghost {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1.04);
+    font-size: clamp(92px, 20vh, 220px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--ink);
+    opacity: 0.065;
+    filter: blur(10px);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+  }
+
+  .s2-v9-line-slot {
+    position: relative;
+    z-index: 2;
+    width: min(1040px, 100%);
+    min-height: clamp(64px, 11vh, 128px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .s2-v9-line {
+    margin: 0;
+    font-size: clamp(28px, 5vh, 56px);
+    font-weight: 800;
+    letter-spacing: -0.038em;
+    line-height: 1.28;
+    color: var(--ink);
+    text-align: center;
+    word-break: keep-all;
+    text-wrap: balance;
+    animation: v9FocusPullLine 0.62s var(--ease-cine) both;
+  }
+
+  .s2-v9-line em,
+  .s2-v9-line mark {
+    font-style: normal;
+    background: transparent;
+    color: var(--red);
+    font-weight: 800;
+  }
+
+  @keyframes v9FocusPullLine {
+    0%   { opacity: 0; transform: scale(0.95) translateY(14px); filter: blur(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+  }
+
+  .concept-visual-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 0;
+    max-height: var(--diagram-max-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(4px, 0.8vh, 12px) 0;
   }
 
   .concept-svg {
     width: auto;
-    max-width: min(760px, 100%);
-    max-height: clamp(128px, 21.5vh, 215px);
+    max-width: min(860px, 100%);
+    max-height: clamp(190px, 34vh, 330px);
     height: auto;
     overflow: visible;
   }
@@ -1268,26 +1163,17 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 4px 20px;
-    margin-top: clamp(4px, 0.8vh, 10px);
+    gap: 6px 24px;
+    margin-top: clamp(10px, 1.8vh, 20px);
   }
 
   .cd-footnote {
-    margin: clamp(4px, 0.7vh, 8px) 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 4px 14px;
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--ink-soft);
-    text-align: center;
+    display: none;
   }
 
   .cd-strike {
     font-family: var(--font-serif);
-    font-size: var(--text-label);
+    font-size: clamp(16px, 2.2vh, 20px);
     font-weight: 700;
     color: var(--red);
   }
@@ -2231,217 +2117,90 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .concept-caption {
-    margin: 0;
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--ink-soft);
-    line-height: 1.38;
-  }
-
-  .concept-body-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(16px, 3vw, 44px);
-    align-items: start;
-  }
-
-  .concept-points {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(6px, 1.1vh, 14px);
-  }
-
-  .concept-points li {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 10px;
-    align-items: baseline;
-    font-size: clamp(15px, 2.15vh, 20px);
-    font-weight: 500;
-    line-height: 1.42;
-    color: var(--ink);
-  }
-
-  .concept-pt-num {
-    font-family: var(--font-sans);
-    font-size: clamp(12px, 1.7vh, 14px);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--ink-soft);
-    white-space: nowrap;
-  }
-
-  .concept-points li.concept-pt--predict .concept-pt-num {
-    color: var(--red);
-  }
-
-  .contrast-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(8px, 1.3vh, 16px);
-    padding-left: clamp(16px, 2.4vw, 30px);
-    border-left: 1px solid var(--rule);
-  }
-
-  .contrast-kicker {
-    font-size: clamp(12px, 1.7vh, 14px);
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: var(--ink-faint);
-    margin-bottom: -4px;
-  }
-
-  .contrast-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .contrast-label {
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    color: var(--ink-soft);
-  }
-
-  .contrast-item--target .contrast-label {
-    color: var(--red);
-  }
-
-  .contrast-en {
-    font-family: var(--font-serif);
-    font-size: clamp(16px, 2.4vh, 23px);
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.35;
-  }
-
-  .contrast-note {
-    font-size: var(--text-label);
-    font-weight: 500;
-    color: var(--ink-soft);
-    line-height: 1.4;
-  }
-
   /* =========================================================
-     STEP 3: FORMULA ANATOMY (GIANT TYPOGRAPHY + FOCUS-PULL PIECES)
+     STEP 3: 공식 — GIANT FORMULA CENTER + BLUR-TO-SHARP + RED STRIKETHROUGH AT END
      ========================================================= */
-  .formula-scene {
+  .s3-v9 {
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: clamp(12px, 2.2vh, 30px);
-  }
-
-  .formula-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: clamp(28px, 5.5vh, 64px);
+    cursor: pointer;
   }
 
-  .formula-head__meta {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 14px;
-  }
-
-  .formula-progress-text {
-    font-family: var(--font-serif);
-    font-size: var(--text-label);
-    font-weight: 700;
-    color: var(--red);
-  }
-
-  .formula-stage__actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-  }
-
-  /* Center-stage giant formula row */
   .formula-pieces {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: clamp(12px, 2vh, 20px) clamp(10px, 1.8vw, 26px);
-    padding: clamp(14px, 2.8vh, 36px) 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+    justify-content: center;
+    gap: clamp(14px, 2.4vh, 28px) clamp(12px, 1.8vw, 28px);
+    max-width: min(1240px, 100%);
   }
 
   .formula-piece-wrap {
     display: inline-flex;
     align-items: baseline;
-    gap: clamp(10px, 1.6vw, 20px);
+    gap: clamp(12px, 1.8vw, 26px);
     min-width: 0;
   }
 
   .formula-connector {
     font-family: var(--font-serif);
-    font-size: clamp(24px, 4.2vh, 46px);
-    font-weight: 400;
-    color: var(--red);
+    font-size: clamp(32px, 6.2vh, 72px);
+    font-weight: 700;
+    color: var(--ink-soft);
     line-height: 1;
-    opacity: 0.72;
+    opacity: 0.14;
+    filter: blur(8px);
+    transition: opacity 0.6s var(--ease-cine), filter 0.6s var(--ease-cine);
+  }
+
+  .formula-connector.is-built {
+    opacity: 0.55;
+    filter: blur(0px);
   }
 
   .formula-piece {
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: clamp(4px, 0.8vh, 8px);
+    display: inline-flex;
+    align-items: baseline;
     padding: 4px 2px;
-    transition: opacity 0.6s var(--ease-cine), filter 0.6s var(--ease-cine), transform 0.6s var(--ease-cine);
+    text-align: center;
+    transition: opacity 0.65s var(--ease-cine), filter 0.65s var(--ease-cine), transform 0.65s var(--ease-cine);
   }
 
   .formula-piece__token {
-    font-family: var(--font-serif);
-    font-size: clamp(24px, min(4.6vh, 3.4vw), 56px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    font-family: var(--font-sans);
+    font-size: clamp(40px, 8vh, 96px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
     color: var(--ink);
-    transition: opacity 0.6s var(--ease-cine), filter 0.6s var(--ease-cine), transform 0.6s var(--ease-cine);
+    white-space: nowrap;
+    transition: opacity 0.65s var(--ease-cine), filter 0.65s var(--ease-cine), transform 0.65s var(--ease-cine), color 0.35s ease;
   }
 
-  .formula-piece__role {
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--ink-soft);
-    line-height: 1.42;
-    max-width: 240px;
-    transition: opacity 0.55s var(--ease-cine), filter 0.55s var(--ease-cine);
-  }
-
-  .formula-piece__hint {
-    font-size: var(--text-label);
+  .formula-piece__token.is-en {
+    font-family: var(--font-serif);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-    text-transform: uppercase;
+    letter-spacing: -0.025em;
   }
 
-  /* Unbuilt pieces stay blurred in background waiting for focus pull */
+  .formula-piece.is-key.is-built .formula-piece__token {
+    color: var(--red);
+  }
+
   .formula-piece:not(.is-built) .formula-piece__token {
-    opacity: 0.16;
-    filter: blur(8px);
-    transform: scale(0.95);
-  }
-
-  .formula-piece:not(.is-built) .formula-piece__role {
-    opacity: 0;
-    filter: blur(5px);
+    opacity: 0.12;
+    filter: blur(11px);
+    transform: scale(0.94);
   }
 
   .formula-piece:not(.is-built):hover .formula-piece__token {
-    opacity: 0.36;
-    filter: blur(4px);
+    opacity: 0.3;
+    filter: blur(5px);
   }
 
   .formula-piece.is-built .formula-piece__token {
@@ -2450,408 +2209,295 @@
     transform: scale(1);
   }
 
-  .formula-piece.is-built .formula-piece__role {
-    opacity: 1;
-    filter: blur(0px);
-  }
-
-  .formula-piece.is-built .formula-piece__hint {
-    color: var(--red);
-  }
-
-  .formula-sub-line {
-    font-size: var(--text-body);
-    font-weight: 600;
-    color: var(--ink);
-    margin: -4px 0 0;
-  }
-
-  /* Wrong Form: Small Red Strikethrough Beneath */
-  .wrong-minimal {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(6px, 1vh, 12px);
-  }
-
-  .wrong-minimal__list {
+  /* Wrong form: small red strikethrough below ONLY at end */
+  .s3-v9-wrong {
+    min-height: clamp(32px, 5vh, 52px);
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px 22px;
+    justify-content: center;
+    gap: 8px 28px;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(12px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.65s var(--ease-cine), filter 0.65s var(--ease-cine), transform 0.65s var(--ease-cine);
+  }
+
+  .s3-v9-wrong.is-shown {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
   }
 
   .wrong-strike-item {
     font-family: var(--font-serif);
-    font-size: clamp(15px, 2.2vh, 19px);
+    font-size: clamp(18px, 2.7vh, 28px);
     font-weight: 700;
     color: var(--red);
+    letter-spacing: -0.015em;
   }
 
   .wrong-strike-item del {
-    text-decoration-thickness: 1.8px;
+    text-decoration-thickness: 2px;
     text-decoration-color: var(--red);
   }
 
-  .wrong-minimal__why {
-    margin: 0;
-    font-size: clamp(16px, 2.3vh, 21px);
-    font-weight: 500;
-    color: var(--ink-soft);
-    line-height: 1.48;
-    max-width: 100%;
-  }
-
-  .sticky-note {
-    display: inline-flex;
-    align-items: baseline;
-    align-self: flex-start;
-    gap: 10px;
-    margin-top: 4px;
-    padding: 6px 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    border-bottom: 1px dashed var(--rule-strong);
-    transition: color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-cine);
-  }
-
-  .sticky-note:hover {
-    color: var(--red);
-    border-bottom-color: var(--red);
-  }
-
-  .sticky-note.is-boing {
-    animation: subtleNudge 0.35s var(--ease-cine);
-  }
-
-  @keyframes subtleNudge {
-    0%   { transform: translateY(0); }
-    40%  { transform: translateY(-4px); }
-    100% { transform: translateY(0); }
-  }
-
-  .sticky-note__label {
-    font-size: 0.9375rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--red);
-  }
-
   /* =========================================================
-     STEP 4: EXAMPLES (ONE SENTENCE AT A TIME LARGE + BLANK FLIP)
+     STEP 4: 예문 — EXACT REFERENCE COMPOSITION
+     HUGE KOREAN TOP-CENTER + HUGE ENGLISH BELOW WITH BLANK SLOTS
      ========================================================= */
-  .examples-scene {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(14px, 2.6vh, 32px);
+  .s4-v9 {
     width: 100%;
-  }
-
-  .examples-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .examples-nav-tabs {
-    display: inline-flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .ex-tab-btn {
-    position: relative;
-    padding: 4px 0;
-    font-family: var(--font-serif);
-    font-size: var(--text-label);
-    font-weight: 700;
-    color: var(--ink-faint);
-    transition: color 0.2s ease;
-  }
-
-  .ex-tab-btn:hover {
-    color: var(--ink);
-  }
-
-  .ex-tab-btn.is-active {
-    color: var(--ink);
-  }
-
-  .ex-tab-btn.is-active::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
-    height: 2px;
-    background: var(--red);
-  }
-
-  .ex-tab-tag {
-    font-family: var(--font-sans);
-    font-size: var(--text-label);
-    font-weight: 700;
-    color: var(--red);
-    margin-left: 5px;
-  }
-
-  .examples-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  /* Single Large Focus Sentence Stage */
-  .example-focus-stage {
-    padding: clamp(18px, 4.5vh, 52px) 0;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: clamp(10px, 1.8vh, 18px);
-    animation: exFocusPull 0.65s var(--ease-cine) both;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
 
-  @keyframes exFocusPull {
-    0%   { opacity: 0; transform: scale(0.97) translateY(12px); filter: blur(6px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+  #examplesBodySlot {
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
 
-  .example-prev-ghost {
-    font-family: var(--font-serif);
-    font-size: clamp(18px, 2.8vh, 32px);
-    font-weight: 700;
-    color: var(--ink);
-    opacity: 0.2;
-    filter: blur(4px);
-    transform: scale(0.95);
-    transform-origin: left center;
-    margin-bottom: clamp(4px, 1vh, 10px);
-    pointer-events: none;
+  .example-focus-stage {
+    width: min(1160px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(28px, 5.8vh, 68px);
+    text-align: center;
+    animation: v9FocusPullLine 0.64s var(--ease-cine) both;
   }
 
   .example-ko {
-    font-size: var(--text-body);
-    font-weight: 500;
-    color: var(--ink-soft);
-    line-height: 1.48;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(28px, 5.2vh, 60px);
+    font-weight: 800;
+    letter-spacing: -0.038em;
+    line-height: 1.32;
+    color: var(--ink);
+    word-break: keep-all;
+    text-wrap: balance;
+    max-width: min(1040px, 100%);
   }
 
   .example-en {
+    margin: 0;
     font-family: var(--font-serif);
-    font-size: clamp(28px, min(5.8vh, 4.2vw), 60px);
+    font-size: clamp(34px, 6.4vh, 76px);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.35;
+    letter-spacing: -0.02em;
+    line-height: 1.42;
     color: var(--ink);
+    text-wrap: balance;
+    max-width: min(1140px, 100%);
   }
 
-  .example-list-all {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .example-item-row {
-    padding: clamp(10px, 1.8vh, 20px) 0;
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .example-item-row:last-child {
-    border-bottom: none;
-  }
-
-  .example-item-row .example-ko {
-    font-size: clamp(15px, 2.1vh, 20px);
-  }
-
-  .example-item-row .example-en {
-    font-size: clamp(20px, 3.1vh, 34px);
-  }
-
-  .example-row-meta {
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .example-row-stretch {
-    color: var(--red);
-  }
-
-  .example-pager {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: clamp(10px, 1.8vh, 18px);
-    border-top: 1px solid var(--rule);
-  }
-
-  /* 3D Paper-Slip Blank Flip (Kept & Restyled Minimal) */
+  /* Blank slot: rounded empty slot with subtle keyword motif icon; reveals bold red answer */
   .blank-wrap {
     white-space: nowrap;
   }
 
   .blank-btn {
     position: relative;
-    display: inline-grid;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     vertical-align: baseline;
-    min-width: 2.8em;
+    margin: 0 0.14em;
     padding: 0;
-    margin: 0 0.08em;
     background: transparent;
     border: none;
     font-family: var(--font-serif);
     font-size: inherit;
     font-weight: 700;
-    line-height: 1.2;
-    perspective: 42rem;
+    line-height: 1.15;
+    cursor: pointer;
   }
 
-  .blank-slip {
-    display: inline-grid;
-    transform-style: preserve-3d;
-    transform-origin: 50% 50%;
-    transition: transform 0.62s var(--ease-cine);
-  }
-
-  .blank-face {
-    grid-area: 1 / 1;
+  .blank-slot-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0 0.24em 0.04em;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    white-space: nowrap;
+    min-width: 2.35em;
+    height: 1.16em;
+    padding: 0 0.34em;
+    border-radius: 0.28em;
+    border: 2.5px dashed rgba(22, 40, 68, 0.38);
+    background: rgba(22, 40, 68, 0.03);
+    color: rgba(22, 40, 68, 0.42);
+    vertical-align: -0.1em;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.3s var(--ease-cine), color 0.25s ease;
   }
 
-  .blank-face--front {
-    color: var(--ink-faint);
-    border-bottom: 2px solid var(--ink);
-    transform: rotateX(0deg);
-    transition: color 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease-cine);
+  .blank-slot-pill svg {
+    width: 0.76em;
+    height: 0.62em;
+    display: block;
+    overflow: visible;
   }
 
-  .blank-btn:hover:not(.is-revealed) .blank-face--front {
+  .blank-btn:hover:not(.is-revealed) .blank-slot-pill {
+    border-color: var(--red);
     color: var(--red);
-    border-bottom-color: var(--red);
-    transform: translateY(-2px) rotateX(10deg);
+    background: var(--red-faint);
+    transform: translateY(-2px) scale(1.03);
   }
 
-  .blank-face--back {
+  .blank-answer {
+    display: none;
     color: var(--red);
-    border-bottom: 2.5px solid var(--red);
-    transform: rotateX(180deg);
+    font-weight: 700;
+    animation: v9AnswerPop 0.56s var(--ease-cine) both;
   }
 
-  .blank-btn.is-revealed .blank-slip {
-    transform: rotateX(180deg);
+  .blank-btn.is-revealed .blank-slot-pill {
+    display: none;
+  }
+
+  .blank-btn.is-revealed .blank-answer {
+    display: inline;
+  }
+
+  @keyframes v9AnswerPop {
+    0%   { opacity: 0; filter: blur(8px); transform: scale(0.92); }
+    100% { opacity: 1; filter: blur(0px); transform: scale(1); }
   }
 
   /* =========================================================
-     STEP 5: TRAP CHECK (MINIMAL, RED ACCENT ONLY)
+     STEP 5: 함정 체크 — ONE HUGE QUESTION + TWO LARGE CHOICES + 1-LINE FEEDBACK
      ========================================================= */
-  .trap-scene {
+  .s5-v9 {
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: clamp(8px, 1.5vh, 18px);
+    align-items: center;
+    justify-content: center;
+    gap: clamp(32px, 6.2vh, 72px);
+    text-align: center;
   }
 
-  .trap-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(22px, 3.8vw, 56px);
-    align-items: start;
-    padding-top: clamp(2px, 0.6vh, 8px);
-  }
-
-  .trap-scene-col {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(10px, 1.8vh, 18px);
-  }
-
-  .trap-title {
+  .s5-v9-question {
     margin: 0;
-    font-size: clamp(24px, min(4.2vh, 3.2vw), 46px);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.15;
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 6vh, 72px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.38;
     color: var(--ink);
-    word-break: keep-all;
+    max-width: min(1140px, 100%);
     text-wrap: balance;
   }
 
-  .trap-story {
-    margin: 0;
-    font-size: clamp(16px, 2.35vh, 22px);
-    font-weight: 500;
-    color: var(--ink-soft);
-    line-height: 1.5;
+  .s5-v9-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2em;
+    height: 1.12em;
+    padding: 0 0.28em;
+    margin: 0 0.1em;
+    border-radius: 0.26em;
+    border: 2.5px dashed rgba(22, 40, 68, 0.36);
+    vertical-align: -0.1em;
+    color: transparent;
+    transition: all 0.45s var(--ease-cine);
   }
 
-  .trap-compare {
+  .s5-v9-slot.is-filled {
+    min-width: auto;
+    height: auto;
+    padding: 0 0.06em;
+    border: none;
+    border-radius: 0;
+    vertical-align: baseline;
+    color: var(--red);
+    animation: v9AnswerPop 0.56s var(--ease-cine) both;
+  }
+
+  .s5-v9-choices {
     display: flex;
-    flex-direction: column;
-    gap: clamp(8px, 1.2vh, 12px);
-    padding: clamp(10px, 1.8vh, 18px) 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 4vw, 64px);
   }
 
-  .trap-line {
+  .s5-v9-choice {
+    min-width: clamp(160px, 22vw, 320px);
+    padding: clamp(14px, 2.2vh, 26px) clamp(28px, 4vw, 56px);
+    border: 2px solid var(--rule-strong);
+    border-radius: 16px;
     font-family: var(--font-serif);
-    font-size: clamp(17px, 2.5vh, 23px);
+    font-size: clamp(28px, 5vh, 56px);
     font-weight: 700;
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    line-height: 1.4;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+    background: transparent;
+    transition: border-color 0.24s ease, color 0.24s ease, background-color 0.24s ease, transform 0.3s var(--ease-cine);
   }
 
-  .trap-line--wrong {
+  .s5-v9-choice:hover:not(.is-correct):not(.is-wrong) {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+  }
+
+  .s5-v9-choice.is-correct {
+    border-color: var(--red);
+    color: var(--red);
+    background: var(--red-faint);
+  }
+
+  .s5-v9-choice.is-wrong {
+    border-color: rgba(229, 57, 53, 0.42);
+    color: var(--ink-faint);
+    text-decoration: line-through;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2.5px;
+    animation: shakeX 0.3s ease;
+  }
+
+  .s5-v9-feedback {
+    margin: 0;
+    min-height: clamp(28px, 4.2vh, 44px);
+    font-family: var(--font-sans);
+    font-size: clamp(20px, 3.2vh, 34px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+    color: var(--ink);
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+    transition: opacity 0.48s var(--ease-cine), filter 0.48s var(--ease-cine), transform 0.48s var(--ease-cine), color 0.25s ease;
+  }
+
+  .s5-v9-feedback.is-show {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+
+  .s5-v9-feedback.is-wrong {
     color: var(--red);
   }
 
-  .trap-line--wrong del {
-    text-decoration-thickness: 1.8px;
-    text-decoration-color: var(--red);
-  }
-
-  .trap-line--right {
+  .s5-v9-feedback.is-right {
     color: var(--ink);
   }
 
-  .trap-mark {
-    font-family: var(--font-sans);
-    font-size: var(--text-label);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    flex-shrink: 0;
-  }
-
-  .trap-escape-tip {
-    font-size: clamp(16px, 2.3vh, 21px);
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.48;
-  }
-
-  .trap-quiz-col {
-    padding-left: clamp(18px, 2.8vw, 40px);
-    border-left: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(8px, 1.4vh, 14px);
+  .s5-v9-feedback em {
+    font-style: normal;
+    color: var(--red);
   }
 
   /* =========================================================
@@ -3335,8 +2981,8 @@
 
   .s1-svg {
     width: auto;
-    max-width: min(320px, 100%);
-    max-height: clamp(120px, 21vh, 185px);
+    max-width: min(460px, 100%);
+    max-height: clamp(180px, 34vh, 300px);
     height: auto;
     overflow: visible;
   }
@@ -3364,9 +3010,9 @@
   .s1-banner {
     display: inline-flex;
     align-items: baseline;
-    gap: 10px;
+    gap: 12px;
     font-family: var(--font-serif);
-    font-size: clamp(18px, 2.8vh, 26px);
+    font-size: clamp(26px, 4.4vh, 46px);
     font-weight: 700;
     color: var(--ink);
   }
@@ -3392,8 +3038,8 @@
 
   .s2-svg {
     width: auto;
-    max-width: min(440px, 100%);
-    max-height: clamp(130px, 23vh, 195px);
+    max-width: min(680px, 100%);
+    max-height: clamp(200px, 36vh, 320px);
     height: auto;
     overflow: visible;
   }
@@ -3438,8 +3084,8 @@
 
   .s3-svg {
     width: auto;
-    max-width: min(440px, 100%);
-    max-height: clamp(130px, 23vh, 195px);
+    max-width: min(680px, 100%);
+    max-height: clamp(200px, 36vh, 320px);
     height: auto;
     overflow: visible;
   }
@@ -3487,43 +3133,43 @@
 
   .s4-clue {
     font-family: var(--font-serif);
-    font-size: clamp(16px, 2.3vh, 21px);
+    font-size: clamp(24px, 4vh, 42px);
     font-weight: 700;
     color: var(--ink);
   }
 
   .s4-clue span {
     color: var(--red);
-    border-bottom: 1.5px solid var(--red);
+    border-bottom: 2px solid var(--red);
   }
 
   .s4-board {
     display: grid;
-    grid-template-columns: repeat(6, minmax(66px, 90px));
-    gap: clamp(8px, 1.2vw, 14px);
+    grid-template-columns: repeat(6, minmax(84px, 126px));
+    gap: clamp(10px, 1.6vw, 18px);
     width: fit-content;
     max-width: 100%;
   }
 
   .gw-card {
-    border: 1px solid var(--rule-strong);
-    padding: clamp(5px, 0.8vh, 8px) 6px 5px;
+    border: 1.5px solid var(--rule-strong);
+    padding: clamp(8px, 1.4vh, 14px) 8px 8px;
     text-align: center;
     transition: transform 0.6s var(--ease-cine), opacity 0.5s var(--ease-cine), filter 0.5s var(--ease-cine), border-color 0.35s ease;
   }
 
   .gw-card svg {
-    width: clamp(40px, 6.2vh, 54px);
-    height: clamp(36px, 5.6vh, 48px);
+    width: clamp(54px, 8.8vh, 84px);
+    height: clamp(48px, 8vh, 76px);
     display: block;
     margin: 0 auto;
   }
 
   .gw-name {
     font-family: var(--font-serif);
-    font-size: 0.76rem;
+    font-size: clamp(0.9rem, 1.8vh, 1.15rem);
     font-weight: 700;
-    margin-top: 4px;
+    margin-top: 6px;
     color: var(--ink);
   }
 
@@ -3553,8 +3199,8 @@
 
   .s5-svg {
     width: auto;
-    max-width: min(440px, 100%);
-    max-height: clamp(135px, 24vh, 200px);
+    max-width: min(680px, 100%);
+    max-height: clamp(200px, 36vh, 320px);
     height: auto;
     overflow: visible;
   }
@@ -3588,8 +3234,8 @@
 
   .s6-svg {
     width: auto;
-    max-width: min(460px, 100%);
-    max-height: clamp(135px, 24vh, 200px);
+    max-width: min(700px, 100%);
+    max-height: clamp(200px, 36vh, 320px);
     height: auto;
     overflow: visible;
   }
@@ -3620,8 +3266,8 @@
 
   .s7-gauges {
     display: grid;
-    grid-template-columns: repeat(3, minmax(96px, 130px));
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(112px, 168px));
+    gap: 20px;
   }
 
   .s7-gauge-btn {
@@ -3677,8 +3323,8 @@
 
   .s7-svg {
     width: auto;
-    max-width: min(440px, 100%);
-    max-height: clamp(92px, 15.5vh, 136px);
+    max-width: min(660px, 100%);
+    max-height: clamp(140px, 24vh, 220px);
     height: auto;
   }
 
@@ -3697,9 +3343,9 @@
 
   .s8-frame {
     position: relative;
-    width: min(380px, 100%);
-    height: clamp(114px, 19vh, 175px);
-    border: 1.5px solid var(--rule-strong);
+    width: min(560px, 100%);
+    height: clamp(180px, 30vh, 270px);
+    border: 2px solid var(--rule-strong);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3750,9 +3396,9 @@
 
   .s8-caption {
     font-family: var(--font-serif);
-    font-size: 1.02rem;
+    font-size: clamp(20px, 3.2vh, 32px);
     font-weight: 700;
-    color: var(--ink-soft);
+    color: var(--ink);
     text-align: center;
     transition: color 0.25s ease;
   }
@@ -3767,7 +3413,7 @@
      ========================================================= */
   @media (max-width: 1023px), (orientation: portrait) {
     .stage-view {
-      padding: calc(74px + env(safe-area-inset-top, 0px)) clamp(18px, 4vw, 32px) calc(104px + env(safe-area-inset-bottom, 0px));
+      padding: calc(74px + env(safe-area-inset-top, 0px)) clamp(20px, 5vw, 40px) calc(104px + env(safe-area-inset-bottom, 0px));
       scroll-padding-top: 74px;
       scroll-padding-bottom: 104px;
       justify-content: flex-start;
@@ -3787,23 +3433,85 @@
     }
 
     .picker-shell,
-    .topic-shell,
     .unit-complete-shell {
       margin: 0;
       gap: 20px;
     }
 
-    .s1-hero-grid,
-    .concept-body-split,
-    .trap-grid,
-    .quiz-list--grid {
-      grid-template-columns: 1fr;
+    .topic-shell {
+      height: auto;
+      min-height: 100%;
+      margin: auto 0;
+      padding: 12px 0;
     }
 
-    .core-image-sub {
-      display: block;
-      -webkit-line-clamp: unset;
-      overflow: visible;
+    .s1-v9,
+    .s2-v9,
+    .s3-v9,
+    .s4-v9,
+    .s5-v9 {
+      height: auto;
+      min-height: 62dvh;
+    }
+
+    .s1-v9.is-scene-active .s1-v9-hero {
+      overflow: hidden;
+    }
+
+    .s1-v9.is-scene-active .s1-v9-motion {
+      position: relative;
+      inset: auto;
+      width: 100%;
+    }
+
+    .s1-v9-keyword {
+      font-size: clamp(46px, 11vw, 96px);
+    }
+
+    .s1-v9-oneliner {
+      font-size: clamp(20px, 4.4vw, 32px);
+    }
+
+    .s2-v9-ghost {
+      font-size: clamp(64px, 16vw, 130px);
+    }
+
+    .s2-v9-line {
+      font-size: clamp(24px, 5vw, 40px);
+    }
+
+    .formula-piece__token {
+      font-size: clamp(30px, 7vw, 60px);
+      white-space: normal;
+    }
+
+    .formula-connector {
+      font-size: clamp(24px, 5.5vw, 46px);
+    }
+
+    .example-ko {
+      font-size: clamp(24px, 5vw, 42px);
+    }
+
+    .example-en {
+      font-size: clamp(26px, 5.8vw, 48px);
+    }
+
+    .s5-v9-question {
+      font-size: clamp(26px, 5.6vw, 48px);
+    }
+
+    .s5-v9-choice {
+      font-size: clamp(24px, 5.2vw, 40px);
+      min-width: clamp(132px, 38vw, 240px);
+    }
+
+    .s5-v9-feedback {
+      font-size: clamp(18px, 3.8vw, 26px);
+    }
+
+    .quiz-list--grid {
+      grid-template-columns: 1fr;
     }
 
     .scene-stage,
@@ -3819,7 +3527,7 @@
     .s6-svg,
     .s7-svg {
       max-height: none;
-      width: min(100%, 460px);
+      width: min(100%, 480px);
       height: auto;
     }
 
@@ -3861,22 +3569,8 @@
       align-items: center;
     }
 
-    .contrast-wrap,
-    .trap-quiz-col {
-      padding-left: 0;
-      padding-top: 20px;
-      border-left: none;
-      border-top: 1px solid var(--rule);
-    }
-
-    .scene-art-media {
-      aspect-ratio: auto;
-      height: clamp(140px, 22vh, 180px);
-      max-height: 180px;
-    }
-
     .s4-board {
-      grid-template-columns: repeat(3, minmax(72px, 96px));
+      grid-template-columns: repeat(3, minmax(72px, 100px));
     }
   }
 
@@ -4755,6 +4449,17 @@
       coreImageQuote: '숨은 등호',
       coreImageOneLiner: '“me = happy니까 happily는 안 된다”',
       conceptLead: '숨은 등호(me = happy)라, 형용사 하나로 끝납니다',
+      conceptLines: [
+        '숨은 등호(me = happy)라 <em>형용사</em> 하나로 끝납니다.',
+        '목적어와 상태가 같아서 be동사가 들어갈 자리가 없어요.',
+        '“행복하게”로 해석돼도 부사 <em>happily</em>는 못 써요.',
+        '동작은 smiled happily, 사람 상태는 made me <em>happy</em>.'
+      ],
+      formulaDisplay: [
+        { token: 'make', isEn: true },
+        { token: '목적어' },
+        { token: '형용사', key: true }
+      ],
       conceptPoints: [
         '"숨은 등호" — make 뒤에는 목적어와 상태가 같다는 등호(me = happy)가 숨어 있습니다.',
         '등호(=)로 바로 이어지므로 be동사나 동작 방식을 꾸미는 부사(-ly)가 들어갈 자리가 없습니다.',
@@ -4808,9 +4513,9 @@
         question: {
           en: 'Rainy days always make my sister ___.',
           ko: '비 오는 날은 항상 내 여동생을 졸리게 만든다.',
-          choices: ['sleepy', 'sleepily', 'to sleepy'],
+          choices: ['sleepy', 'sleepily'],
           answer: 0,
-          rule: 'make + 목적어(my sister) 뒤에는 바뀐 상태를 나타내는 형용사(sleepy)가 바로 옵니다.'
+          rule: 'make + 목적어 뒤에는 부사가 아니라 형용사 sleepy!'
         }
       },
       quiz: {
@@ -4836,6 +4541,17 @@
       coreImageQuote: '앞으로 →',
       coreImageOneLiner: '“places to visit는 앞으로 갈 곳”',
       conceptLead: '앞으로 → 할 일이라, 명사 뒤에 to를 붙입니다',
+      conceptLines: [
+        '앞으로 <em>→</em> 할 일이라 명사 뒤에 <em>to</em>를 붙입니다.',
+        '명사를 먼저 말하고 할 행동을 꼬리표처럼 뒤에 달아요.',
+        '그래서 a book <em>to read</em>, something cold <em>to drink</em>가 돼요.',
+        '한 단어 good은 앞, 할 일 <em>to read</em>는 뒤.'
+      ],
+      formulaDisplay: [
+        { token: '명사' },
+        { token: 'to', isEn: true, key: true },
+        { token: '동사원형', key: true }
+      ],
       conceptPoints: [
         '"앞으로 <span class="kw-motif-arrow">→</span>" — 명사 뒤의 to부정사는 아직 하지 않은 "앞으로 할 일"을 가리킵니다.',
         'places to visit(앞으로 갈 곳)처럼 명사를 먼저 말하고, 앞으로 향하는 화살표(to <span class="kw-motif-arrow">→</span>)로 할 행동을 뒤에 붙입니다.',
@@ -4889,9 +4605,9 @@
         question: {
           en: 'Do you have a pen ___ with?',
           ko: '쓸 펜 하나 가지고 있니?',
-          choices: ['writing', 'to write', 'wrote'],
+          choices: ['writing', 'to write'],
           answer: 1,
-          rule: '명사 a pen 뒤에서 "~할(쓸)" 뜻으로 꾸밀 때는 to + 동사원형(to write)을 씁니다.'
+          rule: '명사 뒤에서 “~할” 뜻으로 꾸밀 땐 to write!'
         }
       },
       quiz: {
@@ -4916,6 +4632,18 @@
       coreImageQuote: '스위치',
       coreImageOneLiner: '“if가 켜져야 결과가 켜진다. will은 결과에만”',
       conceptLead: '스위치(if)가 켜져야 결과가 켜지니, will은 결과에만 씁니다',
+      conceptLines: [
+        '스위치(<em>if</em>)가 켜져야 결과가 켜집니다.',
+        'if절은 먼저 켜 두는 스위치라 <em>현재시제</em>를 써요.',
+        'tomorrow가 있어도 if절엔 will 금지, 결과에만 <em>will</em>!',
+        'If it <em>rains</em> tomorrow, we <em>will stay</em> home.'
+      ],
+      formulaDisplay: [
+        { token: 'If', isEn: true },
+        { token: '현재시제,', key: true },
+        { token: 'will', isEn: true, conn: '' },
+        { token: '동사원형' }
+      ],
       conceptPoints: [
         '"스위치" — 조건 if는 아직 안 일어난 미래라도 먼저 눌러 켜 두는 조건 스위치입니다.',
         '스위치 칸(if절)을 현재형으로 딱 켜 두어야, 그 뒤에 이어지는 결과 칸에 미래(will/can) 불이 들어옵니다.',
@@ -4970,9 +4698,9 @@
         question: {
           en: 'If Minji ___ enough time tonight, she will bake cookies.',
           ko: '민지가 오늘 밤 시간이 충분하면 쿠키를 구울 것이다.',
-          choices: ['will have', 'has', 'had'],
+          choices: ['will have', 'has'],
           answer: 1,
-          rule: 'tonight가 있어도 조건 if절에서는 will 대신 현재시제(3인칭 단수 has)를 씁니다.'
+          rule: '조건 if절 안에서는 will 대신 현재시제 has!'
         }
       },
       quiz: {
@@ -4998,6 +4726,17 @@
       coreImageQuote: '빈자리',
       coreImageOneLiner: '“주어 자리가 비었으니 he를 또 쓰지 않는다”',
       conceptLead: '주어 빈자리를 who가 채우니, he를 또 쓰지 않습니다',
+      conceptLines: [
+        '주어 빈자리를 <em>who</em>가 채워 뒤 동사를 이끕니다.',
+        'who가 이미 주어라서 he·she를 또 쓰지 않아요.',
+        '주어 대타인 <em>who·which·that</em>은 생략할 수 없어요.',
+        '사람은 <em>who</em>, 사물·동물은 <em>which</em>, 둘 다 <em>that</em>.'
+      ],
+      formulaDisplay: [
+        { token: '명사' },
+        { token: 'who / which / that', isEn: true, key: true },
+        { token: '동사' }
+      ],
       conceptPoints: [
         '"빈자리" — 관계절 안에는 앞 명사(선행사)와 겹쳐서 비워 둔 주어 자리가 있습니다.',
         'who/which/that이 그 비어 있는 주어 자리를 직접 대신 채우고 뒤 동사를 이끕니다.',
@@ -5051,9 +4790,9 @@
         question: {
           en: 'This is the robot ___ helps old people at home.',
           ko: '이것은 집에서 어르신들을 돕는 로봇이다.',
-          choices: ['who', 'which', 'whom'],
+          choices: ['who', 'which'],
           answer: 1,
-          rule: '선행사 the robot은 사물이므로 주격 관계대명사 which(또는 that)를 씁니다.'
+          rule: '선행사 the robot은 사물이므로 주격 which!'
         }
       },
       quiz: {
@@ -5078,6 +4817,16 @@
       coreImageQuote: '지금',
       coreImageOneLiner: '“지금 이야기라 have, 그래서 yesterday는 안 된다”',
       conceptLead: '지금 이야기라 have + p.p., yesterday는 안 됩니다',
+      conceptLines: [
+        '현재완료는 과거가 이어진 <em>“지금”</em> 이야기입니다.',
+        '그 결과를 지금 쥐고 있어서 <em>have/has + p.p.</em>를 써요.',
+        '<em>since</em>는 시작점, <em>for</em>는 기간으로 지금(NOW)까지 이어져요.',
+        '<em>yesterday·ago·last</em>는 선을 끊으니 단순과거만 써요.'
+      ],
+      formulaDisplay: [
+        { token: 'have / has', isEn: true, key: true },
+        { token: 'p.p.', isEn: true, key: true }
+      ],
       conceptPoints: [
         '"지금" — 현재완료는 옛날 얘기가 아니라, 과거의 일이 이어진 "지금(NOW)" 이야기입니다.',
         '그 결과와 경험을 지금 들고 있다는 뜻으로 have/has를 쓰고, 일어난 일을 p.p.로 붙입니다.',
@@ -5132,9 +4881,9 @@
         question: {
           en: 'We have been best friends ___ three years.',
           ko: '우리는 3년 동안 가장 친한 친구로 지내왔다.',
-          choices: ['since', 'for', 'ago'],
+          choices: ['since', 'for'],
           answer: 1,
-          rule: 'three years처럼 시간의 길이(기간) 앞에는 for를, 시작 시점 앞에는 since를 씁니다.'
+          rule: 'three years는 기간이므로 since가 아니라 for!'
         }
       },
       quiz: {
@@ -5159,6 +4908,18 @@
       coreImageQuote: '받는 사람 먼저',
       coreImageOneLiner: '“사람 다음에 물건”',
       conceptLead: '받는 사람 먼저라, 물건을 앞세우면 to가 붙습니다',
+      conceptLines: [
+        '영어 수여동사는 <em>받는 사람</em>을 먼저 말합니다.',
+        '사람 다음에 물건을 두면 전치사 없이 바로 통해요.',
+        '물건을 앞세우면 뒤 사람 앞에 방향표 <em>to</em>가 붙어요.',
+        'give·send는 <em>to</em>, buy·make·cook은 <em>for</em>, ask는 <em>of</em>.'
+      ],
+      formulaDisplay: [
+        { token: 'give', isEn: true },
+        { token: '사람', key: true },
+        { token: '사물' },
+        { token: '사물 + to + 사람', conn: '=' }
+      ],
       conceptPoints: [
         '"받는 사람 먼저" — 영어의 수여동사는 물건보다 선물을 받는 사람을 먼저 말합니다.',
         '사람 다음에 물건을 두면 전치사 없이 바로 통하지만, 물건을 먼저 말하면 뒤로 밀린 사람 앞에 방향표가 필요합니다.',
@@ -5213,9 +4974,9 @@
         question: {
           en: 'Can I ask a small favor ___ you?',
           ko: '너에게 작은 부탁 하나 해도 될까?',
-          choices: ['to', 'for', 'of'],
-          answer: 2,
-          rule: '수여동사 ask를 사물 + 전치사 + 사람으로 전환할 때는 전치사 of를 씁니다.'
+          choices: ['to', 'of'],
+          answer: 1,
+          rule: 'ask는 3형식 전환 시 전치사 of!'
         }
       },
       quiz: {
@@ -5241,6 +5002,17 @@
       coreImageQuote: '화살표 없음',
       coreImageOneLiner: '“made him go에는 →(to)가 없다”',
       conceptLead: '화살표(to)가 없어서, 사역동사 뒤엔 동사원형이 옵니다',
+      conceptLines: [
+        '화살표(<em>to</em>)가 없어서 사역동사 뒤엔 <em>동사원형</em>이 옵니다.',
+        'let·have·make는 힘이 바로 닿아 to 없이 실행해요.',
+        '허락 let &lt; 맡김 have &lt; 강제 make, 모두 <em>동사원형</em>.',
+        '예외 <em>get</em>과 2학기 want·tell만 <em>to</em>를 붙입니다.'
+      ],
+      formulaDisplay: [
+        { token: 'let · have · make', isEn: true },
+        { token: '목적어' },
+        { token: '동사원형', key: true }
+      ],
       conceptPoints: [
         '"화살표 없음" — 사역동사(let·have·make)는 힘을 바로 닿게 해서 중간 화살표 <span class="kw-motif-arrow">→</span>(to)를 쓰지 않습니다.',
         'made him go처럼 대상과 행동 사이에 거리(to)를 두지 않고 동사원형을 곧바로 실행시킵니다.',
@@ -5295,9 +5067,9 @@
         question: {
           en: 'I got my friend ___ me with the math homework.',
           ko: '나는 친구가 수학 숙제를 도와주게 했다.',
-          choices: ['help', 'to help', 'helped'],
+          choices: ['help', 'to help'],
           answer: 1,
-          rule: 'let/make/have는 동사원형을 쓰지만, 예외인 get은 get + 목적어 + to부정사(to help)를 씁니다.'
+          rule: '예외 동사 get 뒤에는 반드시 to부정사 to help!'
         }
       },
       quiz: {
@@ -5322,6 +5094,18 @@
       coreImageQuote: '넘침',
       coreImageOneLiner: '“너무 넘쳐서 결과가 터진다”',
       conceptLead: '정도가 넘쳐서, so ~ that 결과로 터집니다',
+      conceptLines: [
+        '정도가 너무 <em>넘쳐서</em> that 결과로 터집니다.',
+        '<em>so</em>가 형용사·부사를 한계까지 키워 결과를 열어요.',
+        '결과 that 앞에는 very 대신 반드시 <em>so</em>를 써요.',
+        '명사 덩어리가 오면 so 대신 <em>such</em> a/an + 명사.'
+      ],
+      formulaDisplay: [
+        { token: 'so', isEn: true, key: true },
+        { token: '형용사 / 부사' },
+        { token: 'that', isEn: true, key: true },
+        { token: '결과' }
+      ],
       conceptPoints: [
         '"넘침" — so는 단순한 "매우"가 아니라, 한계를 넘칠 만큼 정도를 끌어올리는 말입니다.',
         'so로 키운 형용사·부사가 그릇을 넘쳐야 뒤의 결과 문장(that)으로 터져 나옵니다.',
@@ -5376,9 +5160,9 @@
         question: {
           en: 'It was ___ a cold day that the lake froze.',
           ko: '너무 추운 날이어서 호수가 얼었다.',
-          choices: ['so', 'such', 'very'],
+          choices: ['so', 'such'],
           answer: 1,
-          rule: '뒤에 a + 형용사 + 명사(a cold day)가 이어질 때는 so 대신 such를 씁니다.'
+          rule: 'a + 형용사 + 명사 앞에는 so 대신 such!'
         }
       },
       quiz: {
@@ -6313,14 +6097,38 @@
     return String(text || '').replace(/→/g, '<span class="kw-motif-arrow" aria-hidden="true">→</span>');
   }
 
-  function renderExampleParts(parts) {
+  function getBlankMotifSVG(topicId) {
+    switch (topicId) {
+      case 1:
+        return '<svg viewBox="0 0 28 22" fill="none"><line x1="6" y1="8" x2="22" y2="8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="6" y1="14" x2="22" y2="14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+      case 2:
+        return '<svg viewBox="0 0 28 22" fill="none"><line x1="4" y1="11" x2="22" y2="11" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><polyline points="16,5 23,11 16,17" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      case 3:
+        return '<svg viewBox="0 0 28 22" fill="none"><rect x="3" y="5" width="22" height="12" rx="6" stroke="currentColor" stroke-width="2.1"/><circle cx="19" cy="11" r="3.4" fill="currentColor"/></svg>';
+      case 4:
+        return '<svg viewBox="0 0 28 22" fill="none"><rect x="3" y="3" width="22" height="16" rx="4" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><line x1="8" y1="14" x2="20" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      case 5:
+        return '<svg viewBox="0 0 28 22" fill="none"><circle cx="6" cy="11" r="2.6" fill="currentColor"/><line x1="9" y1="11" x2="20" y2="11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="22" cy="11" r="3.2" stroke="currentColor" stroke-width="2"/></svg>';
+      case 6:
+        return '<svg viewBox="0 0 28 22" fill="none"><path d="M5,14 Q14,4 23,12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><polyline points="18,13 23,12 21,7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      case 7:
+        return '<svg viewBox="0 0 28 22" fill="none"><line x1="6" y1="11" x2="22" y2="11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="11" y1="6" x2="17" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+      case 8:
+        return '<svg viewBox="0 0 28 22" fill="none"><polyline points="5,16 14,6 23,16" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><line x1="14" y1="6" x2="14" y2="18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
+      default:
+        return '';
+    }
+  }
+
+  function renderExampleParts(parts, topicId) {
+    const motifSVG = getBlankMotifSVG(topicId);
     let out = '';
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];
       if (typeof p === 'string') {
         out += p;
       } else {
-        const btn = `<button type="button" class="blank-btn" data-answer="${p.blank}" aria-label="빈칸 정답 보기"><span class="blank-slip" aria-hidden="true"><span class="blank-face blank-face--front">_____</span><span class="blank-face blank-face--back">${p.blank}</span></span></button>`;
+        const btn = `<button type="button" class="blank-btn" data-answer="${p.blank}" aria-label="빈칸 정답 보기"><span class="blank-slot-pill" aria-hidden="true">${motifSVG}</span><span class="blank-answer">${p.blank}</span></button>`;
         const next = parts[i + 1];
         if (typeof next === 'string') {
           const punctMatch = next.match(/^([.,!?;:]+)([\s\S]*)$/);
@@ -6335,6 +6143,12 @@
       }
     }
     return out;
+  }
+
+  function renderTrapQuestionHTML(q, isRight) {
+    const answerWord = q.choices[q.answer];
+    const slotHTML = `<span class="s5-v9-slot ${isRight ? 'is-filled' : ''}" id="trapSlot">${isRight ? answerWord : '&nbsp;'}</span>`;
+    return q.en.replace('___', slotHTML);
   }
 
   function formatPlainExample(parts) {
@@ -6389,10 +6203,8 @@
   function bindArtErrorFallbacks(rootEl) {
     rootEl.querySelectorAll('.scene-art-img').forEach((img) => {
       const handleFail = () => {
-        const artCard = img.closest('.scene-art-card');
-        const split = img.closest('.s1-hero-grid');
-        if (artCard) artCard.classList.add('is-failed');
-        if (split) split.classList.add('is-art-failed');
+        const artWrap = img.closest('.s1-v9-art, .scene-art-card');
+        if (artWrap) artWrap.classList.add('is-failed');
       };
       img.addEventListener('error', handleFail, { once: true });
       if (img.complete && img.naturalWidth === 0) handleFail();
@@ -7042,9 +6854,11 @@
     mode: 'picker',      // 'picker' | 'unit'
     unitId: null,        // 1..4
     unitStepIdx: 0,      // 0..10
+    s1SceneActive: false,
+    conceptLineIdx: 0,
     formulaBuiltCount: 0,
+    formulaWrongShown: false,
     exampleIdx: 0,
-    examplesShowAll: false,
     unitMiniAnswers: {},
     trapAnswers: {}
   };
@@ -7061,27 +6875,19 @@
           topicId: tid,
           pointOrder: pIdx + 1,
           step: s,
-          label: `${u.code} · ${t.shortTitle} (${s}/5 ${STEP_NAMES[s - 1]})`
+          label: `${u.code} · ${t.shortTitle} · ${STEP_NAMES[s - 1]}`
         });
       }
     });
     items.push({
       type: 'unit-complete',
       unitId,
-      label: `${u.label} 마무리 · 정리 & 미니 연습`
+      label: `${u.label} 마무리`
     });
     return items;
   }
 
-  function getGhostHeadline(topic, step) {
-    if (step === 2) return `${topic.title} — ${topic.principle}`;
-    if (step === 3) return topic.conceptLead;
-    if (step === 4) return topic.formulaMain.replace(/<br>/g, ' · ');
-    if (step === 5) return topic.summaryExample.replace(/<[^>]+>/g, '');
-    return '';
-  }
-
-  /* --- Render: Minimal Unit Picker --- */
+  /* --- Render: Minimal Unit Picker (Larger Type, Less Text) --- */
   function renderPicker(opts) {
     const options = opts || {};
     const wasUnit = AppState.mode === 'unit';
@@ -7107,16 +6913,8 @@
           <div class="unit-row__info">
             <h2 class="unit-theme">${preventOrphan(u.theme)}</h2>
             <div class="unit-points">
-              <span class="unit-point-inline">
-                <span class="unit-point-idx">01</span>
-                <span class="unit-point-name">${tA.title}</span>
-                <span class="unit-point-motif">· ${renderKeywordInline(tA)}</span>
-              </span>
-              <span class="unit-point-inline">
-                <span class="unit-point-idx">02</span>
-                <span class="unit-point-name">${tB.title}</span>
-                <span class="unit-point-motif">· ${renderKeywordInline(tB)}</span>
-              </span>
+              <span class="unit-point-inline"><span class="unit-point-name">${tA.title}</span></span>
+              <span class="unit-point-inline"><span class="unit-point-name">${tB.title}</span></span>
             </div>
           </div>
 
@@ -7138,21 +6936,17 @@
       <section class="picker-shell" aria-label="1학기 단원 선택">
         <div class="picker-hero">
           <div class="picker-title-col">
-            <span class="picker-kicker">Middle School 2 · Semester 1 · Lesson 01–04</span>
             <h1 class="picker-title">${wrapWords('1학기 문법', 0).html}</h1>
-            <p class="picker-sub">단원을 선택해 핵심 키워드부터 형태 예측, 함정 체크까지 5단계로 탐구합니다.</p>
           </div>
           <div class="picker-hero-actions">
             <span class="picker-progress-text">완료 <strong>${doneCount} / 4</strong></span>
-            <button type="button" class="ui-btn ui-btn--accent" id="pickerOverviewBtn">전체 핵심 정리 · 8문항 →</button>
+            <button type="button" class="ui-btn ui-btn--accent" id="pickerOverviewBtn">전체 핵심 정리 →</button>
           </div>
         </div>
 
         <div class="unit-list" role="list">
           ${rowsHTML}
         </div>
-
-        <p class="picker-tip">← / → 단계 이동 · Space 진행 · R 정답 확인 · Esc 단원 목록</p>
       </section>
     `;
 
@@ -7168,255 +6962,130 @@
     document.getElementById('srAnnouncer').textContent = `1학기 문법 단원 목록. ${doneCount}개 단원 완료.`;
   }
 
-  /* --- Render: Step 4 Inner Examples Block --- */
+  /* --- Render: Step 4 Single Example Focus --- */
   function buildStep4InnerHTML(t) {
-    if (AppState.examplesShowAll) {
-      return `
-        <div class="example-list-all">
-          ${t.examples.map((ex, idx) => `
-            <div class="example-item-row">
-              <div class="example-row-meta">
-                <span>0${idx + 1}</span>
-                ${ex.stretch ? '<span class="example-row-stretch">실전 확장</span>' : ''}
-              </div>
-              <div class="example-ko">${ex.ko}</div>
-              <div class="example-en">${renderExampleParts(ex.parts)}</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
     const idx = Math.max(0, Math.min(t.examples.length - 1, AppState.exampleIdx));
     const ex = t.examples[idx];
-    const prevGhost = idx > 0
-      ? `<div class="example-prev-ghost" aria-hidden="true">${formatPlainExample(t.examples[idx - 1].parts)}</div>`
-      : '';
-
     return `
       <div class="example-focus-stage" id="exampleFocusStage">
-        ${prevGhost}
-        <div class="example-ko">${ex.ko}</div>
-        <div class="example-en">${renderExampleParts(ex.parts)}</div>
-      </div>
-      <div class="example-pager">
-        <button type="button" class="text-action-btn" data-ex-step="-1" ${idx === 0 ? 'disabled' : ''}>← 이전 예문</button>
-        <span style="font-family:var(--font-serif);font-size:0.95rem;color:var(--ink-soft);">0${idx + 1} / 0${t.examples.length}${ex.stretch ? ' · 실전 확장' : ''}</span>
-        <button type="button" class="text-action-btn" data-ex-step="1" ${idx >= t.examples.length - 1 ? 'disabled' : ''}>다음 예문 →</button>
+        <h1 class="example-ko">${ex.ko}</h1>
+        <p class="example-en">${renderExampleParts(ex.parts, t.id)}</p>
       </div>
     `;
   }
 
-  /* --- Render: Topic 5-Step Screen --- */
+  /* --- Render: Topic 5-Step Screen (Design v9 Reference Composition) --- */
   function renderTopicStep(item, opts) {
     const u = getUnit(item.unitId);
     const t = getTopic(item.topicId);
     const s = item.step;
 
-    const stepTabsHTML = STEP_NAMES.map((name, idx) => {
-      const num = idx + 1;
-      const cls = num === s ? 'is-current' : (num < s ? 'is-done' : '');
-      return `<button type="button" class="step-tab ${cls}" data-jump-step="${num}">0${num} ${name}</button>`;
-    }).join('');
-
-    const ghostText = getGhostHeadline(t, s);
-    const ghostHTML = ghostText
-      ? `<button type="button" class="ghost-context" data-jump-step="${s - 1}" aria-label="이전 단계로 돌아가기: ${ghostText}">${ghostText}</button>`
-      : '';
-
     let bodyHTML = '';
 
-    /* STEP 1: Giant Display Core Keyword Headline (Grammar term outline above small + Solid giant core keyword + Red underline) + Student one-liner subtitle + Culture memory scene */
+    /* STEP 1: Giant keyword center + large student one-liner below + small/quiet art at bottom. Click -> scene motion plays */
     if (s === 1) {
-      const termWords = wrapWords(t.title, 0);
-      const keywordHTML = renderKeywordHeadline(t, termWords.nextIdx);
-      const recallBadgeHTML = t.recallTag
-        ? `<span class="kw-recall-tag">${formatKeywordTag(t.recallTag)}</span>`
-        : '';
-      const previewBadgeHTML = t.previewTag
-        ? `<span class="kw-preview-tag">${formatKeywordTag(t.previewTag)}</span>`
-        : '';
+      AppState.s1SceneActive = false;
+      const keywordHTML = renderKeywordHeadline(t, 0);
       bodyHTML = `
-        <div class="s1-hero-grid">
-          <div class="s1-hero-copy">
-            <div class="s1-eyebrow-row">
-              <span class="scene-eyebrow scene-kicker">01 · 핵심 키워드 · 기억 장면: ${t.motif}</span>
-              ${recallBadgeHTML}${previewBadgeHTML}
-            </div>
-            <h1 class="core-image-headline">
-              <span class="core-term-outline">${termWords.html}</span>
-              <span class="core-metaphor-solid">
-                <span class="red-underline-wrap">
-                  ${keywordHTML}
-                  <svg class="red-underline-svg" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true">
-                    <path class="red-underline-path" pathLength="100" d="M3,13 Q58,4 116,10 T217,8" />
-                  </svg>
-                </span>
+        <div class="s1-v9" id="s1V9Stage" data-topic-id="${t.id}">
+          <div class="s1-v9-hero">
+            <h1 class="s1-v9-keyword">
+              <span class="red-underline-wrap">
+                ${keywordHTML}
+                <svg class="red-underline-svg" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="red-underline-path" pathLength="100" d="M3,13 Q58,4 116,10 T217,8" />
+                </svg>
               </span>
             </h1>
-            <p class="core-image-sub">${preventOrphan(t.coreImageOneLiner)}</p>
-          </div>
-
-          <figure class="scene-art-card" data-art-id="${t.id}">
-            <div class="scene-art-media">
+            <p class="s1-v9-oneliner">${preventOrphan(t.coreImageOneLiner)}</p>
+            <figure class="s1-v9-art" data-art-id="${t.id}">
               <img class="scene-art-img" src="${t.art}" alt="${t.artAlt}" decoding="async">
-            </div>
-          </figure>
-        </div>
-
-        <div class="scene-open-stage">
-          <div class="scene-open-head">
-            <span class="scene-open-label">기억을 돕는 장면 · ${t.motif}</span>
-            <button type="button" class="text-action-btn" data-replay-scene="${t.id}" aria-label="${t.motif} 모션 다시 보기">↻ 다시 보기</button>
+            </figure>
           </div>
-          <div class="scene-stage">
-            ${buildSceneHTML(t.id)}
+
+          <div class="s1-v9-motion" id="s1V9Motion" aria-hidden="true">
+            <div class="scene-stage">
+              ${buildSceneHTML(t.id)}
+            </div>
           </div>
         </div>
       `;
     }
 
-    /* STEP 2: Core Concept (Ghosted Step 1 + Keyword-to-Form Headline + Concept-Native Diagram + Keyword -> Why -> Prediction -> Contrast) */
+    /* STEP 2: Ghosted blurred keyword behind + ONE huge short Korean line above + ONE large concept-native diagram center stage */
     if (s === 2) {
+      AppState.conceptLineIdx = 0;
+      const lines = t.conceptLines || [t.conceptLead];
+      const dotsHTML = lines.map((_, idx) => `
+        <button type="button" class="v9-dot ${idx === 0 ? 'is-active' : ''}" data-s2-dot="${idx}" aria-label="설명 ${idx + 1} / ${lines.length}"></button>
+      `).join('');
+
       bodyHTML = `
-        <div class="concept-scene">
-          <div>
-            ${ghostHTML}
-            <h1 class="concept-headline">${wrapWords(t.conceptLead, 0).html}</h1>
+        <div class="s2-v9" id="s2V9Stage" data-topic-id="${t.id}">
+          <div class="s2-v9-ghost" aria-hidden="true">${t.principle}</div>
+          <div class="s2-v9-line-slot" id="s2LineSlot">
+            <h1 class="s2-v9-line">${lines[0]}</h1>
           </div>
-
-          <div class="concept-diagram-wrap">
-            <div class="concept-diagram-head">
-              <span class="scene-eyebrow">02 · 키워드 → 형태 예측 · ${CONCEPT_DIAGRAM_LABELS[t.id] || t.coreImageTitle}</span>
-              <button type="button" class="text-action-btn" id="replayDiagramBtn">↻ 다시 보기</button>
-            </div>
-            <div class="concept-visual-stage" id="conceptVisualStage" data-diagram-id="${t.id}">
-              ${buildConceptDiagramHTML(t.id)}
-            </div>
-            <p class="concept-caption">${formatKeywordTag(t.conceptCaption)}</p>
+          <div class="concept-visual-stage" id="conceptVisualStage" data-diagram-id="${t.id}">
+            ${buildConceptDiagramHTML(t.id)}
           </div>
-
-          <div class="concept-body-split">
-            <ul class="concept-points">
-              ${t.conceptPoints.map((pt, i) => {
-                const ptHtml = (i === 0 && t.keywordMotif === 'slot')
-                  ? pt.replace('"빈자리"', `"빈자리"${KEYWORD_SLOT_SVG}`)
-                  : pt;
-                return `
-                <li class="${i === 2 ? 'concept-pt--predict' : ''}">
-                  <span class="concept-pt-num">${CONCEPT_FLOW_TAGS[i] || ('0' + (i + 1))}</span>
-                  <span>${ptHtml}</span>
-                </li>
-              `;
-              }).join('')}
-            </ul>
-
-            <div class="contrast-wrap">
-              <span class="contrast-kicker">대조</span>
-              <div class="contrast-item contrast-item--target">
-                <span class="contrast-label">${t.contrastTarget.label}</span>
-                <div class="contrast-en">${t.contrastTarget.en}</div>
-                <span class="contrast-note">${t.contrastTarget.note}</span>
-              </div>
-              <div class="contrast-item">
-                <span class="contrast-label">${t.contrastOther.label}</span>
-                <div class="contrast-en">${t.contrastOther.en}</div>
-                <span class="contrast-note">${t.contrastOther.note}</span>
-              </div>
-            </div>
-          </div>
+          <div class="v9-dots" id="s2Dots" role="group" aria-label="설명 단계">${dotsHTML}</div>
         </div>
       `;
     }
 
-    /* STEP 3: Formula Anatomy (Giant center-stage typography + blur-to-sharp pieces + red strikethrough beneath) */
+    /* STEP 3: Giant formula line center + blur-to-sharp pieces one by one on click + wrong form small red strikethrough below only at end */
     if (s === 3) {
       AppState.formulaBuiltCount = 1;
-      const totalPieces = t.formulaPieces.length;
-      const piecesHTML = t.formulaPieces.map((piece, idx) => {
+      AppState.formulaWrongShown = false;
+      const pieces = t.formulaDisplay || t.formulaPieces.map((p) => ({ token: p.token, isEn: true }));
+      const totalPieces = pieces.length;
+      const piecesHTML = pieces.map((piece, idx) => {
         const isBuilt = idx < AppState.formulaBuiltCount;
-        const conn = idx > 0
-          ? `<span class="formula-connector" aria-hidden="true">${piece.token.startsWith('⇄') || piece.token.startsWith('※') ? '' : '+'}</span>`
+        const connChar = piece.conn !== undefined ? piece.conn : (idx > 0 ? '+' : '');
+        const conn = connChar
+          ? `<span class="formula-connector ${isBuilt ? 'is-built' : ''}" data-conn-idx="${idx}" aria-hidden="true">${connChar}</span>`
           : '';
         return `
           <div class="formula-piece-wrap">
             ${conn}
-            <button type="button" class="formula-piece ${isBuilt ? 'is-built' : ''}" data-piece-idx="${idx}" aria-label="공식 조각 ${idx + 1} ${isBuilt ? '열림: ' + piece.token : '클릭해서 초점 맞추기'}">
-              <span class="formula-piece__hint">0${idx + 1}</span>
-              <span class="formula-piece__token">${piece.token}</span>
-              <span class="formula-piece__role">${piece.role}</span>
+            <button type="button" class="formula-piece ${isBuilt ? 'is-built' : ''} ${piece.key ? 'is-key' : ''}" data-piece-idx="${idx}" aria-label="공식 조각 ${idx + 1} ${isBuilt ? piece.token : '클릭해서 보기'}">
+              <span class="formula-piece__token ${piece.isEn ? 'is-en' : ''}">${piece.token}</span>
             </button>
           </div>
         `;
       }).join('');
 
       bodyHTML = `
-        <div class="formula-scene">
-          <div>
-            ${ghostHTML}
-            <div class="formula-head">
-              <div class="formula-head__meta">
-                <span class="scene-eyebrow">03 · Formula</span>
-                <span class="formula-progress-text" id="formulaProgressBadge">${AppState.formulaBuiltCount} / ${totalPieces}</span>
-              </div>
-              <div class="formula-stage__actions">
-                <button type="button" class="text-action-btn" id="formulaNextPieceBtn">+ 다음 조각</button>
-                <button type="button" class="text-action-btn" id="formulaToggleAllBtn">모두 보기</button>
-              </div>
-            </div>
-          </div>
-
+        <div class="s3-v9" id="s3V9Stage">
           <div class="formula-pieces" id="formulaPieces" data-total-pieces="${totalPieces}">
             ${piecesHTML}
           </div>
-
-          <p class="formula-sub-line">${t.formulaSub}</p>
-
-          <div class="wrong-minimal">
-            <div class="wrong-minimal__list">
-              ${t.wrongForms.map((wf) => `<span class="wrong-strike-item"><del>${wf}</del></span>`).join('')}
-            </div>
-            <p class="wrong-minimal__why">${t.wrongWhy}</p>
-            <div class="sticky-note" tabindex="0" role="button" aria-label="${t.stickyLabel} ${t.stickyText}">
-              <span class="sticky-note__label">${t.stickyLabel}</span>
-              <span>${t.stickyText}</span>
-            </div>
+          <div class="s3-v9-wrong" id="s3WrongForms" aria-hidden="true">
+            ${t.wrongForms.map((wf) => `<span class="wrong-strike-item"><del>${wf}</del></span>`).join('')}
           </div>
         </div>
       `;
     }
 
-    /* STEP 4: Examples (One sentence at a time large, Korean small grey above, blank flip kept) */
+    /* STEP 4: Exact reference composition — huge Korean top-center, huge English below with blank slots, click reveals answer in red & cycles 3 examples */
     if (s === 4) {
       AppState.exampleIdx = 0;
-      AppState.examplesShowAll = false;
-      bodyHTML = `
-        <div class="examples-scene">
-          <div>
-            ${ghostHTML}
-            <div class="examples-head">
-              <div class="examples-nav-tabs" id="exampleTabs" role="group" aria-label="예문 번호 선택">
-                ${t.examples.map((ex, idx) => `
-                  <button type="button" class="ex-tab-btn ${idx === 0 ? 'is-active' : ''}" data-ex-idx="${idx}">
-                    0${idx + 1}${ex.stretch ? '<span class="ex-tab-tag">확장</span>' : ''}
-                  </button>
-                `).join('')}
-              </div>
-              <div class="examples-actions">
-                <button type="button" class="text-action-btn" data-reveal-all="${t.id}">정답 보기</button>
-                <button type="button" class="text-action-btn" id="toggleAllExamplesBtn">3문장 한눈에</button>
-              </div>
-            </div>
-          </div>
+      const dotsHTML = t.examples.map((_, idx) => `
+        <button type="button" class="v9-dot ${idx === 0 ? 'is-active' : ''}" data-ex-idx="${idx}" aria-label="예문 ${idx + 1} / ${t.examples.length}"></button>
+      `).join('');
 
+      bodyHTML = `
+        <div class="s4-v9" id="s4V9Stage" data-topic-id="${t.id}">
           <div id="examplesBodySlot">
             ${buildStep4InnerHTML(t)}
           </div>
+          <div class="v9-dots" id="s4Dots" role="group" aria-label="예문 번호">${dotsHTML}</div>
         </div>
       `;
     }
 
-    /* STEP 5: Trap Check (Minimal, red accent only) */
+    /* STEP 5: ONE huge question sentence + TWO large choice words below + 1 short feedback line. Nothing else. */
     if (s === 5) {
       const q = t.trap.question;
       const savedChoice = AppState.trapAnswers[t.id];
@@ -7424,90 +7093,41 @@
       const isRight = hasAnswered && savedChoice === q.answer;
 
       bodyHTML = `
-        <div class="trap-scene">
-          ${ghostHTML}
-          <div class="trap-grid">
-            <div class="trap-scene-col">
-              <span class="scene-eyebrow" style="color:var(--red);">05 · Trap Check</span>
-              <h1 class="trap-title">${wrapWords(t.trap.title, 0).html}</h1>
-              <p class="trap-story">${t.trap.story}</p>
-              <div class="trap-compare">
-                <div class="trap-line trap-line--wrong">
-                  <span class="trap-mark">✗</span>
-                  <span><del>${t.trap.wrong}</del></span>
-                </div>
-                <div class="trap-line trap-line--right">
-                  <span class="trap-mark">○</span>
-                  <span>${t.trap.right}</span>
-                </div>
-              </div>
-              <div class="trap-escape-tip">${t.trap.tip}</div>
-            </div>
-
-            <div class="trap-quiz-col">
-              <span class="scene-eyebrow">Quick Check · 1문항</span>
-              <p class="quiz-prompt-en">${q.en}</p>
-              <p class="quiz-prompt-ko">${q.ko}</p>
-              <div class="quiz-choices" role="group" aria-label="함정 체크 선택지">
-                ${q.choices.map((c, cIdx) => {
-                  let cls = '';
-                  if (hasAnswered) {
-                    if (cIdx === q.answer && isRight) cls = 'is-correct';
-                    else if (cIdx === savedChoice && !isRight) cls = 'is-wrong';
-                  }
-                  return `<button type="button" class="quiz-choice ${cls}" data-trap-topic="${t.id}" data-choice="${cIdx}">${['A', 'B', 'C'][cIdx]}. ${c}</button>`;
-                }).join('')}
-              </div>
-              <div class="quiz-feedback ${hasAnswered ? 'is-show ' + (isRight ? 'is-right' : 'is-wrong') : ''}" id="trapFeedback" role="status" aria-live="polite">
-                ${hasAnswered
-                  ? (isRight ? `통과 — ${q.rule}` : `다시 확인 — ${q.rule}`)
-                  : ''}
-              </div>
-            </div>
+        <div class="s5-v9" id="s5V9Stage">
+          <h1 class="s5-v9-question">${renderTrapQuestionHTML(q, isRight)}</h1>
+          <div class="s5-v9-choices" role="group" aria-label="함정 체크 선택지">
+            ${q.choices.map((c, cIdx) => {
+              let cls = '';
+              if (hasAnswered) {
+                if (cIdx === q.answer && isRight) cls = 'is-correct';
+                else if (cIdx === savedChoice && !isRight) cls = 'is-wrong';
+              }
+              return `<button type="button" class="s5-v9-choice ${cls}" data-trap-topic="${t.id}" data-choice="${cIdx}">${c}</button>`;
+            }).join('')}
           </div>
+          <p class="s5-v9-feedback ${hasAnswered ? 'is-show ' + (isRight ? 'is-right' : 'is-wrong') : ''}" id="trapFeedback" role="status" aria-live="polite">
+            ${hasAnswered ? q.rule : ''}
+          </p>
         </div>
       `;
     }
 
     const topicHTML = `
       <section class="topic-shell" aria-label="${u.label} ${t.title} ${s}단계 ${STEP_NAMES[s - 1]}">
-        <div class="topic-meta-bar">
-          <div class="topic-meta-left">
-            <span class="topic-meta-code">${u.label}</span>
-            <span class="topic-meta-sep">/</span>
-            <span>Point ${item.pointOrder} of 2</span>
-            <span class="topic-meta-sep">·</span>
-            <span>${t.title}</span>
-          </div>
-          <div class="step-nav" role="group" aria-label="5단계 바로가기">
-            ${stepTabsHTML}
-          </div>
-        </div>
         ${bodyHTML}
       </section>
     `;
 
     mountStage(topicHTML, opts);
 
-    if (s === 1) {
-      clearSceneTimers();
-      clearConceptTimers();
-      if (!shouldReduceMotion() && !(opts && opts.instant)) {
-        addSceneTimeout(() => enterScene(t.id, false), 220);
-      } else {
-        enterScene(t.id, false);
-      }
-    } else if (s === 2) {
-      clearSceneTimers();
-      clearConceptTimers();
+    clearSceneTimers();
+    clearConceptTimers();
+    if (s === 2) {
       if (!shouldReduceMotion() && !(opts && opts.instant)) {
         addConceptTimeout(() => enterConceptDiagram(t.id, false), 220);
       } else {
         enterConceptDiagram(t.id, false);
       }
-    } else {
-      clearSceneTimers();
-      clearConceptTimers();
     }
   }
 
@@ -7693,25 +7313,54 @@
   }
 
   /* =========================================================
-     10. STEP 3 FORMULA FOCUS-PULL BUILDER & STEP 4 EXAMPLE SWITCHER
+     10. STEP 1 SCENE REVEAL, STEP 2 LINES, STEP 3 FORMULA, STEP 4 EXAMPLES
      ========================================================= */
+  function activateStep1Scene(topicId) {
+    const stage = document.getElementById('s1V9Stage');
+    const motion = document.getElementById('s1V9Motion');
+    if (!stage || !motion) return false;
+    if (!AppState.s1SceneActive) {
+      AppState.s1SceneActive = true;
+      stage.classList.add('is-scene-active');
+      motion.setAttribute('aria-hidden', 'false');
+      enterScene(topicId, true);
+      SFX.play('flip', true);
+      return true;
+    }
+    return false;
+  }
+
+  function setStep2ConceptLine(topic, idx, playSfx) {
+    const lines = topic.conceptLines || [topic.conceptLead];
+    const clamped = ((idx % lines.length) + lines.length) % lines.length;
+    AppState.conceptLineIdx = clamped;
+    const slot = document.getElementById('s2LineSlot');
+    if (slot) {
+      slot.innerHTML = `<h1 class="s2-v9-line">${lines[clamped]}</h1>`;
+    }
+    document.querySelectorAll('#s2Dots [data-s2-dot]').forEach((dot) => {
+      dot.classList.toggle('is-active', Number(dot.dataset.s2Dot) === clamped);
+    });
+    if (playSfx) SFX.play('flip', true);
+  }
+
   function syncFormulaBuilderUI() {
     const container = document.getElementById('formulaPieces');
     if (!container) return;
-    const total = Number(container.dataset.totalPieces);
-    const pieces = container.querySelectorAll('.formula-piece');
-    pieces.forEach((btn, idx) => {
+    container.querySelectorAll('.formula-piece').forEach((btn, idx) => {
       const built = idx < AppState.formulaBuiltCount;
       btn.classList.toggle('is-built', built);
       const token = btn.querySelector('.formula-piece__token').textContent;
-      btn.setAttribute('aria-label', `공식 조각 ${idx + 1} ${built ? '열림: ' + token : '클릭해서 초점 맞추기'}`);
+      btn.setAttribute('aria-label', `공식 조각 ${idx + 1} ${built ? token : '클릭해서 보기'}`);
     });
-    const badge = document.getElementById('formulaProgressBadge');
-    if (badge) badge.textContent = `${AppState.formulaBuiltCount} / ${total}`;
-    const toggleBtn = document.getElementById('formulaToggleAllBtn');
-    if (toggleBtn) toggleBtn.textContent = AppState.formulaBuiltCount >= total ? '다시 조립' : '모두 보기';
-    const nextBtn = document.getElementById('formulaNextPieceBtn');
-    if (nextBtn) nextBtn.disabled = AppState.formulaBuiltCount >= total;
+    container.querySelectorAll('[data-conn-idx]').forEach((conn) => {
+      conn.classList.toggle('is-built', Number(conn.dataset.connIdx) < AppState.formulaBuiltCount);
+    });
+    const wrongEl = document.getElementById('s3WrongForms');
+    if (wrongEl) {
+      wrongEl.classList.toggle('is-shown', AppState.formulaWrongShown);
+      wrongEl.setAttribute('aria-hidden', String(!AppState.formulaWrongShown));
+    }
   }
 
   function buildNextFormulaPiece() {
@@ -7724,6 +7373,12 @@
       SFX.play('flip', true);
       return true;
     }
+    if (!AppState.formulaWrongShown) {
+      AppState.formulaWrongShown = true;
+      syncFormulaBuilderUI();
+      SFX.play('reveal', true);
+      return true;
+    }
     return false;
   }
 
@@ -7731,13 +7386,9 @@
     const slot = document.getElementById('examplesBodySlot');
     if (!slot || !topic) return;
     slot.innerHTML = buildStep4InnerHTML(topic);
-    document.querySelectorAll('#exampleTabs [data-ex-idx]').forEach((b) => {
-      b.classList.toggle('is-active', !AppState.examplesShowAll && Number(b.dataset.exIdx) === AppState.exampleIdx);
+    document.querySelectorAll('#s4Dots [data-ex-idx]').forEach((dot) => {
+      dot.classList.toggle('is-active', Number(dot.dataset.exIdx) === AppState.exampleIdx);
     });
-    const toggleAllBtn = document.getElementById('toggleAllExamplesBtn');
-    if (toggleAllBtn) toggleAllBtn.textContent = AppState.examplesShowAll ? '한 문장씩' : '3문장 한눈에';
-    const revBtn = activeStageEl.querySelector('[data-reveal-all]');
-    if (revBtn) revBtn.textContent = '정답 보기';
   }
 
   /* =========================================================
@@ -8099,11 +7750,14 @@
         return;
       }
 
-      /* Step 2 Concept-Native Diagram Replay & Interactive Controls */
-      if (e.target.closest('#replayDiagramBtn')) {
+      /* Step 2 Concept-Native Diagram Controls & Sequential Line Dots */
+      const s2Dot = e.target.closest('[data-s2-dot]');
+      if (s2Dot && AppState.mode === 'unit') {
         e.stopPropagation();
-        SFX.play('click', true);
-        replayConceptDiagram();
+        const cur = getUnitTimeline(AppState.unitId)[AppState.unitStepIdx];
+        if (cur && cur.type === 'topic-step') {
+          setStep2ConceptLine(getTopic(cur.topicId), Number(s2Dot.dataset.s2Dot), true);
+        }
         return;
       }
 
@@ -8179,73 +7833,18 @@
           syncFormulaBuilderUI();
           SFX.play('flip', true);
         } else {
-          SFX.play('click', true);
+          buildNextFormulaPiece();
         }
         return;
       }
 
-      if (e.target.closest('#formulaNextPieceBtn')) {
-        e.stopPropagation();
-        buildNextFormulaPiece();
-        return;
-      }
-
-      if (e.target.closest('#formulaToggleAllBtn')) {
-        e.stopPropagation();
-        const container = document.getElementById('formulaPieces');
-        const total = Number(container.dataset.totalPieces);
-        AppState.formulaBuiltCount = AppState.formulaBuiltCount >= total ? 0 : total;
-        syncFormulaBuilderUI();
-        SFX.play(AppState.formulaBuiltCount >= total ? 'reveal' : 'click', true);
-        return;
-      }
-
-      const sticky = e.target.closest('.sticky-note');
-      if (sticky) {
-        e.stopPropagation();
-        sticky.classList.remove('is-boing');
-        void sticky.offsetWidth;
-        sticky.classList.add('is-boing');
-        SFX.play('note', true);
-        return;
-      }
-
-      /* Step 4 Single-Sentence Example Controls & Blank Flip */
-      const exTab = e.target.closest('[data-ex-idx]');
-      if (exTab && AppState.mode === 'unit') {
+      /* Step 4 Example Dots & Blank Slot Reveal */
+      const exDot = e.target.closest('[data-ex-idx]');
+      if (exDot && AppState.mode === 'unit') {
         e.stopPropagation();
         const cur = getUnitTimeline(AppState.unitId)[AppState.unitStepIdx];
         if (cur && cur.type === 'topic-step') {
-          AppState.examplesShowAll = false;
-          AppState.exampleIdx = Number(exTab.dataset.exIdx);
-          updateStep4ExamplesView(getTopic(cur.topicId));
-          SFX.play('click', true);
-        }
-        return;
-      }
-
-      const exStepBtn = e.target.closest('[data-ex-step]');
-      if (exStepBtn && AppState.mode === 'unit') {
-        e.stopPropagation();
-        const cur = getUnitTimeline(AppState.unitId)[AppState.unitStepIdx];
-        if (cur && cur.type === 'topic-step') {
-          const t = getTopic(cur.topicId);
-          const nextIdx = AppState.exampleIdx + Number(exStepBtn.dataset.exStep);
-          if (nextIdx >= 0 && nextIdx < t.examples.length) {
-            AppState.examplesShowAll = false;
-            AppState.exampleIdx = nextIdx;
-            updateStep4ExamplesView(t);
-            SFX.play('next', true);
-          }
-        }
-        return;
-      }
-
-      if (e.target.closest('#toggleAllExamplesBtn') && AppState.mode === 'unit') {
-        e.stopPropagation();
-        const cur = getUnitTimeline(AppState.unitId)[AppState.unitStepIdx];
-        if (cur && cur.type === 'topic-step') {
-          AppState.examplesShowAll = !AppState.examplesShowAll;
+          AppState.exampleIdx = Number(exDot.dataset.exIdx);
           updateStep4ExamplesView(getTopic(cur.topicId));
           SFX.play('click', true);
         }
@@ -8263,33 +7862,7 @@
         return;
       }
 
-      const revAll = e.target.closest('[data-reveal-all]');
-      if (revAll) {
-        e.stopPropagation();
-        const blanks = Array.from(activeStageEl.querySelectorAll('.blank-btn'));
-        const anyHidden = blanks.some((b) => !b.classList.contains('is-revealed'));
-        blanks.forEach((b, idx) => {
-          const applyState = () => {
-            if (anyHidden) {
-              b.classList.add('is-revealed');
-              b.setAttribute('aria-label', `정답: ${b.dataset.answer}`);
-            } else {
-              b.classList.remove('is-revealed');
-              b.setAttribute('aria-label', '빈칸 정답 보기');
-            }
-          };
-          if (anyHidden && !shouldReduceMotion() && idx > 0) {
-            setTimeout(applyState, idx * 70);
-          } else {
-            applyState();
-          }
-        });
-        revAll.textContent = anyHidden ? '다시 가리기' : '정답 보기';
-        SFX.play(anyHidden ? 'reveal' : 'click', true);
-        return;
-      }
-
-      /* Step 5 Quick Trap Check Choice */
+      /* Step 5 Quick Trap Check Choice (2 Large Choice Words) */
       const trapChoice = e.target.closest('[data-trap-topic]');
       if (trapChoice) {
         e.stopPropagation();
@@ -8305,11 +7878,21 @@
           if (i === q.answer && isRight) b.classList.add('is-correct');
           else if (i === choiceIdx && !isRight) b.classList.add('is-wrong');
         });
+        const slot = document.getElementById('trapSlot');
+        if (slot) {
+          if (isRight) {
+            slot.textContent = q.choices[q.answer];
+            slot.classList.add('is-filled');
+          } else {
+            slot.innerHTML = '&nbsp;';
+            slot.classList.remove('is-filled');
+          }
+        }
         const fb = document.getElementById('trapFeedback');
-        fb.className = `quiz-feedback is-show ${isRight ? 'is-right' : 'is-wrong'}`;
-        fb.textContent = isRight
-          ? `통과 — ${q.rule}`
-          : `다시 확인 — ${q.rule}`;
+        if (fb) {
+          fb.className = `s5-v9-feedback is-show ${isRight ? 'is-right' : 'is-wrong'}`;
+          fb.textContent = q.rule;
+        }
         SFX.play(isRight ? 'reveal' : 'wrong', true);
         return;
       }
@@ -8363,15 +7946,35 @@
         return;
       }
 
-      /* Clicking empty canvas on Step 3 pulls next formula piece into focus */
+      /* Sequential Click Reveals on Step 1 / 2 / 3 / 4 */
       if (AppState.mode === 'unit') {
-        if (e.target.closest('button, a, input, .scene-controls, .quiz-card, .table-wrap, .trap-quiz-col')) return;
+        if (e.target.closest('button, a, input, .scene-controls, .cd-subcontrols, .quiz-card, .table-wrap, .s5-v9-choices')) return;
         const sel = window.getSelection && window.getSelection().toString();
         if (sel && sel.length > 0) return;
 
         const cur = getUnitTimeline(AppState.unitId)[AppState.unitStepIdx];
-        if (cur && cur.type === 'topic-step' && cur.step === 3) {
+        if (!cur || cur.type !== 'topic-step') return;
+        const t = getTopic(cur.topicId);
+
+        if (cur.step === 1) {
+          if (!activateStep1Scene(t.id)) {
+            enterScene(t.id, true);
+          }
+        } else if (cur.step === 2) {
+          setStep2ConceptLine(t, AppState.conceptLineIdx + 1, true);
+        } else if (cur.step === 3) {
           buildNextFormulaPiece();
+        } else if (cur.step === 4) {
+          const hiddenBlank = activeStageEl.querySelector('.blank-btn:not(.is-revealed)');
+          if (hiddenBlank) {
+            hiddenBlank.classList.add('is-revealed');
+            hiddenBlank.setAttribute('aria-label', `정답: ${hiddenBlank.dataset.answer}`);
+            SFX.play('reveal', true);
+          } else {
+            AppState.exampleIdx = (AppState.exampleIdx + 1) % t.examples.length;
+            updateStep4ExamplesView(t);
+            SFX.play('next', true);
+          }
         }
       }
     });
@@ -8399,12 +8002,6 @@
       }
 
       if (panelOpen) return;
-
-      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('sticky-note')) {
-        e.preventDefault();
-        document.activeElement.click();
-        return;
-      }
 
       if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.id === 's8Frame') {
         e.preventDefault();
@@ -8435,39 +8032,55 @@
       } else if (e.key === ' ' && document.activeElement.tagName !== 'BUTTON') {
         e.preventDefault();
         const cur = getUnitTimeline(AppState.unitId)[AppState.unitStepIdx];
-        if (cur && cur.type === 'topic-step' && cur.step === 3) {
+        if (!cur || cur.type !== 'topic-step') {
+          goNextInUnit();
+          return;
+        }
+        const t = getTopic(cur.topicId);
+        if (cur.step === 1) {
+          if (!activateStep1Scene(t.id)) goNextInUnit();
+        } else if (cur.step === 2) {
+          const lines = t.conceptLines || [t.conceptLead];
+          if (AppState.conceptLineIdx < lines.length - 1) {
+            setStep2ConceptLine(t, AppState.conceptLineIdx + 1, true);
+          } else {
+            goNextInUnit();
+          }
+        } else if (cur.step === 3) {
           if (!buildNextFormulaPiece()) goNextInUnit();
-        } else if (cur && cur.type === 'topic-step' && cur.step === 4 && !AppState.examplesShowAll) {
+        } else if (cur.step === 4) {
           const hiddenBlank = activeStageEl.querySelector('.blank-btn:not(.is-revealed)');
           if (hiddenBlank) {
             hiddenBlank.click();
+          } else if (AppState.exampleIdx < t.examples.length - 1) {
+            AppState.exampleIdx++;
+            updateStep4ExamplesView(t);
+            SFX.play('next', true);
           } else {
-            const t = getTopic(cur.topicId);
-            if (AppState.exampleIdx < t.examples.length - 1) {
-              AppState.exampleIdx++;
-              updateStep4ExamplesView(t);
-              SFX.play('next', true);
-            } else {
-              goNextInUnit();
-            }
+            goNextInUnit();
           }
         } else {
           goNextInUnit();
         }
       } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) {
         const cur = getUnitTimeline(AppState.unitId)[AppState.unitStepIdx];
-        if (cur && cur.type === 'topic-step' && cur.step === 4) {
+        if (!cur || cur.type !== 'topic-step') return;
+        const t = getTopic(cur.topicId);
+        if (cur.step === 1) {
+          e.preventDefault();
+          if (!activateStep1Scene(t.id)) enterScene(t.id, true);
+        } else if (cur.step === 2) {
+          e.preventDefault();
+          replayConceptDiagram();
+        } else if (cur.step === 3) {
+          e.preventDefault();
+          buildNextFormulaPiece();
+        } else if (cur.step === 4) {
           const hiddenBlank = activeStageEl.querySelector('.blank-btn:not(.is-revealed)');
           if (hiddenBlank) {
             e.preventDefault();
             hiddenBlank.click();
           }
-        } else if (cur && cur.type === 'topic-step' && cur.step === 3) {
-          e.preventDefault();
-          buildNextFormulaPiece();
-        } else if (cur && cur.type === 'topic-step' && cur.step === 2) {
-          e.preventDefault();
-          replayConceptDiagram();
         }
       }
     });
