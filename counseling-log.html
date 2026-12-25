@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>담임 상담일지 (시제품)</title>
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="상담일지">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Cpath d='M18 16h28a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H30l-9 8v-8h-3a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z' fill='white'/%3E%3Cpath d='m25 29.5 4.5 4.5L39 24.5' fill='none' stroke='%230071e3' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --faint:#86868b;
+  --line:rgba(0,0,0,.08); --fill:#f0f0f3; --fill-2:#e9e9ee;
+  --accent:#0071e3; --accent-hover:#0077ed; --accent-soft:rgba(0,113,227,.09);
+  --warn:#c2570a; --warn-soft:rgba(255,159,10,.14);
+  --danger:#d70015; --danger-soft:rgba(255,59,48,.09);
+  --star:#f5a623; --green:#248a3d; --green-soft:rgba(52,199,89,.13);
+  --glass:rgba(251,251,253,.72);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px rgba(0,0,0,.05);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.05);
+  --radius:22px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --muted:#98989d; --faint:#7c7c80;
+    --line:rgba(255,255,255,.1); --fill:#2c2c2e; --fill-2:#2c2c2e;
+    --accent:#2997ff; --accent-hover:#3aa0ff; --accent-soft:rgba(41,151,255,.16);
+    --warn:#ffb340; --warn-soft:rgba(255,159,10,.18);
+    --danger:#ff6961; --danger-soft:rgba(255,69,58,.16);
+    --green:#30d158; --green-soft:rgba(48,209,88,.16);
+    --glass:rgba(22,22,24,.72);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.45);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Apple SD Gothic Neo",Pretendard,"Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.55;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+a{color:var(--accent);text-decoration:none}
+::selection{background:rgba(0,113,227,.22)}
+
+/* ---------- 시제품 안내 (슬림) ---------- */
+.proto-banner{word-break:keep-all;max-width:1024px;margin:0 auto;padding:14px 24px 2px;
+  font-size:.8rem;color:var(--faint);text-align:center;line-height:1.5}
+.proto-banner b{color:var(--warn);font-weight:700}
+body:has(.lock-wrap) .proto-banner{position:relative;z-index:2}
+
+/* ---------- 상단 바 (프로스티드 글래스) ---------- */
+.appbar{position:sticky;top:0;z-index:50;background:var(--glass);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line)}
+.appbar-in{max-width:1024px;margin:0 auto;padding:0 24px;height:56px;
+  display:flex;align-items:center;gap:20px}
+.brand{font-size:1.02rem;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand .badge{margin-top:1px}
+.appbar .spacer{flex:1}
+.lock-btn{display:inline-flex;align-items:center;gap:6px;color:var(--muted);
+  font-size:.88rem;font-weight:600;padding:7px 13px;border-radius:999px;
+  transition:background .2s,color .2s}
+.lock-btn:hover{background:var(--fill);color:var(--ink)}
+.lock-btn svg{width:15px;height:15px}
+
+/* 내비게이션: 데스크톱은 상단 세그먼트, 모바일은 하단 글래스 바 */
+nav.mainnav{display:none}
+@media(min-width:820px){
+  nav.mainnav{display:flex;gap:2px;background:var(--fill);border-radius:999px;padding:3px}
+  nav.mainnav button{display:inline-flex;align-items:center;gap:6px;padding:6px 15px;
+    border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);
+    transition:background .22s,color .22s,box-shadow .22s}
+  nav.mainnav button svg{width:16px;height:16px}
+  nav.mainnav button:hover{color:var(--ink)}
+  nav.mainnav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;
+  background:var(--glass);border-top:1px solid var(--line);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:5px 0 3px;font-size:.68rem;font-weight:600;color:var(--faint);
+  border-radius:14px;transition:color .2s}
+nav.bottom button svg{width:23px;height:23px}
+nav.bottom button.on{color:var(--accent)}
+@media(min-width:820px){nav.bottom{display:none}}
+
+/* ---------- 레이아웃 / 타이포 ---------- */
+.wrap{max-width:1024px;margin:0 auto;padding:34px 24px 130px}
+@media(min-width:820px){.wrap{padding:44px 24px 90px}}
+.page-head{margin:6px 0 26px}
+.page-head h1{word-break:keep-all;font-size:2.15rem;font-weight:700;letter-spacing:-.032em;line-height:1.12;margin:0}
+.page-head .sub{word-break:keep-all;color:var(--muted);font-size:1rem;margin:7px 0 0}
+@media(min-width:820px){.page-head h1{font-size:2.6rem}}
+h2.sec{font-size:1.22rem;font-weight:700;letter-spacing:-.02em;margin:0;
+  display:flex;align-items:center;gap:9px}
+h2.sec .cnt{font-size:.8rem;font-weight:700;color:var(--muted);
+  background:var(--fill);border-radius:999px;padding:2px 10px;letter-spacing:0}
+.sec-note{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:24px;margin:16px 0}
+.card>.card-head{margin-bottom:6px}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row .spacer{flex:1}
+.empty{color:var(--faint);text-align:center;padding:30px 12px;font-size:.95rem}
+
+/* ---------- 통계 ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 6px}
+@media(min-width:820px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:22px 22px 18px;transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}}
+.stat .num{font-size:2.3rem;font-weight:700;letter-spacing:-.035em;line-height:1.05;
+  font-variant-numeric:tabular-nums}
+.stat .num.alert{color:var(--warn)}
+.stat .lbl{color:var(--muted);font-size:.86rem;font-weight:600;margin-top:5px}
+
+/* ---------- 배지 / 태그 ---------- */
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
+  font-size:.76rem;font-weight:700;letter-spacing:-.01em;vertical-align:middle;white-space:nowrap;
+  background:var(--accent-soft);color:var(--accent)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.gray{background:var(--fill);color:var(--muted)}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.type-student{background:rgba(0,113,227,.1);color:#0060c9}
+.badge.type-parent{background:rgba(124,92,214,.12);color:#6a4fc4}
+.badge.type-memo{background:rgba(36,138,61,.11);color:#1f7a36}
+.badge.type-guide{background:rgba(255,159,10,.15);color:#b25f00}
+@media (prefers-color-scheme:dark){
+  .badge.type-student{background:rgba(41,151,255,.18);color:#6cb8ff}
+  .badge.type-parent{background:rgba(164,135,255,.2);color:#bda6ff}
+  .badge.type-memo{background:rgba(48,209,88,.16);color:#5ee07f}
+  .badge.type-guide{background:rgba(255,159,10,.2);color:#ffb340}
+}
+.tag{display:inline-block;background:var(--fill);border-radius:999px;
+  padding:2px 11px;font-size:.78rem;font-weight:600;color:var(--muted)}
+
+/* ---------- 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:none;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:10px 20px;font-size:.95rem;font-weight:600;
+  text-decoration:none;text-align:center;
+  transition:background .2s,color .2s,transform .12s}
+.btn:hover{background:rgba(0,113,227,.16)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.danger{background:var(--danger-soft);color:var(--danger)}
+.btn.danger:hover{background:rgba(255,59,48,.16)}
+.btn.quiet{background:transparent;color:var(--muted);padding:6px 10px}
+.btn.quiet:hover{background:var(--fill);color:var(--ink)}
+.btn.quiet.danger-q{color:var(--danger)}
+.btn.quiet.danger-q:hover{background:var(--danger-soft)}
+.btn.small{padding:6px 14px;font-size:.86rem}
+.btn.block{display:flex;width:100%;margin:9px 0;padding:13px 20px}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn svg{width:16px;height:16px;flex:none}
+.back-link{display:inline-flex;align-items:center;gap:2px;color:var(--accent);
+  font-size:.95rem;font-weight:600;padding:4px 0;margin-bottom:14px}
+.back-link svg{width:17px;height:17px}
+
+/* ---------- 학생 그룹 리스트 (iOS 스타일) ---------- */
+.group{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  overflow:hidden;margin:16px 0}
+.card .group{box-shadow:none;margin:10px -24px -24px;border-radius:0 0 var(--radius) var(--radius)}
+.student-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:13px 20px;position:relative;transition:background .18s}
+.student-row:not(:last-child)::after{content:"";position:absolute;left:78px;right:0;bottom:0;
+  height:1px;background:var(--line)}
+.student-row:hover{background:rgba(0,0,0,.025)}
+@media (prefers-color-scheme:dark){.student-row:hover{background:rgba(255,255,255,.04)}}
+.student-row:active{background:var(--fill)}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:1.02rem;font-weight:700;letter-spacing:0}
+.avatar.a0{background:#e3edfb;color:#2f6fd0}.avatar.a1{background:#e7e2f8;color:#6a4fc4}
+.avatar.a2{background:#dff2e4;color:#1f7a36}.avatar.a3{background:#fdeeda;color:#b25f00}
+.avatar.a4{background:#fbe4e8;color:#c22e4a}
+@media (prefers-color-scheme:dark){
+  .avatar.a0{background:rgba(47,111,208,.25);color:#8ab8f5}
+  .avatar.a1{background:rgba(124,92,214,.28);color:#bda6ff}
+  .avatar.a2{background:rgba(36,138,61,.28);color:#5ee07f}
+  .avatar.a3{background:rgba(255,159,10,.24);color:#ffb340}
+  .avatar.a4{background:rgba(255,55,95,.24);color:#ff8fa8}
+}
+.avatar.lg{width:66px;height:66px;font-size:1.55rem}
+.student-row .main{flex:1;min-width:0}
+.student-row .name{font-weight:600;font-size:1.02rem;letter-spacing:-.015em}
+.student-row .sub{color:var(--faint);font-size:.85rem;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.student-row .chev{color:var(--faint);flex:none;display:flex}
+.student-row .chev svg{width:17px;height:17px}
+.student-row .badges{display:flex;gap:6px;flex:none}
+@media(max-width:560px){.student-row .badges .badge{padding:2px 8px;font-size:.72rem}}
+.check-circle{flex:none;width:27px;height:27px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;border:1.8px solid var(--line);color:transparent;
+  transition:all .2s}
+.check-circle svg{width:15px;height:15px}
+.check-circle.done{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- 기록 ---------- */
+.rec{padding:20px 0;position:relative}
+.rec .meta{padding-right:40px}
+.rec:first-child{padding-top:8px}
+.rec:first-child .star-btn{top:2px}
+.rec:last-child{padding-bottom:4px}
+.rec:not(:last-child){border-bottom:1px solid var(--line)}
+.rec .meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;
+  font-size:.87rem;color:var(--faint);font-weight:500}
+.rec .meta .who-chip{color:var(--accent);font-weight:700;font-size:.9rem;
+  padding:2px 4px;border-radius:8px;transition:background .18s}
+.rec .meta .who-chip:hover{background:var(--accent-soft)}
+.rec .tags{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.rec .content{white-space:pre-wrap;margin:10px 0 0;font-size:1.02rem;line-height:1.62;
+  word-break:break-word;letter-spacing:-.012em}
+.rec .action{background:var(--fill);border-radius:14px;padding:12px 16px;margin:12px 0 0;
+  white-space:pre-wrap;font-size:.95rem;line-height:1.55}
+.rec .action b{display:block;font-size:.74rem;font-weight:700;letter-spacing:.04em;
+  color:var(--faint);text-transform:uppercase;margin-bottom:3px}
+.rec .follow{margin-top:13px;font-size:.9rem;color:var(--muted);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rec .follow .over{color:var(--warn);font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.rec .follow .over::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff9f0a}
+.rec .rec-actions{margin-top:8px;display:flex;gap:2px;margin-left:-10px}
+.star-btn{position:absolute;top:14px;right:-6px;width:34px;height:34px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;color:#c7c7cc;transition:all .18s;flex:none}
+.star-btn svg{width:20px;height:20px}
+.star-btn:hover{background:var(--fill);color:var(--star)}
+.star-btn.on{color:var(--star)}
+.star-btn.on svg path{fill:currentColor}
+.star-btn:active{transform:scale(1.18)}
+
+/* ---------- 입력 ---------- */
+input[type=text],input[type=tel],input[type=number],input[type=date],input[type=password],
+input[type=search],select,textarea{width:100%;padding:12px 16px;border:1.5px solid transparent;
+  border-radius:13px;background:var(--fill);margin:5px 0 16px;font-size:1rem;
+  transition:border-color .2s,background .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--card);
+  border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2386868b' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+input[type=search]{border-radius:999px;padding-left:42px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:16px center}
+label.flabel{display:block;font-weight:600;font-size:.86rem;color:var(--muted);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 18px}
+.chips label{border-radius:999px;padding:7px 16px;cursor:pointer;background:var(--fill);
+  font-size:.92rem;font-weight:600;color:var(--muted);transition:all .18s;user-select:none}
+.chips label:hover{color:var(--ink)}
+.chips input{display:none}
+.chips label:has(input:checked){background:var(--accent);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:3px;margin:7px 0 18px;background:var(--fill-2);
+  border-radius:13px;padding:3px}
+.seg label{flex:1 1 0;text-align:center;border-radius:10px;padding:8px 6px;cursor:pointer;
+  font-size:.92rem;font-weight:600;color:var(--muted);transition:all .2s;user-select:none;white-space:nowrap}
+@media(max-width:560px){.seg label{flex:1 1 42%}}
+.seg input{display:none}
+.seg label:has(input:checked){background:var(--card);color:var(--ink);
+  box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.checkline{display:flex;gap:11px;align-items:center;margin:6px 0 14px;font-weight:600;font-size:.95rem;cursor:pointer}
+.checkline input{width:22px;height:22px;accent-color:var(--accent);margin:0}
+
+/* ---------- 연락처 ---------- */
+.contact-line{display:flex;gap:12px;align-items:center;padding:14px 0}
+.contact-line .c-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.contact-line:not(:last-child){border-bottom:1px solid var(--line)}
+.contact-line .who{font-weight:600;font-size:.82rem;color:var(--faint)}
+.phone-num{font-variant-numeric:tabular-nums;letter-spacing:.03em;font-weight:600;font-size:1.02rem}
+.contact-line .acts{margin-left:auto;display:flex;gap:7px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- 학생 상세 헤더 ---------- */
+.profile-head{display:flex;align-items:center;gap:18px;margin:2px 0 24px}
+.profile-head h1{font-size:2rem;font-weight:700;letter-spacing:-.03em;margin:0;line-height:1.15}
+.profile-head .sub{color:var(--muted);font-size:.95rem;margin-top:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ---------- 설정(더보기) 그룹 행 ---------- */
+.set-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:15px 20px;position:relative;transition:background .18s;font-size:1rem;font-weight:500}
+.set-row:not(:last-child)::after{content:"";position:absolute;left:66px;right:0;bottom:0;
+  height:1px;background:var(--line)}
+.set-row:hover{background:rgba(0,0,0,.025)}
+@media (prefers-color-scheme:dark){.set-row:hover{background:rgba(255,255,255,.04)}}
+.set-row .ic{flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;color:#fff}
+.set-row .ic svg{width:18px;height:18px}
+.set-row .tx{flex:1;min-width:0}
+.set-row .tx .d{display:block;color:var(--faint);font-size:.84rem;font-weight:400;margin-top:1px;line-height:1.45}
+.set-row .chev{color:var(--faint);display:flex}
+.set-row .chev svg{width:17px;height:17px}
+.set-row.danger-row{color:var(--danger)}
+.ic.blue{background:#0071e3}.ic.green{background:#34c759}.ic.gray{background:#8e8e93}
+.ic.orange{background:#ff9500}.ic.red{background:#ff3b30}.ic.purple{background:#af52de}
+
+/* ---------- 빠른 메모 FAB ---------- */
+.fab{position:fixed;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:45;
+  display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;
+  border-radius:999px;padding:14px 22px;font-weight:700;font-size:.98rem;
+  box-shadow:0 10px 28px rgba(0,113,227,.35);transition:transform .15s,background .2s}
+.fab:hover{background:var(--accent-hover)}
+.fab:active{transform:scale(.96)}
+.fab svg{width:17px;height:17px}
+@media(min-width:820px){.fab{bottom:30px;right:30px}}
+@media(max-width:819px){.fab{padding:12px 19px;font-size:.94rem;right:16px}}
+@media(max-width:560px){
+  .rec .meta{gap:7px;font-size:.83rem;padding-right:34px}
+  .rec .meta .badge{padding:2px 8px;font-size:.73rem}
+  .rec .meta .who-chip{font-size:.86rem}
+  .card{padding:20px}
+  .card .group{margin:10px -20px -20px}
+  .wrap{padding-left:18px;padding-right:18px}
+  .appbar-in{padding:0 18px}
+}
+
+/* ---------- 모달 시트 ---------- */
+.modal-back{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(0,0,0,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  animation:fadeIn .22s ease}
+.modal{background:var(--card);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;
+  border-radius:26px 26px 0 0;padding:14px 26px calc(24px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 48px rgba(0,0,0,.18);animation:sheetUp .34s cubic-bezier(.32,.72,.24,1)}
+.modal .grabber{width:38px;height:5px;border-radius:99px;background:var(--line);
+  margin:0 auto 16px}
+.modal h2{font-size:1.42rem;font-weight:700;letter-spacing:-.025em;margin:0 0 18px}
+@media(min-width:820px){
+  .modal-back{align-items:center;padding:24px}
+  .modal{border-radius:26px;padding:30px 32px;animation:popIn .3s cubic-bezier(.32,.72,.24,1)}
+  .modal .grabber{display:none}
+}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes sheetUp{from{transform:translateY(46px);opacity:.4}}
+@keyframes popIn{from{transform:scale(.96) translateY(10px);opacity:0}}
+.pick-list{max-height:248px;overflow-y:auto;background:var(--fill);border-radius:16px;
+  margin:5px 0 16px;padding:5px}
+.pick-list button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  padding:8px 12px;border-radius:12px;font-weight:600;transition:background .15s}
+.pick-list button:hover{background:rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){.pick-list button:hover{background:rgba(255,255,255,.06)}}
+.pick-list button.sel{background:var(--card);box-shadow:0 1px 5px rgba(0,0,0,.12);color:var(--accent)}
+.pick-list .avatar{width:34px;height:34px;font-size:.86rem}
+.modal-btns{margin-top:20px}
+
+/* ---------- 잠금 화면 ---------- */
+body:has(.lock-wrap){min-height:100dvh;background-attachment:fixed;
+  background:
+    radial-gradient(720px 520px at 18% -6%,rgba(0,113,227,.16),transparent 62%),
+    radial-gradient(640px 520px at 88% 8%,rgba(124,92,214,.14),transparent 62%),
+    radial-gradient(760px 620px at 50% 112%,rgba(52,199,89,.12),transparent 62%),
+    var(--bg)}
+.lock-wrap{max-width:400px;margin:0 auto;padding:9vh 20px 60px}
+.lock-card{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(24px);
+  backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--line);
+  border-radius:30px;box-shadow:var(--shadow);padding:42px 36px 34px;text-align:center}
+.lock-ic{width:66px;height:66px;margin:0 auto 20px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.lock-ic svg{width:29px;height:29px}
+.lock-card h1{font-size:1.78rem;font-weight:700;letter-spacing:-.03em;margin:0 0 8px}
+.lock-card .lock-sub{word-break:keep-all;color:var(--muted);font-size:.95rem;margin:0 0 26px;line-height:1.6}
+.lock-card label.flabel{text-align:left}
+.lock-card input{text-align:center;font-size:1.05rem}
+.lock-card .btn.block{padding:14px 20px;font-size:1rem;margin-top:6px}
+.lock-note{color:var(--faint);font-size:.82rem;margin:18px 0 0;line-height:1.55}
+.err{background:var(--danger-soft);color:var(--danger);border-radius:14px;
+  padding:12px 16px;margin:0 0 16px;font-size:.92rem;font-weight:600;text-align:left}
+.notice{background:var(--warn-soft);color:var(--warn);border-radius:14px;
+  padding:12px 16px;margin:0 0 16px;font-size:.9rem;text-align:left;line-height:1.55}
+
+/* ---------- 토스트 / 진행바 ---------- */
+.toast{position:fixed;left:50%;transform:translate(-50%,14px);z-index:80;
+  bottom:calc(158px + env(safe-area-inset-bottom));
+  background:rgba(29,29,31,.88);color:#f5f5f7;border-radius:999px;padding:12px 22px;
+  font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;max-width:90vw;text-align:center;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:opacity .28s,transform .28s cubic-bezier(.32,.72,.24,1)}
+@media(min-width:820px){.toast{bottom:96px}}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.apply-btn{flex:none}
+@media(max-width:640px){.apply-btn{width:100%;margin-top:12px}}
+.progress{height:7px;background:var(--fill-2);border-radius:999px;overflow:hidden;margin:14px 0 4px}
+.progress>div{height:100%;background:var(--accent);border-radius:999px;
+  transition:width .5s cubic-bezier(.32,.72,.24,1)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+
+/* ===== v3 프리미엄 패스: UX·접근성·모션 ===== */
+:root{--faint:#6b6b70}
+@media (prefers-color-scheme:dark){:root{--faint:#a8a8ad}}
+body{font-variant-numeric:tabular-nums}
+:focus{outline:none}
+:focus-visible{outline:3px solid rgba(0,113,227,.55);outline-offset:2px;border-radius:10px}
+.btn{min-height:44px}
+.btn.small{min-height:38px;padding:8px 15px}
+.chips label,.seg label{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.star-btn{width:44px;height:44px;top:9px;right:-11px}
+.rec .rec-actions .btn{min-height:40px}
+.lock-btn{min-height:40px}
+.back-link{min-height:44px;padding:10px 4px}
+nav.bottom button{min-height:52px}
+.pick-list button{min-height:52px}
+.brand-mark{flex:none;width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);box-shadow:0 4px 12px rgba(0,113,227,.3)}
+.brand-mark svg{width:19px;height:19px}
+.lock-brand{width:74px;height:74px;margin:0 auto 20px;border-radius:20px;background:linear-gradient(145deg,#0a84ff,#0060df);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 36px rgba(0,113,227,.32)}
+.lock-brand svg{width:46px;height:46px}
+.wrap{animation:viewIn .3s cubic-bezier(.32,.72,.24,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
+.card,.group,.stat{border:1px solid rgba(0,0,0,.025)}
+@media (prefers-color-scheme:dark){.card,.group,.stat{border-color:rgba(255,255,255,.05)}}
+.today-card{padding:26px}
+.today-card h2{font-size:1.35rem}
+.focus-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--line);min-height:56px;transition:background .15s;border-radius:10px}
+.focus-row:last-of-type{border-bottom:none}
+.focus-row:hover{background:rgba(0,0,0,.025)}
+@media (prefers-color-scheme:dark){.focus-row:hover{background:rgba(255,255,255,.04)}}
+.focus-row .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#ff9f0a}
+.focus-row .dot.soon{background:var(--accent)}
+.focus-row .fr-main{flex:1;min-width:0}
+.focus-row .fr-title{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.focus-row .fr-sub{color:var(--faint);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.today-actions .btn{flex:1;min-width:150px;padding:14px 20px;font-size:1rem}
+.name-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.name-chip{display:inline-flex;align-items:center;gap:7px;background:var(--warn-soft);color:var(--warn);font-weight:650;font-size:.9rem;border-radius:999px;padding:9px 15px;min-height:42px;transition:transform .12s}
+.name-chip:active{transform:scale(.96)}
+.stat-grid.compact .stat{padding:16px 18px 13px}
+.stat-grid.compact .num{font-size:1.65rem}
+.hint-card{display:flex;gap:14px;align-items:flex-start;background:var(--accent-soft);border-radius:var(--radius);padding:20px 22px;margin:16px 0}
+.hint-card .h-ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.hint-card .h-ic svg{width:19px;height:19px}
+.hint-card h3{margin:2px 0 5px;font-size:1.02rem;letter-spacing:-.02em}
+.hint-card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6;word-break:keep-all}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.seg label{flex:none;font-size:.9rem}
+#date-chips,#follow-chips{margin-top:7px}
+.draft-banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--warn-soft);color:var(--warn);border-radius:16px;padding:13px 17px;margin:0 0 16px;font-weight:650;font-size:.93rem}
+.draft-banner .btn{min-height:38px}
+.quick-chips{display:flex;flex-wrap:wrap;gap:7px;margin:-6px 0 16px}
+.quick-chips button{background:var(--fill);color:var(--muted);font-weight:650;font-size:.87rem;border-radius:999px;padding:8px 15px;min-height:40px;transition:all .15s}
+.quick-chips button:hover{color:var(--ink)}
+.quick-chips button.on{background:var(--accent);color:#fff}
+.recent-label{font-size:.82rem;font-weight:700;color:var(--faint);margin:2px 0 8px}
+.form-err{display:none;background:var(--danger-soft);color:var(--danger);border-radius:13px;padding:11px 15px;margin:0 0 14px;font-size:.92rem;font-weight:650}
+.form-err.show{display:block;animation:viewIn .25s ease}
+.kbd-hint{color:var(--faint);font-size:.8rem;margin-top:12px;text-align:center}
+@media(max-width:819px){.kbd-hint{display:none}}
+.empty{padding:38px 16px}
+.empty .e-ic{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--fill);color:var(--faint);display:flex;align-items:center;justify-content:center}
+.empty .e-ic svg{width:26px;height:26px}
+.empty .e-title{color:var(--ink);font-weight:700;font-size:1.02rem;margin-bottom:4px}
+.empty .btn{margin-top:16px}
+.toast{display:flex;align-items:center;gap:14px;pointer-events:none}
+.toast.show{pointer-events:auto}
+.toast .toast-act{color:#6cb8ff;font-weight:750;padding:6px 4px;min-height:36px;white-space:nowrap}
+.phone-num-btn{font-variant-numeric:tabular-nums;letter-spacing:.03em;font-weight:650;font-size:1.05rem;text-align:left;padding:4px 0;min-height:36px;border-radius:8px}
+a.phone-num-btn{color:var(--accent)}
+.sample-card{border:1.5px dashed rgba(194,87,10,.4);background:transparent;box-shadow:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(120,120,128,.4);border-radius:99px;border:3px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px var(--fill) inset;-webkit-text-fill-color:var(--ink)}
+@media print{
+  .proto-banner,.appbar,nav.bottom,.fab,.toast,.back-link,.rec-actions,.star-btn,.no-print{display:none!important}
+  body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0;animation:none}
+  .card,.group{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  a{color:#000}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="proto-banner"><b>시제품</b> · 데이터는 이 브라우저 안에만 암호화되어 저장됩니다. 실제 학생 정보는 아직 입력하지 마세요.</div>
+<div id="root"></div>
+<div id="modal-root"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============================================================
+   담임 상담일지 시제품
+   데이터 계층(Store)은 load/save 인터페이스로 분리되어 있어,
+   최종판에서 localStorage 대신 암호화 동기화 서버로 교체할 수 있다.
+   저장 형태: { v, mode:'aes'|'plain', salt, iv, data } (base64)
+   ============================================================ */
+const STORAGE_KEY = "counselingLogProto.v1";
+const AUTO_LOCK_MS = 5 * 60 * 1000;
+const PBKDF2_ITER = 150000;
+const TYPES = ["학생 상담", "학부모 상담·연락", "관찰 메모", "생활지도"];
+const TYPE_CLASS = {"학생 상담":"type-student","학부모 상담·연락":"type-parent","관찰 메모":"type-memo","생활지도":"type-guide"};
+const METHODS = ["대면", "전화", "문자", "기타"];
+const TAGS = ["학업", "교우관계", "생활습관", "가정", "진로", "건강", "기타"];
+const COUNSEL_TYPES = ["학생 상담", "학부모 상담·연락"];
+
+let DB = null;            // { students:[], records:[] }
+let cryptoKey = null;     // AES-GCM CryptoKey (잠금 시 폐기)
+let plainPassword = null; // WebCrypto 불가 시 폴백용
+let currentView = "home";
+let currentStudentId = null;
+let revealed = new Set(); // 연락처 표시 상태
+let idleTimer = null;
+let checklistRange = null;
+let pendingDraft = null;
+let checklistSort = "remain";
+
+const $ = (sel, el) => (el || document).querySelector(sel);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+function todayISO(offsetDays) {
+  const d = new Date(); d.setDate(d.getDate() + (offsetDays || 0));
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function fmtDate(iso) {
+  if (!iso) return "";
+  const p = iso.split("-"); return Number(p[1]) + "월 " + Number(p[2]) + "일";
+}
+
+function toast(msg, opts) {
+  opts = opts || {};
+  const t = $("#toast");
+  t.innerHTML = "<span>" + esc(msg) + "</span>" +
+    (opts.actionLabel ? '<button class="toast-act" id="toast-act">' + esc(opts.actionLabel) + "</button>" : "");
+  t.classList.add("show");
+  if (opts.onAction) $("#toast-act").addEventListener("click", () => {
+    t.classList.remove("show"); opts.onAction();
+  });
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), opts.duration || 2400);
+}
+
+/* ---------- 암호화 (WebCrypto AES-GCM + PBKDF2) ---------- */
+const hasCrypto = !!(window.crypto && crypto.subtle);
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(password, saltBytes) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    {name: "PBKDF2", salt: saltBytes, iterations: PBKDF2_ITER, hash: "SHA-256"},
+    base, {name: "AES-GCM", length: 256}, false, ["encrypt", "decrypt"]);
+}
+async function encryptDB(password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(password, salt);
+  const cipher = await crypto.subtle.encrypt({name: "AES-GCM", iv},
+    key, new TextEncoder().encode(JSON.stringify(DB)));
+  return {blob: {v: 1, mode: "aes", salt: b64(salt), iv: b64(iv), data: b64(cipher)}, key};
+}
+async function decryptBlob(blob, password) {
+  const key = await deriveKey(password, unb64(blob.salt));
+  const plain = await crypto.subtle.decrypt({name: "AES-GCM", iv: unb64(blob.iv)}, key, unb64(blob.data));
+  return {db: JSON.parse(new TextDecoder().decode(plain)), key};
+}
+function weakHash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return String(h); }
+
+/* ---------- 데이터 계층 (최종판에서 동기화 서버로 교체 지점) ---------- */
+const Store = {
+  readBlob() {
+    try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; }
+    catch (e) { return null; }
+  },
+  writeBlob(blob) { localStorage.setItem(STORAGE_KEY, JSON.stringify(blob)); },
+  clear() { localStorage.removeItem(STORAGE_KEY); },
+  async save() {
+    if (hasCrypto && cryptoKey) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const prev = Store.readBlob();
+      const cipher = await crypto.subtle.encrypt({name: "AES-GCM", iv},
+        cryptoKey, new TextEncoder().encode(JSON.stringify(DB)));
+      Store.writeBlob({v: 1, mode: "aes", salt: prev.salt, iv: b64(iv), data: b64(cipher)});
+    } else {
+      Store.writeBlob({v: 1, mode: "plain", check: weakHash(plainPassword || ""),
+        data: b64(new TextEncoder().encode(JSON.stringify(DB)))});
+    }
+  }
+};
+async function saveAndRender(msg) {
+  try { await Store.save(); } catch (e) { alert("저장에 실패했습니다: " + e.message); }
+  if (msg) toast(msg);
+  render();
+}
+
+/* ---------- 가짜 학생 데이터 (시제품용) ---------- */
+function seedDB() {
+  const names = ["김하늘","이도윤","박서연","최지호","정민아","강태양","윤채원","임준서","한소율","오건우","신예린","배시우"];
+  const rels = ["어머니","아버지"];
+  const memos = ["저녁 7시 이후 연락 가능","근무 중이라 문자 먼저","오전 연락 선호",""];
+  const students = names.map((name, i) => ({
+    id: uid() + i, num: i + 1, name,
+    phone: "010-0000-" + String(1001 + i),
+    parentPhone: "010-1111-" + String(2001 + i),
+    parentRel: rels[i % 2], contactMemo: memos[i % memos.length],
+    memo: i === 2 ? "수학 학원 변경 고민 중. 자신감 낮음." : (i === 6 ? "전학 온 지 한 달, 친구 관계 지켜보기." : "")
+  }));
+  const R = (si, type, daysAgo, method, tags, content, action, followIn, star) => ({
+    id: uid() + si + daysAgo + Math.random().toString(36).slice(2, 5),
+    studentId: students[si].id, type, date: todayISO(-daysAgo), method: method || "",
+    tags: tags || [], content, action: action || "",
+    followDate: followIn == null ? "" : todayISO(followIn), followDone: false,
+    star: !!star, created: Date.now() - daysAgo * 86400000
+  });
+  const records = [
+    R(0, "학생 상담", 2, "대면", ["진로"], "희망 진로가 자주 바뀌어 불안하다고 함. 관심 분야를 좁히기보다 탐색 기록을 남기기로 함.", "진로 탐색 노트 한 달 써 오기", 12, false),
+    R(0, "관찰 메모", 1, "", ["교우관계"], "점심시간에 혼자 있는 모습이 두 번 보임. 지켜보기.", "", null, false),
+    R(1, "학부모 상담·연락", 5, "전화", ["생활습관"], "밤늦게까지 게임을 해 아침에 못 일어난다고 하심. 취침 시간 규칙을 가정에서 정하기로 함.", "2주 뒤 변화 확인 전화", -3, false),
+    R(1, "생활지도", 3, "대면", ["생활습관"], "지각 3회. 알람 두 개 맞추기로 약속.", "", 4, false),
+    R(2, "학생 상담", 8, "대면", ["학업"], "수학 성적이 떨어져 위축됨. 오답 노트 방식을 같이 정함.", "오답 노트 2주 실천 후 확인", -2, true),
+    R(2, "관찰 메모", 4, "", ["학업"], "수업 시간에 먼저 손 들고 발표함. 지난주와 달라진 모습.", "", null, true),
+    R(3, "관찰 메모", 6, "", ["교우관계"], "모둠 활동에서 친구 의견을 잘 조율함. 리더십 보임.", "", null, true),
+    R(4, "학부모 상담·연락", 9, "대면", ["가정"], "가정 사정으로 어머니가 걱정 많으심. 학교에서 표정 변화를 살펴달라고 부탁하심.", "한 달간 주 1회 안부 확인", 6, false),
+    R(4, "학생 상담", 7, "대면", ["가정", "건강"], "요즘 잠을 잘 못 잔다고 함. 보건실 상담 연계 안내함.", "", null, false),
+    R(5, "생활지도", 1, "대면", ["교우관계"], "친구와 말다툼 후 서로 사과함. 재발 시 바로 알리기로 함.", "", 3, false),
+    R(6, "학생 상담", 10, "대면", ["교우관계"], "전학 후 아직 친한 친구가 없다고 함. 동아리 가입을 권함.", "동아리 가입 여부 확인", -5, false),
+    R(7, "관찰 메모", 2, "", ["학업"], "과제를 꾸준히 제출하고 필기가 꼼꼼함.", "", null, true),
+    R(8, "학부모 상담·연락", 12, "문자", ["건강"], "알레르기 약 복용 안내를 받음. 급식 시간 유의.", "", null, false),
+    R(9, "학생 상담", 14, "대면", ["학업", "진로"], "과학에 흥미가 많아 관련 책을 추천함. 독서 기록 남기기로 함.", "", null, true),
+    R(10, "관찰 메모", 3, "", ["생활습관"], "청소 시간에 맡은 구역을 끝까지 책임짐.", "", null, true)
+  ];
+  return {students, records, meta: {sample: true, lastType: "학생 상담", lastMethod: "대면", recent: [], onboardDone: false}};
+}
+
+function normalizeDB() {
+  if (!DB.meta) DB.meta = {sample: true, lastType: "학생 상담", lastMethod: "대면", recent: [], onboardDone: false};
+  if (!Array.isArray(DB.meta.recent)) DB.meta.recent = [];
+}
+function touchRecent(studentId) {
+  DB.meta.recent = [studentId, ...DB.meta.recent.filter(id => id !== studentId)].slice(0, 6);
+}
+
+/* ---------- 조회 도우미 ---------- */
+const studentById = id => DB.students.find(s => s.id === id);
+const recordsOf = id => DB.records.filter(r => r.studentId === id)
+  .sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
+const sortedStudents = () => [...DB.students].sort((a, b) => a.num - b.num || a.name.localeCompare(b.name, "ko"));
+function hasCounseling(id) { return DB.records.some(r => r.studentId === id && COUNSEL_TYPES.includes(r.type)); }
+function overdueFollows() {
+  const t = todayISO(0);
+  return DB.records.filter(r => r.followDate && !r.followDone && r.followDate < t)
+    .sort((a, b) => a.followDate.localeCompare(b.followDate));
+}
+function upcomingFollows() {
+  const t = todayISO(0), limit = todayISO(14);
+  return DB.records.filter(r => r.followDate && !r.followDone && r.followDate >= t && r.followDate <= limit)
+    .sort((a, b) => a.followDate.localeCompare(b.followDate));
+}
+function maskPhone(p) {
+  if (!p) return "—";
+  const parts = p.split("-");
+  return parts.length === 3 ? parts[0] + "-****-" + parts[2] : p.slice(0, 3) + "****";
+}
+function resetIdle() {
+  clearTimeout(idleTimer);
+  if (DB) idleTimer = setTimeout(() => lock("5분 동안 사용하지 않아 자동으로 잠갔습니다."), AUTO_LOCK_MS);
+}
+["click", "keydown", "touchstart"].forEach(ev =>
+  document.addEventListener(ev, () => { if (DB) resetIdle(); }, {passive: true}));
+
+/* ---------- 잠금 / 첫 설정 화면 ---------- */
+function renderLock(msg) {
+  const blob = Store.readBlob();
+  const first = !blob;
+  $("#root").innerHTML =
+  '<div class="lock-wrap"><div class="lock-card">' +
+    LOCK_BRAND +
+    "<h1>담임 상담일지</h1>" +
+    (first
+      ? '<p class="lock-sub">비밀번호를 정하면 가짜 학생 12명이<br>들어 있는 시제품이 시작됩니다.</p>'
+      : '<p class="lock-sub">비밀번호를 입력해 잠금을 푸세요.</p>') +
+    (!hasCrypto ? '<div class="notice">이 브라우저 환경에서는 암호화(WebCrypto)를 쓸 수 없어, 시제품 데이터가 암호화 없이 저장됩니다. 실제 학생 정보는 입력하지 마세요.</div>' : "") +
+    (msg ? '<div class="err">' + esc(msg) + "</div>" : "") +
+    '<form id="lock-form">' +
+      '<label class="flabel" for="pw">비밀번호</label>' +
+      '<input type="password" id="pw" autocomplete="' + (first ? "new-password" : "current-password") + '" required>' +
+      (first ? '<label class="flabel" for="pw2">비밀번호 확인</label><input type="password" id="pw2" autocomplete="new-password" required>' : "") +
+      '<button class="btn primary block" type="submit">' + (first ? "비밀번호 정하고 시작하기" : "잠금 풀기") + "</button>" +
+    "</form>" +
+    '<p class="lock-note">비밀번호는 잊으면 기록을 열 수 없습니다.' +
+    (first ? "" : "<br>백업 파일은 잠금을 푼 뒤 [더보기]에서 불러올 수 있습니다.") + "</p>" +
+  "</div></div>";
+  $("#lock-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const pw = $("#pw").value;
+    try {
+      if (first) {
+        if (pw.length < 4) return renderLock("비밀번호는 4자 이상으로 정해 주세요.");
+        if (pw !== $("#pw2").value) return renderLock("비밀번호 확인이 일치하지 않습니다.");
+        DB = seedDB();
+        if (hasCrypto) { const r = await encryptDB(pw); Store.writeBlob(r.blob); cryptoKey = r.key; }
+        else { plainPassword = pw; await Store.save(); }
+        toast("시제품이 시작됐습니다. 가짜 학생 데이터예요.");
+      } else if (blob.mode === "aes") {
+        if (!hasCrypto) return renderLock("암호화된 데이터를 이 환경에서는 열 수 없습니다. 원래 브라우저에서 열어 주세요.");
+        const r = await decryptBlob(blob, pw); DB = r.db; cryptoKey = r.key;
+      } else {
+        if (weakHash(pw) !== blob.check) throw new Error("bad password");
+        DB = JSON.parse(new TextDecoder().decode(unb64(blob.data))); plainPassword = pw;
+      }
+      normalizeDB();
+      currentView = "home"; render(); resetIdle();
+      if (pendingDraft) toast("작성 중이던 내용이 남아 있어요.", {actionLabel: "이어 쓰기", duration: 6000, onAction: resumeDraft});
+    } catch (err) {
+      DB = null; cryptoKey = null;
+      renderLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요.");
+    }
+  });
+  const pwEl = $("#pw"); if (pwEl) pwEl.focus();
+}
+function lock(msg) {
+  DB = null; cryptoKey = null; plainPassword = null; revealed.clear();
+  clearTimeout(idleTimer); captureDraft(); $("#modal-root").innerHTML = ""; renderLock(msg);
+}
+
+
+/* ---------- SVG 아이콘 (이모지 대신) ---------- */
+const svgIcon = (paths, filled) =>
+  '<svg viewBox="0 0 24 24" fill="' + (filled ? "currentColor" : "none") +
+  '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+const ICONS = {
+  home: svgIcon('<path d="M4 10.5 12 3.5l8 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1V9.5"/>'),
+  users: svgIcon('<circle cx="9" cy="8.5" r="3.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.6a3.5 3.5 0 0 1 0 5.9M17.8 15.4c1.5.8 2.4 2.3 2.7 4.6"/>'),
+  check: svgIcon('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15.5 2.2 2.2L15.5 13.5"/>'),
+  star: svgIcon('<path d="m12 3.6 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>'),
+  search: svgIcon('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>'),
+  sliders: svgIcon('<path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>'),
+  lock: svgIcon('<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
+  pencil: svgIcon('<path d="M16.8 4.2a2.3 2.3 0 0 1 3.2 3.2L8.5 19l-4.2 1.1L5.4 15.9z"/><path d="m14.8 6.2 3 3"/>'),
+  phone: svgIcon('<path d="M5.5 3.5h3l1.7 4.5-2.2 1.7a13 13 0 0 0 6.3 6.3l1.7-2.2 4.5 1.7v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/>'),
+  msg: svgIcon('<path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 21l1.6-4.4A8.5 8.5 0 1 1 20.5 12z"/>'),
+  chevR: svgIcon('<path d="m9.5 5 7 7-7 7"/>'),
+  chevL: svgIcon('<path d="m14.5 5-7 7 7 7"/>'),
+  checkMark: svgIcon('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  download: svgIcon('<path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4.5 19.5h15"/>'),
+  upload: svgIcon('<path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4.5 19.5h15"/>'),
+  chart: svgIcon('<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>'),
+  trash: svgIcon('<path d="M4.5 6h15M9.5 6V4h5v2M6.5 6l1 14h9l1-14M10 10.5v6M14 10.5v6"/>'),
+  key: svgIcon('<circle cx="8" cy="14.5" r="4.5"/><path d="m11.2 11.3 8.3-8.3M16.5 6.5l3 3M13.8 9.2l2.4 2.4"/>'),
+  copy: svgIcon('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/>'),
+  spark: svgIcon('<path d="M12 3.5 13.8 9l5.7 3-5.7 3L12 20.5 10.2 15 4.5 12l5.7-3z"/>'),
+  printer: svgIcon('<path d="M7 8V3.5h10V8"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13.5h10v7H7z"/>'),
+  x: svgIcon('<path d="m6 6 12 12M18 6 6 18"/>')
+};
+const BRAND_MARK = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 14h28a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H30l-9 8v-8h-3a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fff"/><path d="m25 28.5 4.5 4.5L39 23.5" fill="none" stroke="#0071e3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const LOCK_BRAND = '<div class="lock-brand" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 14h28a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H30l-9 8v-8h-3a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fff"/><path d="m25 28.5 4.5 4.5L39 23.5" fill="none" stroke="#0071e3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+const avatar = (s, cls) =>
+  '<span class="avatar a' + (Math.abs(s.num) % 5) + (cls ? " " + cls : "") + '">' + esc((s.name || "?")[0]) + "</span>";
+
+/* ---------- 공통 화면 틀 ---------- */
+const NAV = [
+  ["home", ICONS.home, "홈"], ["students", ICONS.users, "학생"], ["checklist", ICONS.check, "상담주간"],
+  ["star", ICONS.star, "생기부"], ["search", ICONS.search, "검색"], ["more", ICONS.sliders, "더보기"]
+];
+function render() {
+  if (!DB) return renderLock();
+  let body = "";
+  if (currentView === "home") body = viewHome();
+  else if (currentView === "students") body = viewStudents();
+  else if (currentView === "student") body = viewStudentDetail();
+  else if (currentView === "checklist") body = viewChecklist();
+  else if (currentView === "star") body = viewStar();
+  else if (currentView === "search") body = viewSearch();
+  else if (currentView === "more") body = viewMore();
+  const navOn = currentView === "student" ? "students" : currentView;
+  const navBtns = NAV.map(n =>
+    '<button data-act="nav" data-view="' + n[0] + '" aria-label="' + n[2] + '"' + (navOn === n[0] ? ' aria-current="page"' : "") + ' class="' + (navOn === n[0] ? "on" : "") + '">' +
+    n[1] + "<span>" + n[2] + "</span></button>").join("");
+  $("#root").innerHTML =
+    '<header class="appbar"><div class="appbar-in">' +
+      '<div class="brand">' + BRAND_MARK + '담임 상담일지 <span class="badge gray">시제품</span></div>' +
+      '<nav class="mainnav">' + navBtns + "</nav>" +
+      '<span class="spacer"></span>' +
+      '<button class="lock-btn" data-act="lock">' + ICONS.lock + "잠그기</button>" +
+    "</div></header>" +
+    '<div class="wrap">' +
+      (pendingDraft ? '<div class="draft-banner"><span>작성 중이던 내용이 있어요.</span><span style="flex:1"></span>' +
+        '<button class="btn small primary" data-act="resume-draft">이어 쓰기</button>' +
+        '<button class="btn small" data-act="discard-draft">지우기</button></div>' : "") +
+      body + "</div>" +
+    '<button class="fab" data-act="quick-memo">' + ICONS.pencil + "빠른 메모</button>" +
+    '<nav class="bottom">' + navBtns + "</nav>";
+  bindView();
+}
+function recordCard(r, showStudent) {
+  const s = studentById(r.studentId);
+  const overdue = r.followDate && !r.followDone && r.followDate < todayISO(0);
+  return '<div class="rec">' +
+    '<div class="meta"><span class="badge ' + (TYPE_CLASS[r.type] || "") + '">' + esc(r.type) + "</span>" +
+    "<span>" + fmtDate(r.date) + "</span>" +
+    (r.method ? "<span>· " + esc(r.method) + "</span>" : "") +
+    (showStudent && s ? '<button class="who-chip" data-act="open-student" data-id="' + s.id + '">' + s.num + "번 " + esc(s.name) + "</button>" : "") +
+    '<button class="star-btn ' + (r.star ? "on" : "") + '" data-act="toggle-star" data-id="' + r.id + '" title="생기부 후보" aria-label="생기부 후보 표시">' + ICONS.star + "</button>" +
+    "</div>" +
+    (r.tags && r.tags.length ? '<div class="tags">' + r.tags.map(t => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" : "") +
+    '<div class="content">' + esc(r.content) + "</div>" +
+    (r.action ? '<div class="action"><b>조치 / 약속</b>' + esc(r.action) + "</div>" : "") +
+    (r.followDate
+      ? '<div class="follow">' + (overdue
+          ? '<span class="over">후속 확인 ' + fmtDate(r.followDate) + " 지남</span>"
+          : "<span>후속 확인 " + fmtDate(r.followDate) + "</span>") +
+        (r.followDone ? '<span class="badge ok">완료</span>'
+                      : '<button class="btn small" data-act="follow-done" data-id="' + r.id + '">완료로 표시</button>') +
+        "</div>"
+      : "") +
+    '<div class="rec-actions">' +
+      '<button class="btn quiet small" data-act="edit-record" data-id="' + r.id + '">수정</button>' +
+      '<button class="btn quiet small danger-q" data-act="delete-record" data-id="' + r.id + '">삭제</button>' +
+    "</div></div>";
+}
+function studentRow(s) {
+  const recs = recordsOf(s.id);
+  const last = recs.length ? fmtDate(recs[0].date) : "기록 없음";
+  const needFollow = DB.records.some(r => r.studentId === s.id && r.followDate && !r.followDone && r.followDate < todayISO(0));
+  return '<button class="student-row" data-act="open-student" data-id="' + s.id + '">' +
+    avatar(s) +
+    '<span class="main"><span class="name">' + s.num + "번 " + esc(s.name) + "</span>" +
+    '<div class="sub">최근 기록 ' + last + " · 기록 " + recs.length + "건</div></span>" +
+    '<span class="badges">' +
+    (hasCounseling(s.id) ? "" : '<span class="badge warn">미상담</span>') +
+    (needFollow ? '<span class="badge warn">후속 필요</span>' : "") +
+    '</span><span class="chev">' + ICONS.chevR + "</span></button>";
+}
+
+/* ---------- 홈 ---------- */
+
+function viewHome() {
+  const month = todayISO(0).slice(0, 7);
+  const monthCount = DB.records.filter(r => r.date.startsWith(month)).length;
+  const notCounseled = sortedStudents().filter(s => !hasCounseling(s.id));
+  const overdue = overdueFollows(), upcoming = upcomingFollows();
+  const recent = [...DB.records].sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created).slice(0, 6);
+  const now = new Date();
+  const dateLine = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " +
+    ["일", "월", "화", "수", "목", "금", "토"][now.getDay()] + "요일";
+  const focusRow = (r, cls, when) => {
+    const s = studentById(r.studentId);
+    return '<button class="focus-row" data-act="open-student" data-id="' + r.studentId + '">' +
+      '<span class="dot ' + cls + '"></span><span class="fr-main">' +
+      '<span class="fr-title">' + (s ? s.num + "번 " + esc(s.name) : "") + " · " + esc(when) + "</span>" +
+      '<div class="fr-sub">' + esc(r.action || r.content) + "</div></span>" +
+      '<span style="color:var(--faint);display:flex">' + ICONS.chevR + "</span></button>";
+  };
+  const nothing = !overdue.length && !upcoming.length && !notCounseled.length;
+  return '<div class="page-head"><h1>오늘의 상담 현황</h1><p class="sub">' + dateLine + "</p></div>" +
+  (!DB.meta.onboardDone
+    ? '<div class="hint-card"><span class="h-ic">' + ICONS.spark + '</span><div style="flex:1">' +
+      "<h3>이렇게 쓰면 빨라요</h3><p>상담 직후에는 아래 <b>상담 기록하기</b>, 전화 메모는 오른쪽 아래 <b>빠른 메모</b>를 누르세요. " +
+      "기록에 별을 달면 학기말 생기부 재료로 모입니다. 지금 보이는 학생은 가짜 데이터예요.</p></div>" +
+      '<button class="btn quiet" data-act="dismiss-onboard" aria-label="안내 닫기">' + ICONS.x + "</button></div>"
+    : "") +
+  '<div class="card today-card"><div class="card-head"><h2 class="sec">오늘 챙길 일</h2></div>' +
+    (nothing ? '<div class="empty"><div class="e-ic">' + ICONS.checkMark + '</div><div class="e-title">오늘 챙길 일이 없어요</div>후속 확인도, 미상담 학생도 없습니다.</div>' : "") +
+    overdue.map(r => focusRow(r, "", "후속 확인 " + fmtDate(r.followDate) + " 지남")).join("") +
+    upcoming.slice(0, 4).map(r => focusRow(r, "soon", "후속 확인 " + fmtDate(r.followDate))).join("") +
+    (notCounseled.length
+      ? '<p class="small muted" style="margin:16px 0 0;font-weight:650">아직 상담 안 한 학생 ' + notCounseled.length + '명 — 눌러서 바로 기록하세요</p>' +
+        '<div class="name-chips">' + notCounseled.map(s =>
+          '<button class="name-chip" data-act="add-record" data-id="' + s.id + '">' + s.num + "번 " + esc(s.name) + "</button>").join("") + "</div>"
+      : "") +
+    '<div class="today-actions"><button class="btn primary" data-act="home-add-record">' + ICONS.pencil + '상담 기록하기</button>' +
+    '<button class="btn" data-act="quick-memo">빠른 메모</button></div></div>' +
+  '<div class="stat-grid compact">' +
+    '<div class="stat"><div class="num">' + DB.students.length + '</div><div class="lbl">우리 반 학생</div></div>' +
+    '<div class="stat"><div class="num">' + monthCount + '</div><div class="lbl">이번 달 기록</div></div>' +
+    '<div class="stat"><div class="num' + (notCounseled.length ? " alert" : "") + '">' + notCounseled.length + '</div><div class="lbl">아직 상담 안 한 학생</div></div>' +
+    '<div class="stat"><div class="num' + (overdue.length ? " alert" : "") + '">' + overdue.length + '</div><div class="lbl">후속 확인 지남</div></div>' +
+  "</div>" +
+  '<div class="card"><div class="card-head"><h2 class="sec">최근 기록</h2></div>' +
+    (recent.length ? recent.map(r => recordCard(r, true)).join("")
+                   : '<div class="empty"><div class="e-ic">' + ICONS.pencil + '</div><div class="e-title">아직 기록이 없어요</div>상담 후 첫 기록을 남겨 보세요.<br><button class="btn primary" data-act="home-add-record">첫 기록 남기기</button></div>') + "</div>";
+}
+
+function viewStudents() {
+  return '<div class="page-head"><h1>학생</h1><p class="sub">우리 반 ' + DB.students.length + '명</p></div>' +
+  '<input type="search" id="student-search" placeholder="이름이나 번호로 검색" autocomplete="off">' +
+  '<div class="row"><button class="btn primary" data-act="add-student">학생 추가</button>' +
+  '<button class="btn" data-act="bulk-add">명단 붙여넣기</button></div>' +
+  (DB.students.length
+    ? '<div class="group" id="student-list">' + sortedStudents().map(studentRow).join("") + "</div>"
+    : '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">아직 학생이 없어요</div>명렬표를 복사해 붙여넣으면 한 번에 등록됩니다.<br><button class="btn primary" data-act="bulk-add">명단 붙여넣기</button></div></div>');
+}
+function bindStudentSearch() {
+  const input = $("#student-search"); if (!input) return;
+  input.addEventListener("input", () => {
+    const q = input.value.trim();
+    const list = sortedStudents().filter(s => !q || s.name.includes(q) || String(s.num) === q);
+    $("#student-list").innerHTML = list.length ? list.map(studentRow).join("")
+      : '<div class="empty">검색 결과가 없습니다.</div>';
+  });
+}
+
+/* ---------- 학생 상세 ---------- */
+
+function contactLine(label, phone, key) {
+  if (!phone) return '<div class="contact-line"><span class="c-main"><span class="who">' + esc(label) + '</span><span class="muted">번호 없음</span></span></div>';
+  const shown = revealed.has(key);
+  const digits = phone.replace(/[^0-9+]/g, "");
+  return '<div class="contact-line"><span class="c-main"><span class="who">' + esc(label) + "</span>" +
+    (shown
+      ? '<a class="phone-num-btn" href="tel:' + digits + '" aria-label="' + esc(label) + '에게 전화">' + esc(phone) + "</a>"
+      : '<button class="phone-num-btn" data-act="reveal" data-key="' + key + '" aria-label="' + esc(label) + ' 연락처 보기">' + esc(maskPhone(phone)) + ' <span class="small" style="color:var(--accent);font-weight:700">보기</span></button>') +
+    "</span>" +
+    '<span class="acts">' +
+    (shown
+      ? '<a class="btn small primary" href="tel:' + digits + '">' + ICONS.phone + '전화</a><a class="btn small" href="sms:' + digits + '">' + ICONS.msg + '문자</a>' +
+        '<button class="btn small quiet" data-act="reveal" data-key="' + key + '">가리기</button>'
+      : "") +
+    "</span></div>";
+}
+
+function viewStudentDetail() {
+  const s = studentById(currentStudentId);
+  if (!s) { currentView = "students"; return viewStudents(); }
+  const recs = recordsOf(s.id);
+  return '<button class="back-link" data-act="nav" data-view="students">' + ICONS.chevL + "학생 목록</button>" +
+  '<div class="profile-head">' + avatar(s, "lg") +
+    "<div><h1>" + s.num + "번 " + esc(s.name) + "</h1>" +
+    '<div class="sub"><span>기록 ' + recs.length + "건</span>" +
+    (hasCounseling(s.id) ? '<span class="badge ok">상담 완료</span>' : '<span class="badge warn">미상담</span>') +
+    "</div></div></div>" +
+  '<div class="card"><div class="card-head"><h2 class="sec">연락처</h2></div>' +
+    contactLine("학생", s.phone, s.id + ":student") +
+    contactLine("학부모" + (s.parentRel ? " (" + s.parentRel + ")" : ""), s.parentPhone, s.id + ":parent") +
+    (s.contactMemo ? '<p class="small muted" style="margin:12px 0 0">연락 메모 · ' + esc(s.contactMemo) + "</p>" : "") +
+  "</div>" +
+  '<div class="card"><div class="card-head"><h2 class="sec">특이사항 메모</h2></div>' +
+    '<textarea id="student-memo" placeholder="학생에 대해 기억해 둘 것 (가정 환경, 성향, 학부모 성향 등)">' + esc(s.memo || "") + "</textarea>" +
+    '<button class="btn small primary" data-act="save-memo" data-id="' + s.id + '">메모 저장</button></div>' +
+  '<div class="card"><div class="card-head row"><h2 class="sec">기록<span class="cnt">' + recs.length + '건</span></h2>' +
+    '<span class="spacer"></span><button class="btn primary small" data-act="add-record" data-id="' + s.id + '">기록 추가</button></div>' +
+    (recs.length ? recs.map(r => recordCard(r, false)).join("")
+                 : '<div class="empty"><div class="e-ic">' + ICONS.pencil + '</div><div class="e-title">아직 기록이 없어요</div>상담이나 관찰한 내용을 남겨 보세요.<br><button class="btn primary" data-act="add-record" data-id="' + s.id + '">기록 추가</button></div>') + "</div>" +
+  '<div class="row no-print"><button class="btn" data-act="edit-student" data-id="' + s.id + '">학생 정보 수정</button>' +
+  '<button class="btn" data-act="print-student">' + ICONS.printer + '기록 인쇄</button>' +
+  '<button class="btn danger" data-act="delete-student" data-id="' + s.id + '">학생 삭제</button></div>';
+}
+
+/* ---------- 학부모 상담 주간 체크리스트 ---------- */
+function defaultChecklistRange() {
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
+  if (m >= 3 && m <= 8) return {from: y + "-03-01", to: y + "-08-31"};
+  if (m >= 9) return {from: y + "-09-01", to: (y + 1) + "-02-28"};
+  return {from: (y - 1) + "-09-01", to: y + "-02-28"};
+}
+
+function viewChecklist() {
+  if (!checklistRange) checklistRange = defaultChecklistRange();
+  const {from, to} = checklistRange;
+  const doneIds = new Set(DB.records
+    .filter(r => r.type === "학부모 상담·연락" && r.date >= from && r.date <= to)
+    .map(r => r.studentId));
+  let students = sortedStudents();
+  if (checklistSort === "remain")
+    students = [...students].sort((a, b) => (doneIds.has(a.id) ? 1 : 0) - (doneIds.has(b.id) ? 1 : 0) || a.num - b.num);
+  const done = students.filter(s => doneIds.has(s.id)).length;
+  const remain = students.length - done;
+  const pct = students.length ? Math.round(done / students.length * 100) : 0;
+  return '<div class="page-head"><h1>학부모 상담</h1><p class="sub">남은 학생을 눌러 바로 상담 기록을 남기세요.</p></div>' +
+  '<div class="card"><div class="quick-chips" style="margin:0 0 14px">' +
+    '<button data-act="cl-period" data-p="semester">이번 학기</button>' +
+    '<button data-act="cl-period" data-p="30d">최근 30일</button>' +
+    '<button data-act="cl-period" data-p="year">올해</button>' +
+    '<button data-act="cl-sort" class="' + (checklistSort === "remain" ? "on" : "") + '">남은 학생 먼저</button></div>' +
+    '<div class="row" style="align-items:flex-end">' +
+    '<div style="flex:1;min-width:140px"><label class="flabel" for="cl-from">시작일</label><input type="date" id="cl-from" value="' + from + '" style="margin-bottom:0"></div>' +
+    '<div style="flex:1;min-width:140px"><label class="flabel" for="cl-to">종료일</label><input type="date" id="cl-to" value="' + to + '" style="margin-bottom:0"></div>' +
+    '<button class="btn primary apply-btn" data-act="checklist-apply">적용</button></div>' +
+    '<div class="row" style="margin-top:20px"><span style="font-size:1.5rem;font-weight:700;letter-spacing:-.03em">' + done + " / " + students.length + '명</span>' +
+    '<span class="muted" style="font-weight:600">완료 · ' + pct + "%" + (remain ? " · " + remain + "명 남음" : " · 전원 완료") + "</span></div>" +
+    '<div class="progress"><div style="width:' + pct + '%"></div></div></div>' +
+  '<div class="group">' + students.map(s => {
+    const ok = doneIds.has(s.id);
+    const last = recordsOf(s.id).find(r => r.type === "학부모 상담·연락" && r.date >= from && r.date <= to);
+    return '<div class="student-row" style="cursor:default">' +
+      '<span class="check-circle' + (ok ? " done" : "") + '">' + ICONS.checkMark + "</span>" +
+      avatar(s) +
+      '<button class="main" style="text-align:left;min-height:44px" data-act="open-student" data-id="' + s.id + '">' +
+      '<span class="name">' + s.num + "번 " + esc(s.name) + "</span>" +
+      '<div class="sub">' + (ok ? "상담일 " + fmtDate(last.date) : "아직 상담 기록 없음") + "</div></button>" +
+      (ok ? '<span class="badge ok">완료</span>'
+          : '<button class="btn small primary" data-act="checklist-record" data-id="' + s.id + '">기록하기</button>') +
+      "</div>";
+  }).join("") + "</div>";
+}
+
+
+function viewStar() {
+  const starred = DB.records.filter(r => r.star);
+  let html = '<div class="page-head"><h1>생기부 후보</h1>' +
+    '<p class="sub">별 표시한 기록을 학생별로 모아 봅니다.<br>복사해서 나이스에 붙여넣으세요.</p></div>';
+  if (!starred.length) return html + '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.star + '</div><div class="e-title">아직 표시한 기록이 없어요</div>기록 옆의 별을 누르면 여기에 모입니다.</div></div>';
+  for (const s of sortedStudents()) {
+    const recs = recordsOf(s.id).filter(r => r.star);
+    if (!recs.length) continue;
+    const dates = recs.map(r => r.date).sort();
+    const range = dates[0] === dates[dates.length - 1] ? fmtDate(dates[0])
+      : fmtDate(dates[0]) + " ~ " + fmtDate(dates[dates.length - 1]);
+    html += '<div class="card"><div class="card-head row"><h2 class="sec">' + avatar(s) + s.num + "번 " + esc(s.name) +
+      '<span class="cnt">' + recs.length + "건 · " + range + '</span></h2><span class="spacer"></span>' +
+      '<button class="btn small" data-act="copy-star" data-id="' + s.id + '">' + ICONS.copy + "복사</button></div>" +
+      recs.map(r => recordCard(r, false)).join("") + "</div>";
+  }
+  return html;
+}
+async function copyStarred(studentId) {
+  const s = studentById(studentId);
+  const recs = recordsOf(studentId).filter(r => r.star)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const text = recs.map(r => r.date + " · " + r.content + (r.action ? " (" + r.action + ")" : "")).join("\n");
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  toast(s.num + "번 " + s.name + " 생기부 후보 " + recs.length + "건을 복사했어요.");
+}
+
+function viewSearch() {
+  return '<div class="page-head"><h1>검색</h1><p class="sub">기록 내용, 조치, 학생 이름, 주제로 찾습니다.</p></div>' +
+  '<input type="search" id="record-search" placeholder="검색어 입력" autocomplete="off">' +
+  '<div class="quick-chips">' + TAGS.map(t => '<button data-act="search-tag" data-q="' + t + '">' + t + "</button>").join("") + "</div>" +
+  '<div id="search-results"><div class="empty"><div class="e-ic">' + ICONS.search + '</div><div class="e-title">무엇을 찾을까요?</div>학생 이름, 주제, 기록 내용으로 찾을 수 있어요.</div></div>';
+}
+function bindRecordSearch() {
+  const input = $("#record-search"); if (!input) return;
+  input.focus();
+  input.addEventListener("input", () => {
+    const q = input.value.trim();
+    if (!q) { $("#search-results").innerHTML = '<div class="empty"><div class="e-ic">' + ICONS.search + '</div><div class="e-title">무엇을 찾을까요?</div>학생 이름, 주제, 기록 내용으로 찾을 수 있어요.</div>'; return; }
+    const hits = DB.records.filter(r => {
+      const s = studentById(r.studentId);
+      return r.content.includes(q) || (r.action || "").includes(q) ||
+             (s && s.name.includes(q)) || (r.tags || []).some(t => t.includes(q));
+    }).sort((a, b) => b.date.localeCompare(a.date));
+    $("#search-results").innerHTML = hits.length
+      ? '<p class="muted small">' + hits.length + "건 찾음</p>" +
+        '<div class="card">' + hits.map(r => recordCard(r, true)).join("") + "</div>"
+      : '<div class="empty">검색 결과가 없습니다.</div>';
+  });
+}
+
+/* ---------- 더보기: 내보내기/백업/설정 ---------- */
+function viewMore() {
+  const row = (icon, cls, title, desc, act) =>
+    '<button class="set-row" data-act="' + act + '"><span class="ic ' + cls + '">' + icon + "</span>" +
+    '<span class="tx">' + title + '<span class="d">' + desc + '</span></span>' +
+    '<span class="chev">' + ICONS.chevR + "</span></button>";
+  return '<div class="page-head"><h1>더보기</h1></div>' +
+  (DB.meta.sample
+    ? '<div class="card sample-card"><h2 class="sec">실제 명단으로 시작하기</h2>' +
+      '<p class="sec-note">지금은 가짜 학생 ' + DB.students.length + '명이 들어 있어요. 가짜 데이터를 모두 지우고 빈 상태에서 우리 반 명단을 등록할 수 있습니다. 비밀번호는 그대로 유지됩니다.</p>' +
+      '<div class="today-actions"><button class="btn primary" data-act="start-fresh">가짜 데이터 지우고 시작</button></div></div>'
+    : "") +
+  '<div class="group">' +
+    row(ICONS.chart, "green", "기록 CSV 내보내기", "기록 전체를 엑셀에서 열리는 파일로 내려받습니다.", "export-csv") +
+    row(ICONS.download, "blue", "암호화 백업 내려받기", "암호화된 상태 그대로 저장합니다. 파일만으로는 읽을 수 없습니다.", "export-backup") +
+    '<label class="set-row" style="cursor:pointer"><span class="ic purple">' + ICONS.upload + "</span>" +
+      '<span class="tx">백업 파일 불러오기<span class="d">불러올 때는 백업 당시 비밀번호가 필요합니다.</span></span>' +
+      '<span class="chev">' + ICONS.chevR + "</span>" +
+      '<input type="file" id="import-file" accept=".json,application/json" style="display:none"></label>' +
+  "</div>" +
+  '<div class="group">' +
+    row(ICONS.key, "orange", "비밀번호 바꾸기", "비밀번호를 잊으면 기록을 복구할 수 없습니다.", "change-password") +
+    row(ICONS.lock, "gray", "지금 잠그기", "5분 동안 사용하지 않으면 자동으로 잠깁니다.", "lock") +
+  "</div>" +
+  '<div class="group">' +
+    '<button class="set-row danger-row" data-act="reset-all"><span class="ic red">' + ICONS.trash + "</span>" +
+      '<span class="tx">데이터 모두 지우기<span class="d">이 브라우저의 시제품 데이터를 지우고 처음부터 다시 시작합니다.</span></span>' +
+      '<span class="chev">' + ICONS.chevR + "</span></button>" +
+  "</div>";
+}
+function bindMore() {
+  const file = $("#import-file"); if (!file) return;
+  file.addEventListener("change", async () => {
+    const f = file.files[0]; if (!f) return;
+    try {
+      const blob = JSON.parse(await f.text());
+      if (!blob || !blob.data || !["aes", "plain"].includes(blob.mode)) throw new Error("형식 오류");
+      if (!confirm("백업 파일로 현재 데이터를 교체할까요? 교체 후에는 백업 당시 비밀번호로 잠금을 풀어야 합니다.")) return;
+      Store.writeBlob(blob);
+      lock("백업을 불러왔습니다. 백업 당시 비밀번호로 잠금을 푸세요.");
+    } catch (e) { alert("백업 파일을 읽을 수 없습니다. 올바른 백업 파일인지 확인해 주세요."); }
+  });
+}
+function download(filename, content, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], {type}));
+  a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+function exportCSV() {
+  const cell = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const head = ["번호", "이름", "날짜", "종류", "방식", "주제", "내용", "조치/약속", "후속 확인일", "후속 완료", "생기부 후보"];
+  const rows = [...DB.records].sort((a, b) => a.date.localeCompare(b.date)).map(r => {
+    const s = studentById(r.studentId) || {};
+    return [s.num, s.name, r.date, r.type, r.method, (r.tags || []).join("; "), r.content,
+            r.action, r.followDate, r.followDone ? "완료" : "", r.star ? "★" : ""].map(cell).join(",");
+  });
+  download("상담일지_" + todayISO(0) + ".csv", "﻿" + head.map(cell).join(",") + "\r\n" + rows.join("\r\n"),
+           "text/csv;charset=utf-8");
+  toast("CSV 파일을 내려받았습니다.");
+}
+
+/* ---------- 모달/폼 ---------- */
+
+function openModal(html) {
+  $("#modal-root").innerHTML = '<div class="modal-back" data-act="modal-back"><div class="modal" role="dialog" aria-modal="true"><div class="grabber"></div>' + html + "</div></div>";
+}
+function captureDraft() {
+  const rf = $("#record-form"), qf = $("#quick-form");
+  if (rf) {
+    const f = new FormData(rf);
+    const d = {kind: "record", recordId: rf.dataset.recordId || "", studentId: f.get("studentId"),
+      type: f.get("type"), date: f.get("date"), method: f.get("method"), tags: f.getAll("tags"),
+      content: String(f.get("content") || ""), action: String(f.get("action") || ""),
+      followDate: f.get("followDate") || "", star: !!f.get("star")};
+    if (d.content.trim() || d.action.trim()) pendingDraft = d;
+  } else if (qf) {
+    const f = new FormData(qf);
+    const d = {kind: "quick", studentId: quickPickId, type: f.get("qtype"),
+      content: String(f.get("content") || "")};
+    if (d.content.trim()) pendingDraft = d;
+  }
+}
+function closeModal() {
+  captureDraft(); $("#modal-root").innerHTML = "";
+  if (DB) render();
+}
+function resumeDraft() {
+  if (!pendingDraft) return;
+  const d = pendingDraft;
+  if (d.kind === "record") {
+    const rec = d.recordId ? DB.records.find(r => r.id === d.recordId) : null;
+    recordFormModal(rec || null, d.studentId, d);
+  } else quickMemoModal(d);
+}
+
+function modalButtons(saveLabel) {
+  return '<div class="row modal-btns"><button type="button" class="btn" data-act="close-modal">취소</button>' +
+    '<span class="spacer"></span><button type="submit" class="btn primary">' + saveLabel + "</button></div>";
+}
+
+function studentFormModal(student) {
+  const s = student || {num: (DB.students.reduce((m, x) => Math.max(m, x.num), 0) + 1), name: "", phone: "", parentPhone: "", parentRel: "어머니", contactMemo: ""};
+  openModal("<h2>" + (student ? "학생 정보 수정" : "학생 추가") + '</h2><form id="student-form" novalidate>' +
+    '<div class="form-err" id="form-err" role="alert"></div>' +
+    '<label class="flabel" for="sf-num">번호</label><input type="number" id="sf-num" name="num" value="' + s.num + '" min="1" inputmode="numeric">' +
+    '<label class="flabel" for="sf-name">이름</label><input type="text" id="sf-name" name="name" value="' + esc(s.name) + '" autocomplete="off">' +
+    '<label class="flabel" for="sf-phone">학생 연락처</label><input type="tel" id="sf-phone" name="phone" value="' + esc(s.phone) + '" placeholder="010-0000-0000" autocomplete="off">' +
+    '<label class="flabel" for="sf-rel">학부모 관계</label><select id="sf-rel" name="parentRel">' +
+      ["어머니", "아버지", "보호자", "기타"].map(r =>
+        '<option' + (s.parentRel === r ? " selected" : "") + ">" + r + "</option>").join("") + "</select>" +
+    '<label class="flabel" for="sf-pphone">학부모 연락처</label><input type="tel" id="sf-pphone" name="parentPhone" value="' + esc(s.parentPhone) + '" placeholder="010-0000-0000" autocomplete="off">' +
+    '<label class="flabel" for="sf-memo">연락 메모</label><input type="text" id="sf-memo" name="contactMemo" value="' + esc(s.contactMemo) + '" placeholder="예: 저녁 7시 이후 연락 가능">' +
+    modalButtons("저장") + "</form>");
+  const err = msg => { const e = $("#form-err"); e.textContent = msg; e.classList.add("show"); };
+  $("#student-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const data = {num: Number(f.get("num")), name: String(f.get("name")).trim(),
+      phone: String(f.get("phone")).trim(), parentRel: f.get("parentRel"),
+      parentPhone: String(f.get("parentPhone")).trim(), contactMemo: String(f.get("contactMemo")).trim()};
+    if (!data.name) return err("학생 이름을 입력해 주세요.");
+    if (!data.num || data.num < 1) return err("번호는 1 이상의 숫자로 입력해 주세요.");
+    const dup = DB.students.find(x => x.num === data.num && (!student || x.id !== student.id));
+    if (dup) return err(data.num + "번은 이미 " + dup.name + " 학생이 쓰고 있어요. 다른 번호를 입력해 주세요.");
+    if (student) Object.assign(student, data);
+    else DB.students.push(Object.assign({id: uid(), memo: ""}, data));
+    $("#modal-root").innerHTML = "";
+    await saveAndRender("학생 정보를 저장했습니다.");
+  });
+  if (!student) $("#sf-name").focus();
+}
+
+
+function parseBulk(text) {
+  const rows = [], problems = [];
+  text.split("\n").forEach((line, i) => {
+    const t = line.trim();
+    if (!t) return;
+    const cells = t.split(/\t|,/).map(c => c.trim()).filter(Boolean);
+    let num, name, phone = "", parentPhone = "";
+    if (cells.length >= 2 && /^\d+$/.test(cells[0])) {
+      num = Number(cells[0]); name = cells[1];
+      phone = cells[2] || ""; parentPhone = cells[3] || "";
+    } else {
+      const m = t.match(/^(\d+)[\s.]+(\S.*)$/);
+      if (m) { num = Number(m[1]); name = m[2].trim(); }
+    }
+    if (!num || !name) { problems.push((i + 1) + "줄: " + t); return; }
+    rows.push({num, name, phone, parentPhone});
+  });
+  return {rows, problems};
+}
+function bulkAddModal() {
+  openModal('<h2>명단 붙여넣기</h2><p class="small muted">한 줄에 한 명씩 붙여넣으세요. 엑셀에서 복사한 표(번호·이름·학생 연락처·학부모 연락처)도 그대로 됩니다. 이미 있는 번호는 건너뜁니다.</p>' +
+    '<form id="bulk-form" novalidate><div class="form-err" id="form-err" role="alert"></div>' +
+    '<label class="flabel" for="bulk-lines">명단</label>' +
+    '<textarea name="lines" id="bulk-lines" placeholder="1 김하늘&#10;2 이도윤&#10;3 박서연" style="min-height:170px"></textarea>' +
+    '<p class="small muted" id="bulk-preview" aria-live="polite"></p>' +
+    modalButtons("명단 추가") + "</form>");
+  const ta = $("#bulk-lines"), prev = $("#bulk-preview");
+  const update = () => {
+    const {rows, problems} = parseBulk(ta.value);
+    const fresh = rows.filter(r => !DB.students.some(s => s.num === r.num));
+    const dup = rows.length - fresh.length;
+    prev.textContent = !ta.value.trim() ? "" :
+      fresh.length + "명 추가 예정" + (dup ? " · 이미 있는 번호 " + dup + "명 건너뜀" : "") +
+      (problems.length ? " · 읽을 수 없는 줄 " + problems.length + "개" : "");
+  };
+  ta.addEventListener("input", update); ta.focus();
+  $("#bulk-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const {rows, problems} = parseBulk(ta.value);
+    const fresh = rows.filter(r => !DB.students.some(s => s.num === r.num));
+    if (!fresh.length) {
+      const er = $("#form-err");
+      er.textContent = problems.length
+        ? "읽을 수 있는 줄이 없어요. \"1 김하늘\"처럼 번호와 이름을 한 줄에 적어 주세요."
+        : "추가할 학생이 없어요. 명단을 붙여넣어 주세요.";
+      er.classList.add("show"); return;
+    }
+    fresh.forEach(r => DB.students.push({id: uid(), num: r.num, name: r.name,
+      phone: r.phone, parentPhone: r.parentPhone, parentRel: "어머니", contactMemo: "", memo: ""}));
+    $("#modal-root").innerHTML = "";
+    await saveAndRender(fresh.length + "명을 추가했어요." +
+      (problems.length ? " 읽을 수 없는 " + problems.length + "줄은 건너뛰었습니다." : ""));
+  });
+}
+
+
+function recordFormModal(record, presetStudentId, draft, preset) {
+  preset = preset || {};
+  const base = record || {studentId: presetStudentId || (sortedStudents()[0] || {}).id,
+    type: preset.type || DB.meta.lastType || "학생 상담", date: todayISO(0),
+    method: preset.method || DB.meta.lastMethod || "대면", tags: [], content: "", action: "",
+    followDate: "", followDone: false, star: false};
+  const r = draft ? Object.assign({}, base, draft) : base;
+  const stu = studentById(r.studentId);
+  openModal("<h2>" + (record ? "기록 수정" : "기록 추가") + '</h2><form id="record-form" novalidate data-record-id="' + (record ? record.id : "") + '">' +
+    '<div class="form-err" id="form-err" role="alert"></div>' +
+    (draft ? '<div class="draft-banner" style="margin-bottom:16px"><span>작성 중이던 내용을 불러왔어요.</span></div>' : "") +
+    '<label class="flabel" for="rf-student">학생</label><select id="rf-student" name="studentId">' +
+      sortedStudents().map(s => '<option value="' + s.id + '"' + (r.studentId === s.id ? " selected" : "") + ">" +
+        s.num + "번 " + esc(s.name) + "</option>").join("") + "</select>" +
+    '<label class="flabel">종류</label><div class="seg" role="radiogroup" aria-label="기록 종류">' +
+      TYPES.map(t => '<label><input type="radio" name="type" value="' + t + '"' + (r.type === t ? " checked" : "") + ">" + t + "</label>").join("") + "</div>" +
+    '<label class="flabel" for="rf-content">내용</label>' +
+    '<textarea id="rf-content" name="content" placeholder="상담한 내용, 관찰한 모습을 적으세요">' + esc(r.content) + "</textarea>" +
+    '<label class="flabel">날짜</label>' +
+    '<div class="quick-chips" id="date-chips">' +
+      '<button type="button" data-days="0">오늘</button><button type="button" data-days="-1">어제</button></div>' +
+    '<div class="row"><div style="flex:1;min-width:140px"><input type="date" name="date" id="rf-date" value="' + r.date + '" aria-label="기록 날짜"></div>' +
+    '<div style="flex:1;min-width:140px"><select name="method" aria-label="상담 방식">' +
+      '<option value="">방식 해당 없음</option>' +
+      METHODS.map(m => '<option' + (r.method === m ? " selected" : "") + ">" + m + "</option>").join("") + "</select></div></div>" +
+    '<label class="flabel">주제</label><div class="chips">' +
+      TAGS.map(t => '<label><input type="checkbox" name="tags" value="' + t + '"' + ((r.tags || []).includes(t) ? " checked" : "") + ">" + t + "</label>").join("") + "</div>" +
+    '<label class="flabel" for="rf-action">조치/약속</label><textarea id="rf-action" name="action" style="min-height:64px" placeholder="정한 조치나 약속 (선택)">' + esc(r.action) + "</textarea>" +
+    '<label class="flabel">후속 확인</label>' +
+    '<div class="quick-chips" id="follow-chips">' +
+      '<button type="button" data-follow="">없음</button>' +
+      '<button type="button" data-follow="7">1주 뒤</button>' +
+      '<button type="button" data-follow="14">2주 뒤</button>' +
+      '<button type="button" data-follow="30">한 달 뒤</button></div>' +
+    '<input type="date" name="followDate" id="rf-follow" value="' + (r.followDate || "") + '" aria-label="후속 확인 날짜">' +
+    '<label class="checkline"><input type="checkbox" name="star"' + (r.star ? " checked" : "") + "> 생기부 후보로 표시</label>" +
+    modalButtons("저장") +
+    '<p class="kbd-hint">⌘/Ctrl + Enter 로 바로 저장 · Esc 로 닫기 (내용은 임시 보관돼요)</p></form>');
+  const form = $("#record-form");
+  const syncChips = () => {
+    $("#date-chips").querySelectorAll("button").forEach(b =>
+      b.classList.toggle("on", $("#rf-date").value === todayISO(Number(b.dataset.days))));
+    const fv = $("#rf-follow").value;
+    $("#follow-chips").querySelectorAll("button").forEach(b =>
+      b.classList.toggle("on", b.dataset.follow === "" ? !fv : fv === todayISO(Number(b.dataset.follow))));
+  };
+  $("#date-chips").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("#rf-date").value = todayISO(Number(b.dataset.days)); syncChips();
+  });
+  $("#follow-chips").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("#rf-follow").value = b.dataset.follow === "" ? "" : todayISO(Number(b.dataset.follow));
+    syncChips();
+  });
+  $("#rf-date").addEventListener("change", syncChips);
+  $("#rf-follow").addEventListener("change", syncChips);
+  syncChips();
+  form.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const data = {studentId: f.get("studentId"), type: f.get("type"), date: f.get("date") || todayISO(0),
+      method: f.get("method"), tags: f.getAll("tags"), content: String(f.get("content")).trim(),
+      action: String(f.get("action")).trim(), followDate: f.get("followDate") || "",
+      star: !!f.get("star")};
+    if (!data.studentId) { const er = $("#form-err"); er.textContent = "학생을 먼저 등록해 주세요."; er.classList.add("show"); return; }
+    if (!data.content) {
+      const er = $("#form-err");
+      er.textContent = "내용을 한 줄이라도 적어 주세요.";
+      er.classList.add("show"); $("#rf-content").focus(); return;
+    }
+    if (record) { Object.assign(record, data); if (!data.followDate) record.followDone = false; }
+    else DB.records.push(Object.assign({id: uid(), followDone: false, created: Date.now()}, data));
+    DB.meta.lastType = data.type;
+    if (data.method) DB.meta.lastMethod = data.method;
+    touchRecent(data.studentId);
+    pendingDraft = null;
+    $("#modal-root").innerHTML = "";
+    await saveAndRender("기록을 저장했습니다.");
+  });
+  $("#rf-content").focus();
+}
+
+let quickPickId = null;
+function quickMemoModal(draft) {
+  quickPickId = (draft && draft.studentId) ||
+    (currentView === "student" ? currentStudentId : null);
+  const qtype = (draft && draft.type) || "관찰 메모";
+  const recent = (DB.meta.recent || []).map(studentById).filter(Boolean);
+  openModal('<h2>빠른 메모</h2><form id="quick-form" novalidate>' +
+    '<div class="form-err" id="form-err" role="alert"></div>' +
+    (draft ? '<div class="draft-banner" style="margin-bottom:16px"><span>작성 중이던 메모를 불러왔어요.</span></div>' : "") +
+    '<label class="flabel">종류</label><div class="seg" role="radiogroup" aria-label="메모 종류">' +
+      ["관찰 메모", "학부모 상담·연락", "학생 상담"].map(t =>
+        '<label><input type="radio" name="qtype" value="' + t + '"' + (qtype === t ? " checked" : "") + ">" +
+        t.replace("학부모 상담·연락", "학부모 연락") + "</label>").join("") + "</div>" +
+    (recent.length && !quickPickId
+      ? '<div class="recent-label">최근 기록한 학생</div><div class="name-chips" style="margin:0 0 14px">' +
+        recent.map(st => '<button type="button" class="name-chip" style="background:var(--accent-soft);color:var(--accent)" data-recent="' + st.id + '">' +
+          st.num + "번 " + esc(st.name) + "</button>").join("") + "</div>"
+      : "") +
+    '<label class="flabel" for="quick-search">학생 검색</label>' +
+    '<input type="search" id="quick-search" placeholder="이름이나 번호" autocomplete="off">' +
+    '<div class="pick-list" id="quick-list"></div>' +
+    '<label class="flabel" for="quick-content">한 줄 메모</label>' +
+    '<input type="text" name="content" id="quick-content" placeholder="예: 오늘 발표를 먼저 했다" value="' +
+      esc(draft ? draft.content : "") + '">' +
+    modalButtons("바로 저장") +
+    '<p class="kbd-hint">Enter 로 바로 저장</p></form>');
+  const drawList = q => {
+    let list = sortedStudents().filter(st => !q || st.name.includes(q) || String(st.num) === q);
+    if (!q && recent.length)
+      list = [...recent, ...list.filter(st => !recent.some(r => r.id === st.id))];
+    $("#quick-list").innerHTML = list.length ? list.map(st =>
+      '<button type="button" data-pick="' + st.id + '" class="' + (quickPickId === st.id ? "sel" : "") + '">' +
+      avatar(st) + st.num + "번 " + esc(st.name) +
+      (quickPickId === st.id ? '<span style="margin-left:auto;display:flex">' + ICONS.checkMark + "</span>" : "") +
+      "</button>").join("")
+      : '<div class="empty">학생이 없습니다.</div>';
+    $("#quick-list").querySelectorAll("[data-pick]").forEach(b =>
+      b.addEventListener("click", () => {
+        quickPickId = b.dataset.pick;
+        drawList($("#quick-search").value.trim());
+        $("#quick-content").focus();
+      }));
+  };
+  drawList("");
+  $("#quick-search").addEventListener("input", e => drawList(e.target.value.trim()));
+  document.querySelectorAll("[data-recent]").forEach(b =>
+    b.addEventListener("click", () => {
+      quickPickId = b.dataset.recent; drawList(""); $("#quick-content").focus();
+    }));
+  (quickPickId ? $("#quick-content") : $("#quick-search")).focus();
+  $("#quick-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const content = String(f.get("content")).trim();
+    const er = $("#form-err");
+    if (!quickPickId) { er.textContent = "학생을 먼저 골라 주세요."; er.classList.add("show"); $("#quick-search").focus(); return; }
+    if (!content) { er.textContent = "메모 내용을 적어 주세요."; er.classList.add("show"); $("#quick-content").focus(); return; }
+    const type = f.get("qtype");
+    DB.records.push({id: uid(), studentId: quickPickId, type, date: todayISO(0),
+      method: type === "학부모 상담·연락" ? "전화" : "", tags: [], content, action: "",
+      followDate: "", followDone: false, star: false, created: Date.now()});
+    touchRecent(quickPickId);
+    pendingDraft = null;
+    $("#modal-root").innerHTML = "";
+    await saveAndRender("빠른 메모를 저장했습니다.");
+  });
+}
+
+function changePasswordModal() {
+  openModal('<h2>비밀번호 바꾸기</h2><form id="pw-form">' +
+    '<label class="flabel">새 비밀번호</label><input type="password" name="pw" autocomplete="new-password" required>' +
+    '<label class="flabel">새 비밀번호 확인</label><input type="password" name="pw2" autocomplete="new-password" required>' +
+    modalButtons("바꾸기") + "</form>");
+  $("#pw-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = new FormData(e.target), pw = String(f.get("pw"));
+    if (pw.length < 4) { alert("비밀번호는 4자 이상으로 정해 주세요."); return; }
+    if (pw !== String(f.get("pw2"))) { alert("비밀번호 확인이 일치하지 않습니다."); return; }
+    if (hasCrypto) { const r = await encryptDB(pw); Store.writeBlob(r.blob); cryptoKey = r.key; }
+    else { plainPassword = pw; await Store.save(); }
+    closeModal(); toast("비밀번호를 바꿨습니다. 새 비밀번호를 기억해 두세요.");
+  });
+}
+
+/* ---------- 이벤트 처리 ---------- */
+function bindView() {
+  bindStudentSearch(); bindRecordSearch(); bindMore();
+}
+document.addEventListener("click", async e => {
+  const back = e.target.classList && e.target.classList.contains("modal-back");
+  if (back) { closeModal(); return; }
+  const el = e.target.closest("[data-act]");
+  if (!el || !DB) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  if (act === "nav") { currentView = el.dataset.view; render(); window.scrollTo(0, 0); }
+  else if (act === "lock") lock();
+  else if (act === "open-student") { currentStudentId = id; currentView = "student"; render(); window.scrollTo(0, 0); }
+  else if (act === "quick-memo") quickMemoModal();
+  else if (act === "close-modal") closeModal();
+  else if (act === "add-student") studentFormModal(null);
+  else if (act === "edit-student") studentFormModal(studentById(id));
+  else if (act === "bulk-add") bulkAddModal();
+  else if (act === "add-record") recordFormModal(null, id);
+  else if (act === "edit-record") recordFormModal(DB.records.find(r => r.id === id));
+  else if (act === "reveal") {
+    const k = el.dataset.key;
+    revealed.has(k) ? revealed.delete(k) : revealed.add(k);
+    render();
+  }
+  else if (act === "save-memo") {
+    studentById(id).memo = $("#student-memo").value.trim();
+    await saveAndRender("메모를 저장했습니다.");
+  }
+  else if (act === "toggle-star") {
+    const r = DB.records.find(x => x.id === id); r.star = !r.star;
+    await saveAndRender(r.star ? "생기부 후보로 표시했습니다." : "표시를 해제했습니다.");
+  }
+  else if (act === "follow-done") {
+    DB.records.find(x => x.id === id).followDone = true;
+    await saveAndRender("후속 확인을 완료로 표시했습니다.");
+  }
+  else if (act === "delete-record") {
+    const idx = DB.records.findIndex(r => r.id === id);
+    const [gone] = DB.records.splice(idx, 1);
+    await Store.save(); render();
+    toast("기록을 삭제했습니다.", {actionLabel: "실행 취소", duration: 6000, onAction: async () => {
+      DB.records.splice(Math.min(idx, DB.records.length), 0, gone);
+      await saveAndRender("삭제를 취소했습니다.");
+    }});
+  }
+  else if (act === "delete-student") {
+    const s = studentById(id);
+    if (!confirm(s.num + "번 " + s.name + " 학생과 그 학생의 모든 기록을 삭제할까요?")) return;
+    const goneRecords = DB.records.filter(r => r.studentId === id);
+    DB.students = DB.students.filter(x => x.id !== id);
+    DB.records = DB.records.filter(r => r.studentId !== id);
+    currentView = "students";
+    await Store.save(); render();
+    toast(s.num + "번 " + s.name + " 학생을 삭제했습니다.", {actionLabel: "실행 취소", duration: 8000, onAction: async () => {
+      DB.students.push(s); DB.records.push(...goneRecords);
+      await saveAndRender("삭제를 취소했습니다.");
+    }});
+  }
+  else if (act === "home-add-record") recordFormModal(null, null);
+  else if (act === "checklist-record") recordFormModal(null, id, null, {type: "학부모 상담·연락", method: "전화"});
+  else if (act === "copy-star") copyStarred(id);
+  else if (act === "print-student") window.print();
+  else if (act === "dismiss-onboard") { DB.meta.onboardDone = true; await saveAndRender(); }
+  else if (act === "resume-draft") resumeDraft();
+  else if (act === "discard-draft") { pendingDraft = null; render(); toast("작성 중이던 내용을 지웠습니다."); }
+  else if (act === "search-tag") {
+    const input = $("#record-search");
+    if (input) { input.value = el.dataset.q; input.dispatchEvent(new Event("input")); input.focus(); }
+  }
+  else if (act === "cl-sort") {
+    checklistSort = checklistSort === "remain" ? "num" : "remain"; render();
+  }
+  else if (act === "cl-period") {
+    const p = el.dataset.p;
+    if (p === "semester") checklistRange = defaultChecklistRange();
+    else if (p === "30d") checklistRange = {from: todayISO(-30), to: todayISO(0)};
+    else checklistRange = {from: new Date().getFullYear() + "-01-01", to: todayISO(0)};
+    render();
+  }
+  else if (act === "start-fresh") {
+    if (!confirm("가짜 학생과 기록을 모두 지우고 빈 상태로 시작할까요? 비밀번호는 그대로 유지됩니다.")) return;
+    if (!confirm("정말 지울까요? 지운 가짜 데이터는 되돌릴 수 없습니다.")) return;
+    DB = {students: [], records: [], meta: {sample: false, lastType: "학생 상담", lastMethod: "대면", recent: [], onboardDone: true}};
+    pendingDraft = null; currentView = "students";
+    await saveAndRender("빈 상태로 시작합니다. 우리 반 명단을 등록해 주세요.");
+  }
+  else if (act === "checklist-apply") {
+    checklistRange = {from: $("#cl-from").value, to: $("#cl-to").value};
+    render();
+  }
+  else if (act === "export-csv") exportCSV();
+  else if (act === "export-backup") {
+    const blob = Store.readBlob();
+    download("상담일지_백업_" + todayISO(0) + ".json", JSON.stringify(blob, null, 2), "application/json");
+    toast("암호화 백업 파일을 내려받았습니다.");
+  }
+  else if (act === "change-password") changePasswordModal();
+  else if (act === "reset-all") {
+    if (!confirm("시제품 데이터를 모두 지울까요? 되돌릴 수 없습니다.")) return;
+    Store.clear(); lock("데이터를 지웠습니다. 처음부터 다시 시작합니다.");
+  }
+});
+document.addEventListener("keydown", e => {
+  if (!DB) return;
+  if (e.key === "Escape" && $("#modal-root").innerHTML) closeModal();
+  else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault(); quickMemoModal();
+  }
+});
+renderLock();
+</script>
+</body>
+</html>
