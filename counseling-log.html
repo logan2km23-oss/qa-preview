@@ -10,6 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="상담일지">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='white'/%3E%3Crect x='10' y='40' width='44' height='5' fill='%23111'/%3E%3Ccircle cx='50' cy='42.5' r='7' fill='%23e8322a'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -40,9 +41,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   font-size:16px;line-height:1.55;letter-spacing:-.015em;
-  font-variant-numeric:tabular-nums;
+  font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1,'ss01' 1;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer;background:none;border:none;padding:0}
@@ -56,8 +57,8 @@ a{color:var(--ink);text-decoration:none}
 input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px var(--fill) inset;-webkit-text-fill-color:var(--ink)}
 
 /* ---------- 시제품 안내: 조용한 한 줄 ---------- */
-.proto-banner{word-break:keep-all;max-width:1080px;margin:0 auto;padding:16px 28px 0;
-  font-size:.78rem;color:var(--faint);text-align:left;line-height:1.5;letter-spacing:0}
+.proto-banner{word-break:keep-all;max-width:1080px;margin:0 auto;padding:12px 28px 0;
+  font-size:.72rem;opacity:.85;color:var(--faint);text-align:left;line-height:1.5;letter-spacing:0}
 .proto-banner b{color:var(--accent);font-weight:800}
 body:has(.lock-wrap) .proto-banner{position:fixed;left:0;right:0;bottom:26px;z-index:2;
   text-align:center;padding:0 24px}
@@ -205,8 +206,10 @@ h2.sec .cnt{font-size:.85rem;font-weight:700;color:var(--faint);letter-spacing:0
 .student-row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
   padding:17px 2px;position:relative;border-bottom:1px solid var(--line);
   transition:background .18s,padding-left .22s var(--ease)}
-.student-row:hover{background:var(--fill);padding-left:10px}
-.student-row:active{background:var(--fill-2)}
+.student-row:hover{padding-left:16px}
+.student-row::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:0;transform:translate(-6px,-50%);transition:all .22s var(--ease)}
+.student-row:hover::before,.student-row:focus-visible::before{opacity:1;transform:translate(0,-50%)}
+.student-row:active{opacity:.65}
 .avatar{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
   justify-content:center;font-size:1rem;font-weight:800;letter-spacing:0;
   background:var(--ink);color:var(--bg)}
@@ -223,13 +226,18 @@ h2.sec .cnt{font-size:.85rem;font-weight:700;color:var(--faint);letter-spacing:0
   align-items:center;justify-content:center;border:1.8px solid var(--line);color:transparent;
   transition:all .2s}
 .check-circle svg{width:15px;height:15px}
-.check-circle.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.check-circle.done{background:var(--ink);border-color:var(--ink);color:var(--bg);animation:checkPop .38s var(--ease)}
+@keyframes checkPop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.student-row.is-done .name{background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-size:100% 2px;background-position:0 58%;color:var(--faint);animation:strikeDraw .45s var(--ease) both}
+@keyframes strikeDraw{from{background-size:0% 2px}}
 
 /* ---------- 기록: 왼쪽 타임라인 선 + 점 ---------- */
 .rec{padding:24px 0 24px 26px;position:relative}
-.rec::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--line)}
+.rec::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--line);transform-origin:top;animation:tlDraw .7s var(--ease) both}
+@keyframes tlDraw{from{transform:scaleY(0)}}
 .rec::after{content:"";position:absolute;left:0;top:34px;width:9px;height:9px;border-radius:50%;
-  background:var(--bg);border:2px solid var(--ink)}
+  background:var(--bg);border:2px solid var(--ink);animation:dotIn .4s .15s var(--ease) both}
+@keyframes dotIn{from{transform:scale(0)}}
 .rec:first-child{padding-top:10px}
 .rec:first-child::after{top:20px}
 .rec:last-child{padding-bottom:6px}
@@ -317,7 +325,7 @@ a.phone-num-btn{color:var(--ink);text-decoration:underline;text-underline-offset
 .set-row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
   padding:18px 2px;border-bottom:1px solid var(--line);
   transition:background .18s,padding-left .22s var(--ease);font-size:1rem;font-weight:700}
-.set-row:hover{background:var(--fill);padding-left:10px}
+.set-row:hover{padding-left:12px}
 .set-row .ic{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;
   justify-content:center;background:var(--ink);color:var(--bg)}
 .set-row .ic svg{width:17px;height:17px}
@@ -352,7 +360,7 @@ a.phone-num-btn{color:var(--ink);text-decoration:underline;text-underline-offset
 .focus-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
   padding:15px 2px;border-bottom:1px solid var(--line);min-height:58px;
   transition:background .15s,padding-left .22s var(--ease)}
-.focus-row:hover{background:var(--fill);padding-left:10px}
+.focus-row:hover{padding-left:12px}
 .focus-row .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .focus-row .dot.soon{background:transparent;border:2px solid var(--ink)}
 .focus-row .fr-main{flex:1;min-width:0}
@@ -367,12 +375,11 @@ a.phone-num-btn{color:var(--ink);text-decoration:underline;text-underline-offset
 .name-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .name-chip:hover{border-color:var(--ink)}
 .name-chip:active{transform:scale(.96)}
-.hint-card{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);
-  padding:24px;margin:0 0 8px}
-.hint-card .h-ic{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:7px}
+.hint-card{display:flex;gap:14px;align-items:flex-start;padding:2px 0 4px;margin:0 0 6px}
+.hint-card .h-ic{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:8px}
 .hint-card .h-ic svg{display:none}
-.hint-card h3{margin:0 0 6px;font-size:1.08rem;font-weight:800;letter-spacing:-.025em}
-.hint-card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.65;word-break:keep-all}
+.hint-card h3{display:inline;margin:0 8px 0 0;font-size:.98rem;font-weight:800;letter-spacing:-.025em}
+.hint-card p{display:inline;margin:0;color:var(--muted);font-size:.93rem;line-height:1.65;word-break:keep-all}
 .draft-banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
   border:1px solid var(--line);border-left:3px solid var(--accent);
   padding:14px 18px;margin:0 0 26px;font-weight:700;font-size:.94rem}
@@ -402,23 +409,23 @@ a.phone-num-btn{color:var(--ink);text-decoration:underline;text-underline-offset
   background:rgba(0,0,0,.42);animation:fadeIn .22s ease}
 .modal{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;
   border-radius:28px 28px 0 0;padding:16px 28px calc(26px + env(safe-area-inset-bottom));
-  animation:sheetUp .38s var(--ease)}
+  animation:sheetUp .42s var(--ease)}
 .modal .grabber{width:38px;height:4px;border-radius:99px;background:var(--line);
   margin:0 auto 20px}
 .modal h2{font-size:1.7rem;font-weight:800;letter-spacing:-.035em;margin:0 0 20px}
 @media(min-width:820px){
   .modal-back{align-items:center;padding:24px}
-  .modal{border-radius:28px;padding:36px 38px;animation:popIn .34s var(--ease)}
+  .modal{border-radius:28px;padding:36px 38px;animation:popIn .38s var(--ease)}
   .modal .grabber{display:none}
 }
 @keyframes fadeIn{from{opacity:0}}
-@keyframes sheetUp{from{transform:translateY(52px);opacity:.3}}
-@keyframes popIn{from{transform:translateY(16px);opacity:0}}
+@keyframes sheetUp{from{transform:translateY(56px) scale(.985);opacity:.25}}
+@keyframes popIn{from{transform:translateY(18px) scale(.975);opacity:0}}
 .pick-list{max-height:252px;overflow-y:auto;border:1px solid var(--line);border-radius:20px;
   margin:6px 0 18px;padding:6px}
 .pick-list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-  padding:9px 13px;border-radius:14px;font-weight:700;min-height:52px;transition:background .15s}
-.pick-list button:hover{background:var(--fill)}
+  padding:9px 13px;border-radius:14px;font-weight:700;min-height:52px;transition:background .15s,padding-left .2s var(--ease)}
+.pick-list button:hover{background:var(--fill);padding-left:19px}
 .pick-list button.sel{background:var(--ink);color:var(--bg)}
 .pick-list button.sel .avatar{background:var(--bg);color:var(--ink)}
 .pick-list .avatar{width:34px;height:34px;font-size:.86rem}
@@ -479,12 +486,122 @@ a.phone-num-btn{color:var(--ink);text-decoration:underline;text-underline-offset
 .toast::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast.show::before{animation:dotPulse .5s var(--ease)}
+.toast::after{content:"";position:absolute;left:24px;right:24px;bottom:7px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.toast.show::after{animation:lineDraw .45s .08s var(--ease) both}
 @keyframes dotPulse{0%{transform:scale(.4)}55%{transform:scale(1.7)}100%{transform:scale(1)}}
 @media(min-width:820px){.toast{bottom:98px}}
 .toast .toast-act{color:var(--bg);font-weight:800;padding:6px 2px;min-height:36px;white-space:nowrap;
   text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent);
   text-decoration-thickness:2px}
 
+
+/* ---------- v5: 기능 UI + 모션 코레오그래피 ---------- */
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;
+  padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:800;
+  margin-left:2px;animation:dotPulse .45s var(--ease)}
+nav.bottom .nav-badge{position:absolute;top:2px;right:calc(50% - 24px);margin:0}
+nav.mainnav{position:relative}
+.nav-ink{position:absolute;bottom:-3px;height:2px;background:var(--ink);pointer-events:none;
+  transition:left .38s var(--ease),width .38s var(--ease),opacity .2s}
+.nav-ink::after{content:"";position:absolute;right:-11px;top:-1.5px;width:5px;height:5px;
+  border-radius:50%;background:var(--accent)}
+@media(min-width:820px){
+  nav.mainnav button::after,nav.mainnav button.on::before{display:none}
+}
+.sort-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.sort-chips button{border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.87rem;
+  border-radius:999px;padding:8px 16px;min-height:40px;transition:all .15s}
+.sort-chips button:hover{border-color:var(--ink);color:var(--ink)}
+.sort-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.section-link{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.92rem;
+  padding:8px 2px;min-height:40px;transition:gap .2s var(--ease),color .2s}
+.section-link:hover{gap:11px;color:var(--accent)}
+.inbox-item{border-top:2px solid var(--line-strong);padding:26px 0 22px;animation:rowIn .45s var(--ease) both}
+.inbox-item .ib-meta{color:var(--faint);font-size:.85rem;font-weight:600;display:flex;gap:10px;flex-wrap:wrap}
+.inbox-item .ib-content{font-size:1.14rem;font-weight:700;letter-spacing:-.02em;line-height:1.55;margin:10px 0 4px;word-break:break-word}
+.inbox-item .ib-label{font-size:.78rem;font-weight:800;color:var(--faint);margin:16px 0 0;letter-spacing:.02em}
+.inbox-item .seg{margin:8px 0 4px}
+.inbox-item .chips{margin:8px 0 4px}
+.inbox-item .quick-chips{margin:8px 0 4px}
+.slot-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem;font-weight:700}
+.slot-line .slot-when{font-variant-numeric:tabular-nums}
+.slot-line .slot-when.today{color:var(--accent)}
+.contact-banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-left:3px solid var(--accent);
+  padding:12px 0 12px 18px;margin:0 0 30px;font-weight:700;font-size:.96rem;animation:rowIn .4s var(--ease) both}
+.contact-banner .btn{min-height:40px}
+.quiet-line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);
+  font-size:.9rem;font-weight:600;padding:14px 0 0}
+.quiet-line .q-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.bar-row{display:grid;grid-template-columns:104px 1fr 44px;gap:14px;align-items:center;
+  padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.bar-row .bar-lbl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .bar-track{height:3px;background:var(--fill-2);position:relative}
+.bar-row .bar-fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);
+  transform-origin:left;animation:lineDraw .7s var(--ease) both}
+.bar-row .bar-fill::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;
+  border-radius:50%;background:var(--accent);transform:translateY(-50%)}
+.bar-row .bar-num{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.snippet-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 14px}
+.snippet-chips button{border:1px dashed var(--line);color:var(--muted);font-weight:600;font-size:.85rem;
+  border-radius:999px;padding:7px 14px;min-height:38px;transition:all .15s;text-align:left}
+.snippet-chips button:hover{border-color:var(--accent);color:var(--ink)}
+.snip-row{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
+.snip-row .tx{flex:1;min-width:0;font-size:.95rem;word-break:break-word}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;
+  padding:1px 8px;font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;background:var(--bg)}
+.help-row{display:flex;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.help-row .hk{flex:none;width:118px}
+.row-collapse{overflow:hidden;transition:height .34s var(--ease),opacity .28s,padding .34s var(--ease),margin .34s var(--ease)}
+#unlock-fx{position:fixed;inset:0;z-index:90;background:var(--bg);pointer-events:none;
+  display:flex;align-items:center;justify-content:center;animation:fxFade .5s .34s var(--ease) both}
+#unlock-fx .fx-line{position:relative;width:min(560px,78vw);height:3px;background:var(--ink);
+  transform-origin:left;animation:lineDraw .42s var(--ease) both}
+#unlock-fx .fx-dot{position:absolute;right:-6px;top:50%;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);transform:translateY(-50%);animation:dotPulse .45s .3s var(--ease) both}
+@keyframes fxFade{to{opacity:0;visibility:hidden}}
+.lock-wrap{padding-top:13vh}
+.lock-title{font-size:clamp(4.2rem,13vw,7.4rem)}
+.lock-line .run-dot{animation:dotRun .9s .25s cubic-bezier(.2,1.35,.32,1) both}
+.pw-row{transition:border-color .2s}
+.pw-row:focus-within{border-bottom-color:var(--accent)}
+.lock-shake{animation:lockShake .4s var(--ease)}
+@keyframes lockShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+.page-head h1{font-size:clamp(3.4rem,9vw,5.2rem)}
+.stat .num{font-size:clamp(2.6rem,6vw,3.4rem)}
+.profile-head h1{font-size:clamp(2.6rem,8vw,4rem)}
+.rec.starred::after{background:var(--accent);border-color:var(--accent)}
+.area-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 2px}
+.area-head h3{font-size:1.06rem;font-weight:800;letter-spacing:-.02em;margin:0}
+.area-head .cnt{color:var(--faint);font-size:.84rem;font-weight:700}
+@media(max-width:819px){nav.bottom button{font-size:.64rem}}
+
+
+/* ---------- 명단 관리 / 파일 가져오기 ---------- */
+.roster-row{display:grid;grid-template-columns:52px 1fr auto;gap:6px 16px;align-items:center;
+  padding:16px 2px;border-bottom:1px solid var(--line);animation:rowIn .45s var(--ease) both}
+.roster-row .r-num{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
+.roster-row .r-main{min-width:0}
+.roster-row .r-name{font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.roster-row .r-sub{color:var(--faint);font-size:.85rem;margin-top:2px;word-break:break-all}
+.roster-row .r-acts{display:flex;gap:6px;flex:none}
+.drop-zone{border:2px dashed var(--line);border-radius:24px;padding:38px 24px;text-align:center;
+  transition:all .2s;cursor:pointer}
+.drop-zone:hover,.drop-zone.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop-zone .dz-title{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.drop-zone .dz-sub{color:var(--muted);font-size:.9rem;margin-top:7px;line-height:1.6;word-break:keep-all}
+.map-table-wrap{overflow-x:auto;margin:14px 0;border-top:2px solid var(--line-strong)}
+table.map-table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:560px}
+table.map-table th,table.map-table td{border-bottom:1px solid var(--line);padding:9px 10px;
+  text-align:left;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+table.map-table th{font-weight:800;background:var(--fill)}
+table.map-table select{margin:0;padding:8px 34px 8px 12px;font-size:.86rem;min-height:40px;min-width:122px;width:auto}
+.modal:has(.drop-zone){max-width:880px}
+table.map-table tr.invalid td{color:var(--faint);text-decoration:line-through}
+table.map-table tr.dup td{background:var(--accent-soft)}
+.import-note{color:var(--muted);font-size:.9rem;line-height:1.65;word-break:keep-all}
+.import-note b{color:var(--ink)}
+@media(max-width:560px){.seg{grid-template-columns:repeat(2,1fr)}
+  .roster-row{grid-template-columns:42px 1fr}.roster-row .r-acts{grid-column:2}}
 @media print{
   .proto-banner,.appbar,nav.bottom,.fab,.toast,.back-link,.rec-actions,.star-btn,.no-print{display:none!important}
   body{background:#fff;color:#000}
@@ -529,6 +646,17 @@ let idleTimer = null;
 let checklistRange = null;
 let pendingDraft = null;
 let checklistSort = "remain";
+let studentSort = "num";       // num | stale | nocounsel
+let starScope = "all";         // all | semester
+let pendingContact = null;     // {studentId, who, kind, at}
+const STAR_AREAS = ["행동특성 및 종합의견", "자율활동", "진로활동", "동아리활동", "봉사활동", "교과 세부능력"];
+const DEFAULT_SNIPPETS = [
+  "스스로 목표를 세우고 꾸준히 실천하는 모습이 돋보임.",
+  "친구의 의견을 경청하고 모둠 활동에서 조율 역할을 맡음.",
+  "어려움이 있어도 포기하지 않고 끝까지 해내려는 태도가 인상적임.",
+  "수업 시간에 집중력이 높아지고 발표에 적극적으로 참여함.",
+  "가정과 연계하여 생활 습관을 점검하기로 함."
+];
 
 const $ = (sel, el) => (el || document).querySelector(sel);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
@@ -614,7 +742,7 @@ function seedDB() {
   const rels = ["어머니","아버지"];
   const memos = ["저녁 7시 이후 연락 가능","근무 중이라 문자 먼저","오전 연락 선호",""];
   const students = names.map((name, i) => ({
-    id: uid() + i, num: i + 1, name,
+    id: uid() + i, num: i + 1, sid: "205" + String(i + 1).padStart(2, "0"), name,
     phone: "010-0000-" + String(1001 + i),
     parentPhone: "010-1111-" + String(2001 + i),
     parentRel: rels[i % 2], contactMemo: memos[i % memos.length],
@@ -629,7 +757,7 @@ function seedDB() {
   });
   const records = [
     R(0, "학생 상담", 2, "대면", ["진로"], "희망 진로가 자주 바뀌어 불안하다고 함. 관심 분야를 좁히기보다 탐색 기록을 남기기로 함.", "진로 탐색 노트 한 달 써 오기", 12, false),
-    R(0, "관찰 메모", 1, "", ["교우관계"], "점심시간에 혼자 있는 모습이 두 번 보임. 지켜보기.", "", null, false),
+    Object.assign(R(0, "관찰 메모", 1, "", ["교우관계"], "점심시간에 혼자 있는 모습이 두 번 보임. 지켜보기.", "", null, false), {inbox: true}),
     R(1, "학부모 상담·연락", 5, "전화", ["생활습관"], "밤늦게까지 게임을 해 아침에 못 일어난다고 하심. 취침 시간 규칙을 가정에서 정하기로 함.", "2주 뒤 변화 확인 전화", -3, false),
     R(1, "생활지도", 3, "대면", ["생활습관"], "지각 3회. 알람 두 개 맞추기로 약속.", "", 4, false),
     R(2, "학생 상담", 8, "대면", ["학업"], "수학 성적이 떨어져 위축됨. 오답 노트 방식을 같이 정함.", "오답 노트 2주 실천 후 확인", -2, true),
@@ -642,14 +770,86 @@ function seedDB() {
     R(7, "관찰 메모", 2, "", ["학업"], "과제를 꾸준히 제출하고 필기가 꼼꼼함.", "", null, true),
     R(8, "학부모 상담·연락", 12, "문자", ["건강"], "알레르기 약 복용 안내를 받음. 급식 시간 유의.", "", null, false),
     R(9, "학생 상담", 14, "대면", ["학업", "진로"], "과학에 흥미가 많아 관련 책을 추천함. 독서 기록 남기기로 함.", "", null, true),
-    R(10, "관찰 메모", 3, "", ["생활습관"], "청소 시간에 맡은 구역을 끝까지 책임짐.", "", null, true)
+    Object.assign(R(10, "관찰 메모", 3, "", ["생활습관"], "청소 시간에 맡은 구역을 끝까지 책임짐.", "", null, true), {inbox: true})
   ];
-  return {students, records, meta: {sample: true, lastType: "학생 상담", lastMethod: "대면", recent: [], onboardDone: false}};
+  records.forEach(r => { if (r.star) r.starArea = "행동특성 및 종합의견"; });
+  return {students, records, meta: {sample: true, lastType: "학생 상담", lastMethod: "대면", recent: [],
+    onboardDone: false, snippets: [...DEFAULT_SNIPPETS], lastBackupAt: null,
+    semesterStart: defaultSemesterStart(),
+    schedule: {[students[3].id]: {date: todayISO(0), time: "15:30"},
+               [students[5].id]: {date: todayISO(1), time: "16:00"}}}};
 }
 
+function defaultSemesterStart() {
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
+  if (m >= 3 && m <= 8) return y + "-03-01";
+  if (m >= 9) return y + "-09-01";
+  return (y - 1) + "-09-01";
+}
 function normalizeDB() {
   if (!DB.meta) DB.meta = {sample: true, lastType: "학생 상담", lastMethod: "대면", recent: [], onboardDone: false};
   if (!Array.isArray(DB.meta.recent)) DB.meta.recent = [];
+  if (!Array.isArray(DB.meta.snippets)) DB.meta.snippets = [...DEFAULT_SNIPPETS];
+  if (!DB.meta.schedule || typeof DB.meta.schedule !== "object") DB.meta.schedule = {};
+  if (!DB.meta.semesterStart) DB.meta.semesterStart = defaultSemesterStart();
+  if (DB.meta.lastBackupAt === undefined) DB.meta.lastBackupAt = null;
+  DB.students.forEach(st => {
+    if (st.sid === undefined) st.sid = DB.meta.sample ? "205" + String(st.num).padStart(2, "0") : "";
+  });
+}
+const isActive = st => !st.status || st.status === "재학";
+const activeStudents = () => sortedStudents().filter(isActive);
+const inboxRecords = () => DB.records.filter(r => r.inbox)
+  .sort((a, b) => b.created - a.created);
+function lastCounselDate(id) {
+  const ds = DB.records.filter(r => r.studentId === id && COUNSEL_TYPES.includes(r.type))
+    .map(r => r.date).sort();
+  return ds.length ? ds[ds.length - 1] : "";
+}
+function daysSince(iso) {
+  if (!iso) return null;
+  const a = new Date(iso + "T00:00:00"), b = new Date(todayISO(0) + "T00:00:00");
+  return Math.round((b - a) / 86400000);
+}
+function staleLabel(id) {
+  const d = lastCounselDate(id);
+  if (!d) return "상담 기록 없음";
+  const n = daysSince(d);
+  return "마지막 상담 " + fmtDate(d) + (n === 0 ? " · 오늘" : " · " + n + "일 전");
+}
+/* 초성 검색: ㄱㅊㅇ → 김채원 */
+const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const choseongOf = str => [...String(str)].map(ch => {
+  const c = ch.charCodeAt(0);
+  return (c >= 0xAC00 && c <= 0xD7A3) ? CHO[Math.floor((c - 0xAC00) / 588)] : ch;
+}).join("");
+function matchStudent(st, q) {
+  q = String(q || "").trim();
+  if (!q) return true;
+  if (String(st.num) === q) return true;
+  if (st.sid && String(st.sid).includes(q)) return true;
+  if (st.name.includes(q)) return true;
+  if (/^[ㄱ-ㅎ]+$/.test(q) && choseongOf(st.name).startsWith(q)) return true;
+  return false;
+}
+const byteLen = str => new TextEncoder().encode(str).length;
+function collapseThen(el, done) {
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) { done(); return; }
+  el.style.height = el.offsetHeight + "px";
+  el.classList.add("row-collapse");
+  requestAnimationFrame(() => {
+    el.style.height = "0px"; el.style.opacity = "0";
+    el.style.paddingTop = "0"; el.style.paddingBottom = "0"; el.style.margin = "0";
+  });
+  setTimeout(done, 340);
+}
+function unlockFx() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fx = document.createElement("div");
+  fx.id = "unlock-fx"; fx.setAttribute("aria-hidden", "true");
+  fx.innerHTML = '<div class="fx-line"><span class="fx-dot"></span></div>';
+  document.body.appendChild(fx);
+  setTimeout(() => fx.remove(), 950);
 }
 function touchRecent(studentId) {
   DB.meta.recent = [studentId, ...DB.meta.recent.filter(id => id !== studentId)].slice(0, 6);
@@ -725,11 +925,20 @@ function renderLock(msg) {
         DB = JSON.parse(new TextDecoder().decode(unb64(blob.data))); plainPassword = pw;
       }
       normalizeDB();
-      currentView = "home"; render(); resetIdle();
+      currentView = "home"; render(); resetIdle(); unlockFx();
       if (pendingDraft) toast("작성 중이던 내용이 남아 있어요.", {actionLabel: "이어 쓰기", duration: 6000, onAction: resumeDraft});
     } catch (err) {
       DB = null; cryptoKey = null;
-      renderLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요.");
+      const form = $("#lock-form");
+      if (form && !first) {
+        form.classList.remove("lock-shake"); void form.offsetWidth;
+        form.classList.add("lock-shake");
+        let e = $(".lock-card .err");
+        if (!e) { e = document.createElement("div"); e.className = "err";
+          form.before(e); }
+        e.textContent = "비밀번호가 맞지 않습니다. 다시 입력해 주세요.";
+        const pwEl2 = $("#pw"); pwEl2.value = ""; pwEl2.focus();
+      } else renderLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요.");
     }
   });
   const pwEl = $("#pw"); if (pwEl) pwEl.focus();
@@ -775,31 +984,41 @@ const avatar = (s, cls) =>
 
 /* ---------- 공통 화면 틀 ---------- */
 const NAV = [
-  ["home", ICONS.home, "홈"], ["students", ICONS.users, "학생"], ["checklist", ICONS.check, "상담주간"],
-  ["star", ICONS.star, "생기부"], ["search", ICONS.search, "검색"], ["more", ICONS.sliders, "더보기"]
+  ["home", ICONS.home, "홈"], ["inbox", ICONS.pencil, "정리"], ["students", ICONS.users, "학생"],
+  ["checklist", ICONS.check, "상담주간"], ["star", ICONS.star, "생기부"],
+  ["search", ICONS.search, "검색"], ["more", ICONS.sliders, "더보기"]
 ];
 function render() {
   if (!DB) return renderLock();
   let body = "";
   if (currentView === "home") body = viewHome();
+  else if (currentView === "inbox") body = viewInbox();
+  else if (currentView === "followups") body = viewFollowups();
+  else if (currentView === "stats") body = viewStats();
+  else if (currentView === "roster") body = viewRoster();
   else if (currentView === "students") body = viewStudents();
   else if (currentView === "student") body = viewStudentDetail();
   else if (currentView === "checklist") body = viewChecklist();
   else if (currentView === "star") body = viewStar();
   else if (currentView === "search") body = viewSearch();
   else if (currentView === "more") body = viewMore();
-  const navOn = currentView === "student" ? "students" : currentView;
+  const navOn = (currentView === "student" || currentView === "roster") ? "students"
+    : (currentView === "followups" || currentView === "stats") ? "home" : currentView;
+  const inboxN = inboxRecords().length;
   const navBtns = NAV.map(n =>
-    '<button data-act="nav" data-view="' + n[0] + '" aria-label="' + n[2] + '"' + (navOn === n[0] ? ' aria-current="page"' : "") + ' class="' + (navOn === n[0] ? "on" : "") + '">' +
-    n[1] + "<span>" + n[2] + "</span></button>").join("");
+    '<button data-act="nav" data-view="' + n[0] + '" aria-label="' + n[2] + (n[0] === "inbox" && inboxN ? " " + inboxN + "건" : "") + '"' + (navOn === n[0] ? ' aria-current="page"' : "") + ' class="' + (navOn === n[0] ? "on" : "") + '">' +
+    n[1] + "<span>" + n[2] + "</span>" +
+    (n[0] === "inbox" && inboxN ? '<span class="nav-badge">' + inboxN + "</span>" : "") +
+    "</button>").join("");
   $("#root").innerHTML =
     '<header class="appbar"><div class="appbar-in">' +
       '<div class="brand">상담일지' + BRAND_MARK + '<span class="badge gray">시제품</span></div>' +
-      '<nav class="mainnav">' + navBtns + "</nav>" +
+      '<nav class="mainnav">' + navBtns + '<span class="nav-ink" aria-hidden="true"></span></nav>' +
       '<span class="spacer"></span>' +
       '<button class="lock-btn" data-act="lock">' + ICONS.lock + "잠그기</button>" +
     "</div></header>" +
     '<div class="wrap">' +
+      (pendingContact ? contactBanner() : "") +
       (pendingDraft ? '<div class="draft-banner"><span>작성 중이던 내용이 있어요.</span><span style="flex:1"></span>' +
         '<button class="btn small primary" data-act="resume-draft">이어 쓰기</button>' +
         '<button class="btn small" data-act="discard-draft">지우기</button></div>' : "") +
@@ -807,14 +1026,48 @@ function render() {
     '<button class="fab" data-act="quick-memo">' + ICONS.pencil + "빠른 메모</button>" +
     '<nav class="bottom">' + navBtns + "</nav>";
   bindView();
+  requestAnimationFrame(() => { placeNavInk(); countUpStats(); });
+}
+function placeNavInk() {
+  const nav = $("nav.mainnav"), ink = $(".nav-ink");
+  if (!nav || !ink) return;
+  const on = nav.querySelector("button.on");
+  if (!on || !nav.offsetParent && getComputedStyle(nav).display === "none") { ink.style.opacity = "0"; return; }
+  ink.style.opacity = "1";
+  ink.style.left = on.offsetLeft + "px";
+  ink.style.width = on.offsetWidth + "px";
+}
+window.addEventListener("resize", () => placeNavInk());
+function countUpStats() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".stat .num[data-count]").forEach(el => {
+    const target = Number(el.dataset.count), t0 = performance.now(), dur = 520;
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(target * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+function contactBanner() {
+  const st = studentById(pendingContact.studentId);
+  if (!st) { pendingContact = null; return ""; }
+  return '<div class="contact-banner"><span>' + st.num + "번 " + esc(st.name) + " " +
+    esc(pendingContact.who) + (pendingContact.kind === "sms" ? "에게 문자를 보냈나요?" : "와 통화했나요?") +
+    '</span><span style="flex:1"></span>' +
+    '<button class="btn small primary" data-act="contact-record">바로 기록하기</button>' +
+    '<button class="btn small quiet" data-act="contact-dismiss">닫기</button></div>';
 }
 function recordCard(r, showStudent) {
   const s = studentById(r.studentId);
   const overdue = r.followDate && !r.followDone && r.followDate < todayISO(0);
-  return '<div class="rec">' +
+  return '<div class="rec' + (r.star ? " starred" : "") + '" data-rec-id="' + r.id + '">' +
     '<div class="meta"><span class="badge ' + (TYPE_CLASS[r.type] || "") + '">' + esc(r.type) + "</span>" +
     "<span>" + fmtDate(r.date) + "</span>" +
     (r.method ? "<span>· " + esc(r.method) + "</span>" : "") +
+    (r.inbox ? '<span class="badge warn">정리 필요</span>' : "") +
+    (r.star && r.starArea ? '<span class="badge gray">' + esc(r.starArea) + "</span>" : "") +
     (showStudent && s ? '<button class="who-chip" data-act="open-student" data-id="' + s.id + '">' + s.num + "번 " + esc(s.name) + "</button>" : "") +
     '<button class="star-btn ' + (r.star ? "on" : "") + '" data-act="toggle-star" data-id="' + r.id + '" title="생기부 후보" aria-label="생기부 후보 표시">' + ICONS.star + "</button>" +
     "</div>" +
@@ -836,14 +1089,15 @@ function recordCard(r, showStudent) {
 }
 function studentRow(s) {
   const recs = recordsOf(s.id);
-  const last = recs.length ? fmtDate(recs[0].date) : "기록 없음";
+  const last = staleLabel(s.id);
   const needFollow = DB.records.some(r => r.studentId === s.id && r.followDate && !r.followDone && r.followDate < todayISO(0));
   return '<button class="student-row" data-act="open-student" data-id="' + s.id + '">' +
     avatar(s) +
     '<span class="main"><span class="name">' + s.num + "번 " + esc(s.name) + "</span>" +
-    '<div class="sub">최근 기록 ' + last + " · 기록 " + recs.length + "건</div></span>" +
+    '<div class="sub">' + (s.sid ? "학번 " + esc(s.sid) + " · " : "") + last + " · 기록 " + recs.length + "건</div></span>" +
     '<span class="badges">' +
-    (hasCounseling(s.id) ? "" : '<span class="badge warn">미상담</span>') +
+    (!isActive(s) ? '<span class="badge gray">' + esc(s.status) + "</span>" : "") +
+    (isActive(s) && !hasCounseling(s.id) ? '<span class="badge warn">미상담</span>' : "") +
     (needFollow ? '<span class="badge warn">후속 필요</span>' : "") +
     '</span><span class="chev">' + ICONS.chevR + "</span></button>";
 }
@@ -853,7 +1107,7 @@ function studentRow(s) {
 function viewHome() {
   const month = todayISO(0).slice(0, 7);
   const monthCount = DB.records.filter(r => r.date.startsWith(month)).length;
-  const notCounseled = sortedStudents().filter(s => !hasCounseling(s.id));
+  const notCounseled = activeStudents().filter(s => !hasCounseling(s.id));
   const overdue = overdueFollows(), upcoming = upcomingFollows();
   const recent = [...DB.records].sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created).slice(0, 6);
   const now = new Date();
@@ -868,14 +1122,37 @@ function viewHome() {
       '<span style="color:var(--faint);display:flex">' + ICONS.chevR + "</span></button>";
   };
   const nothing = !overdue.length && !upcoming.length && !notCounseled.length;
+  const inboxN = inboxRecords().length;
+  const todaySlots = Object.entries(DB.meta.schedule || {})
+    .filter(([, v]) => v && v.date === todayISO(0))
+    .map(([id, v]) => ({s: studentById(id), v})).filter(x => x.s && isActive(x.s))
+    .sort((a, b) => (a.v.time || "").localeCompare(b.v.time || ""));
+  const staleTop = activeStudents()
+    .map(st => ({st, d: lastCounselDate(st.id)}))
+    .filter(x => x.d && daysSince(x.d) >= 30)
+    .sort((a, b) => a.d.localeCompare(b.d)).slice(0, 4);
+  const backupDays = DB.meta.lastBackupAt ? daysSince(DB.meta.lastBackupAt.slice(0, 10)) : null;
+  const backupDue = !DB.meta.sample && (backupDays === null || backupDays >= 14);
   return '<div class="page-head"><h1>오늘</h1><p class="sub">' + dateLine + "</p></div>" +
   (!DB.meta.onboardDone
     ? '<div class="hint-card"><span class="h-ic">' + ICONS.spark + '</span><div style="flex:1">' +
-      "<h3>이렇게 쓰면 빨라요</h3><p>상담 직후에는 아래 <b>상담 기록하기</b>, 전화 메모는 오른쪽 아래 <b>빠른 메모</b>를 누르세요. " +
-      "기록에 별을 달면 학기말 생기부 재료로 모입니다. 지금 보이는 학생은 가짜 데이터예요.</p></div>" +
+      "<h3>이렇게 쓰면 빨라요.</h3><p>상담 직후에는 <b>상담 기록하기</b>, 전화 메모는 <b>빠른 메모</b>로 던져 두고 <b>정리</b>에서 분류하세요. " +
+      "학생 검색은 초성(ㄱㅊㅇ)도 됩니다. 지금 보이는 학생은 가짜 데이터예요.</p></div>" +
       '<button class="btn quiet" data-act="dismiss-onboard" aria-label="안내 닫기">' + ICONS.x + "</button></div>"
     : "") +
-  '<div class="card today-card"><div class="card-head"><h2 class="sec">오늘 챙길 일</h2></div>' +
+  (todaySlots.length
+    ? '<div class="card"><div class="card-head row"><h2 class="sec">오늘 상담 일정</h2>' +
+      '<span class="spacer"></span><button class="section-link" data-act="nav" data-view="checklist">상담주간 →</button></div>' +
+      todaySlots.map(x => '<button class="focus-row" data-act="checklist-record" data-id="' + x.s.id + '">' +
+        '<span class="dot"></span><span class="fr-main"><span class="fr-title">' +
+        (x.v.time ? esc(x.v.time) + " · " : "") + x.s.num + "번 " + esc(x.s.name) + " 학부모 상담</span>" +
+        '<div class="fr-sub">눌러서 바로 기록하기</div></span>' +
+        '<span style="color:var(--faint);display:flex">' + ICONS.chevR + "</span></button>").join("") + "</div>"
+    : "") +
+  '<div class="card today-card"><div class="card-head row"><h2 class="sec">오늘 챙길 일</h2>' +
+    '<span class="spacer"></span>' +
+    (inboxN ? '<button class="section-link" data-act="nav" data-view="inbox">정리할 메모 ' + inboxN + "건 →</button>" : "") +
+    '<button class="section-link" data-act="nav" data-view="followups">후속 조치 →</button></div>' +
     (nothing ? '<div class="empty"><div class="e-ic">' + ICONS.checkMark + '</div><div class="e-title">오늘 챙길 일이 없어요</div>후속 확인도, 미상담 학생도 없습니다.</div>' : "") +
     overdue.map(r => focusRow(r, "", "후속 확인 " + fmtDate(r.followDate) + " 지남")).join("") +
     upcoming.slice(0, 4).map(r => focusRow(r, "soon", "후속 확인 " + fmtDate(r.followDate))).join("") +
@@ -884,33 +1161,62 @@ function viewHome() {
         '<div class="name-chips">' + notCounseled.map(s =>
           '<button class="name-chip" data-act="add-record" data-id="' + s.id + '">' + s.num + "번 " + esc(s.name) + "</button>").join("") + "</div>"
       : "") +
+    (staleTop.length
+      ? '<p class="small muted" style="margin:18px 0 0;font-weight:650">오래 상담 안 한 학생</p>' +
+        '<div class="name-chips">' + staleTop.map(x =>
+          '<button class="name-chip" data-act="add-record" data-id="' + x.st.id + '">' + x.st.num + "번 " + esc(x.st.name) +
+          " · " + daysSince(x.d) + "일</button>").join("") + "</div>"
+      : "") +
     '<div class="today-actions"><button class="btn primary" data-act="home-add-record">' + ICONS.pencil + '상담 기록하기</button>' +
-    '<button class="btn" data-act="quick-memo">빠른 메모</button></div></div>' +
+    '<button class="btn" data-act="quick-memo">빠른 메모</button></div>' +
+    (backupDue
+      ? '<div class="quiet-line"><span class="q-dot"></span><span>' +
+        (backupDays === null ? "아직 백업한 적이 없어요." : "백업한 지 " + backupDays + "일 지났어요.") +
+        '</span><button class="section-link" data-act="nav" data-view="more">백업하기 →</button></div>'
+      : "") +
+    "</div>" +
   '<div class="stat-grid compact">' +
-    '<div class="stat"><div class="num">' + DB.students.length + '</div><div class="lbl">우리 반 학생</div></div>' +
-    '<div class="stat"><div class="num">' + monthCount + '</div><div class="lbl">이번 달 기록</div></div>' +
-    '<div class="stat"><div class="num' + (notCounseled.length ? " alert" : "") + '">' + notCounseled.length + '</div><div class="lbl">아직 상담 안 한 학생</div></div>' +
-    '<div class="stat"><div class="num' + (overdue.length ? " alert" : "") + '">' + overdue.length + '</div><div class="lbl">후속 확인 지남</div></div>' +
+    '<div class="stat"><div class="num" data-count="' + activeStudents().length + '">' + activeStudents().length + '</div><div class="lbl">우리 반 학생</div></div>' +
+    '<div class="stat"><div class="num" data-count="' + monthCount + '">' + monthCount + '</div><div class="lbl">이번 달 기록</div></div>' +
+    '<div class="stat"><div class="num' + (notCounseled.length ? " alert" : "") + '" data-count="' + notCounseled.length + '">' + notCounseled.length + '</div><div class="lbl">아직 상담 안 한 학생</div></div>' +
+    '<div class="stat"><div class="num' + (overdue.length ? " alert" : "") + '" data-count="' + overdue.length + '">' + overdue.length + '</div><div class="lbl">후속 확인 지남</div></div>' +
   "</div>" +
+  '<div class="quiet-line"><button class="section-link" data-act="nav" data-view="stats">기록 통계 보기 →</button>' +
+  '<span style="color:var(--faint)">단축키 <span class="kbd">?</span></span></div>' +
   '<div class="card"><div class="card-head"><h2 class="sec">최근 기록</h2></div>' +
     (recent.length ? recent.map(r => recordCard(r, true)).join("")
                    : '<div class="empty"><div class="e-ic">' + ICONS.pencil + '</div><div class="e-title">아직 기록이 없어요</div>상담 후 첫 기록을 남겨 보세요.<br><button class="btn primary" data-act="home-add-record">첫 기록 남기기</button></div>') + "</div>";
 }
 
+function studentsSorted() {
+  const list = sortedStudents();
+  if (studentSort === "stale")
+    return [...list].sort((a, b) =>
+      (lastCounselDate(a.id) || "0000").localeCompare(lastCounselDate(b.id) || "0000") || a.num - b.num);
+  if (studentSort === "nocounsel")
+    return [...list].sort((a, b) =>
+      (hasCounseling(a.id) ? 1 : 0) - (hasCounseling(b.id) ? 1 : 0) || a.num - b.num);
+  return list;
+}
 function viewStudents() {
-  return '<div class="page-head"><h1>학생</h1><p class="sub">우리 반 ' + DB.students.length + '명</p></div>' +
-  '<input type="search" id="student-search" placeholder="이름이나 번호로 검색" autocomplete="off">' +
+  const chip = (v, label) => '<button data-act="student-sort" data-sort="' + v + '"' +
+    (studentSort === v ? ' class="on"' : "") + ">" + label + "</button>";
+  return '<div class="page-head"><h1>학생</h1><p class="sub">우리 반 ' + activeStudents().length + '명' +
+    (DB.students.length !== activeStudents().length ? " · 전학·졸업 " + (DB.students.length - activeStudents().length) + "명" : "") + "</p></div>" +
+  '<input type="search" id="student-search" placeholder="이름 · 초성(ㄱㅊㅇ) · 번호로 검색" autocomplete="off">' +
+  '<div class="sort-chips">' + chip("num", "번호순") + chip("stale", "오래 안 본 순") + chip("nocounsel", "미상담 먼저") + "</div>" +
   '<div class="row"><button class="btn primary" data-act="add-student">학생 추가</button>' +
-  '<button class="btn" data-act="bulk-add">명단 붙여넣기</button></div>' +
+  '<button class="btn" data-act="bulk-add">명단 붙여넣기</button>' +
+  '<button class="btn" data-act="nav" data-view="roster">명단 관리 · 파일 가져오기</button></div>' +
   (DB.students.length
-    ? '<div class="group" id="student-list">' + sortedStudents().map(studentRow).join("") + "</div>"
+    ? '<div class="group" id="student-list">' + studentsSorted().map(studentRow).join("") + "</div>"
     : '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">아직 학생이 없어요</div>명렬표를 복사해 붙여넣으면 한 번에 등록됩니다.<br><button class="btn primary" data-act="bulk-add">명단 붙여넣기</button></div></div>');
 }
 function bindStudentSearch() {
   const input = $("#student-search"); if (!input) return;
   input.addEventListener("input", () => {
     const q = input.value.trim();
-    const list = sortedStudents().filter(s => !q || s.name.includes(q) || String(s.num) === q);
+    const list = studentsSorted().filter(s => matchStudent(s, q));
     $("#student-list").innerHTML = list.length ? list.map(studentRow).join("")
       : '<div class="empty">검색 결과가 없습니다.</div>';
   });
@@ -918,18 +1224,18 @@ function bindStudentSearch() {
 
 /* ---------- 학생 상세 ---------- */
 
-function contactLine(label, phone, key) {
+function contactLine(label, phone, key, studentId, who) {
   if (!phone) return '<div class="contact-line"><span class="c-main"><span class="who">' + esc(label) + '</span><span class="muted">번호 없음</span></span></div>';
   const shown = revealed.has(key);
   const digits = phone.replace(/[^0-9+]/g, "");
   return '<div class="contact-line"><span class="c-main"><span class="who">' + esc(label) + "</span>" +
     (shown
-      ? '<a class="phone-num-btn" href="tel:' + digits + '" aria-label="' + esc(label) + '에게 전화">' + esc(phone) + "</a>"
+      ? '<a class="phone-num-btn" href="tel:' + digits + '" data-contact="tel" data-student="' + studentId + '" data-who="' + esc(who) + '" aria-label="' + esc(label) + '에게 전화">' + esc(phone) + "</a>"
       : '<button class="phone-num-btn" data-act="reveal" data-key="' + key + '" aria-label="' + esc(label) + ' 연락처 보기">' + esc(maskPhone(phone)) + ' <span class="small" style="color:var(--muted);font-weight:700;text-decoration:underline;text-underline-offset:4px">보기</span></button>') +
     "</span>" +
     '<span class="acts">' +
     (shown
-      ? '<a class="btn small primary" href="tel:' + digits + '">' + ICONS.phone + '전화</a><a class="btn small" href="sms:' + digits + '">' + ICONS.msg + '문자</a>' +
+      ? '<a class="btn small primary" href="tel:' + digits + '" data-contact="tel" data-student="' + studentId + '" data-who="' + esc(who) + '">' + ICONS.phone + '전화</a><a class="btn small" href="sms:' + digits + '" data-contact="sms" data-student="' + studentId + '" data-who="' + esc(who) + '">' + ICONS.msg + '문자</a>' +
         '<button class="btn small quiet" data-act="reveal" data-key="' + key + '">가리기</button>'
       : "") +
     "</span></div>";
@@ -942,12 +1248,14 @@ function viewStudentDetail() {
   return '<button class="back-link" data-act="nav" data-view="students">' + ICONS.chevL + "학생 목록</button>" +
   '<div class="profile-head">' + avatar(s, "lg") +
     "<div><h1>" + s.num + "번 " + esc(s.name) + "</h1>" +
-    '<div class="sub"><span>기록 ' + recs.length + "건</span>" +
+    '<div class="sub">' + (s.sid ? "<span>학번 " + esc(s.sid) + "</span>" : "") +
+    '<span>' + staleLabel(s.id) + '</span><span>기록 ' + recs.length + "건</span>" +
+    (!isActive(s) ? '<span class="badge gray">' + esc(s.status) + "</span>" : "") +
     (hasCounseling(s.id) ? '<span class="badge ok">상담 완료</span>' : '<span class="badge warn">미상담</span>') +
     "</div></div></div>" +
   '<div class="card"><div class="card-head"><h2 class="sec">연락처</h2></div>' +
-    contactLine("학생", s.phone, s.id + ":student") +
-    contactLine("학부모" + (s.parentRel ? " (" + s.parentRel + ")" : ""), s.parentPhone, s.id + ":parent") +
+    contactLine("학생", s.phone, s.id + ":student", s.id, "학생") +
+    contactLine("학부모" + (s.parentRel ? " (" + s.parentRel + ")" : ""), s.parentPhone, s.id + ":parent", s.id, "학부모") +
     (s.contactMemo ? '<p class="small muted" style="margin:12px 0 0">연락 메모 · ' + esc(s.contactMemo) + "</p>" : "") +
   "</div>" +
   '<div class="card"><div class="card-head"><h2 class="sec">특이사항 메모</h2></div>' +
@@ -957,9 +1265,38 @@ function viewStudentDetail() {
     '<span class="spacer"></span><button class="btn primary small" data-act="add-record" data-id="' + s.id + '">기록 추가</button></div>' +
     (recs.length ? recs.map(r => recordCard(r, false)).join("")
                  : '<div class="empty"><div class="e-ic">' + ICONS.pencil + '</div><div class="e-title">아직 기록이 없어요</div>상담이나 관찰한 내용을 남겨 보세요.<br><button class="btn primary" data-act="add-record" data-id="' + s.id + '">기록 추가</button></div>') + "</div>" +
-  '<div class="row no-print"><button class="btn" data-act="edit-student" data-id="' + s.id + '">학생 정보 수정</button>' +
+  '<div class="row no-print"><button class="btn primary" data-act="export-student" data-id="' + s.id + '">' + ICONS.copy + '기록지 복사 · 저장</button>' +
+  '<button class="btn" data-act="edit-student" data-id="' + s.id + '">학생 정보 수정</button>' +
   '<button class="btn" data-act="print-student">' + ICONS.printer + '기록 인쇄</button>' +
   '<button class="btn danger" data-act="delete-student" data-id="' + s.id + '">학생 삭제</button></div>';
+}
+
+
+/* ---------- 명단 관리 (설정) ---------- */
+function viewRoster() {
+  const rows = sortedStudents().map(st =>
+    '<div class="roster-row"><span class="r-num">' + st.num + '</span>' +
+    '<span class="r-main"><span class="r-name">' + esc(st.name) +
+      (!isActive(st) ? ' <span class="badge gray">' + esc(st.status) + "</span>" : "") + "</span>" +
+    '<div class="r-sub">' + (st.sid ? "학번 " + esc(st.sid) + " · " : "학번 없음 · ") +
+      "학생 " + esc(maskPhone(st.phone)) + " · 학부모" + (st.parentRel ? "(" + esc(st.parentRel) + ")" : "") +
+      " " + esc(maskPhone(st.parentPhone)) +
+      (st.contactMemo ? " · " + esc(st.contactMemo) : "") + "</div></span>" +
+    '<span class="r-acts"><button class="btn small" data-act="export-student" data-id="' + st.id + '">기록지</button>' +
+    '<button class="btn small" data-act="edit-student" data-id="' + st.id + '">수정</button>' +
+    '<button class="btn small quiet danger-q" data-act="delete-student" data-id="' + st.id + '">삭제</button></span></div>'
+  ).join("");
+  return '<button class="back-link" data-act="nav" data-view="students">' + ICONS.chevL + "학생 목록</button>" +
+  '<div class="page-head"><h1>명단 관리</h1><p class="sub">번호 · 학번 · 이름 · 학생/학부모 전화번호를 관리합니다.<br>' +
+  '엑셀 · PDF · 한글 파일에서 자동으로 읽어올 수도 있어요.</p></div>' +
+  '<div class="row" style="margin-bottom:26px">' +
+    '<button class="btn primary" data-act="import-file-open">파일에서 가져오기</button>' +
+    '<button class="btn" data-act="add-student">학생 추가</button>' +
+    '<button class="btn" data-act="bulk-add">명단 붙여넣기</button>' +
+    '<button class="btn" data-act="export-roster">명단 CSV 저장</button></div>' +
+  (DB.students.length
+    ? '<div class="group">' + rows + "</div>"
+    : '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">아직 학생이 없어요</div>파일을 가져오거나 명단을 붙여넣어 시작하세요.</div></div>');
 }
 
 /* ---------- 학부모 상담 주간 체크리스트 ---------- */
@@ -976,11 +1313,12 @@ function viewChecklist() {
   const doneIds = new Set(DB.records
     .filter(r => r.type === "학부모 상담·연락" && r.date >= from && r.date <= to)
     .map(r => r.studentId));
-  let students = sortedStudents();
+  let students = activeStudents();
   if (checklistSort === "remain")
     students = [...students].sort((a, b) => (doneIds.has(a.id) ? 1 : 0) - (doneIds.has(b.id) ? 1 : 0) || a.num - b.num);
   const done = students.filter(s => doneIds.has(s.id)).length;
   const remain = students.length - done;
+  const unassigned = students.filter(s => !doneIds.has(s.id) && !(DB.meta.schedule || {})[s.id]).length;
   const pct = students.length ? Math.round(done / students.length * 100) : 0;
   return '<div class="page-head"><h1>상담주간</h1><p class="sub">학부모 상담 · 남은 학생을 눌러 바로 기록하세요.</p></div>' +
   '<div class="card"><div class="quick-chips" style="margin:0 0 14px">' +
@@ -994,44 +1332,179 @@ function viewChecklist() {
     '<button class="btn primary apply-btn" data-act="checklist-apply">적용</button></div>' +
     '<div class="row" style="margin-top:20px"><span style="font-size:1.5rem;font-weight:700;letter-spacing:-.03em">' + done + " / " + students.length + '명</span>' +
     '<span class="muted" style="font-weight:600">완료 · ' + pct + "%" + (remain ? " · " + remain + "명 남음" : " · 전원 완료") + "</span></div>" +
-    '<div class="progress"><div style="width:' + pct + '%"></div></div></div>' +
+    '<div class="progress"><div style="width:' + pct + '%"></div></div>' +
+    (unassigned ? '<p class="small muted" style="margin:10px 0 0;font-weight:650">일정 미배정 ' + unassigned + '명 — 각 학생 행에서 상담 일정을 잡으세요.</p>' : "") +
+    "</div>" +
   '<div class="group">' + students.map(s => {
     const ok = doneIds.has(s.id);
     const last = recordsOf(s.id).find(r => r.type === "학부모 상담·연락" && r.date >= from && r.date <= to);
-    return '<div class="student-row" style="cursor:default">' +
+    const slot = (DB.meta.schedule || {})[s.id];
+    return '<div class="student-row' + (ok ? " is-done" : "") + '" style="cursor:default">' +
       '<span class="check-circle' + (ok ? " done" : "") + '">' + ICONS.checkMark + "</span>" +
       avatar(s) +
       '<button class="main" style="text-align:left;min-height:44px" data-act="open-student" data-id="' + s.id + '">' +
       '<span class="name">' + s.num + "번 " + esc(s.name) + "</span>" +
-      '<div class="sub">' + (ok ? "상담일 " + fmtDate(last.date) : "아직 상담 기록 없음") + "</div></button>" +
+      '<div class="sub">' + (ok ? "상담일 " + fmtDate(last.date)
+        : slot ? "예정 " + fmtDate(slot.date) + (slot.time ? " " + esc(slot.time) : "") + (slot.date === todayISO(0) ? " · 오늘" : "")
+        : "아직 상담 기록 없음") + "</div></button>" +
       (ok ? '<span class="badge ok">완료</span>'
-          : '<button class="btn small primary" data-act="checklist-record" data-id="' + s.id + '">기록하기</button>') +
+          : '<span style="display:flex;gap:7px;flex:none;flex-wrap:wrap;justify-content:flex-end">' +
+            '<button class="btn small" data-act="slot-assign" data-id="' + s.id + '">' + (slot ? "일정 변경" : "일정 잡기") + "</button>" +
+            '<button class="btn small primary" data-act="checklist-record" data-id="' + s.id + '">기록하기</button></span>') +
       "</div>";
   }).join("") + "</div>";
 }
 
 
+
+/* ---------- 정리함: 빠른 메모 분류 큐 ---------- */
+function viewInbox() {
+  const items = inboxRecords();
+  let html = '<div class="page-head"><h1>정리</h1><p class="sub">빠른 메모로 던져 둔 기록을 여기서 분류하세요.' +
+    (items.length ? " " + items.length + "건 남았어요." : "") + "</p></div>";
+  if (!items.length)
+    return html + '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.checkMark +
+      '</div><div class="e-title">정리할 메모가 없어요</div>빠른 메모로 남긴 기록이 여기에 모입니다.<br>' +
+      '<button class="btn primary" data-act="quick-memo">빠른 메모 남기기</button></div></div>';
+  html += items.map(r => {
+    const st = studentById(r.studentId);
+    return '<div class="inbox-item" data-inbox-id="' + r.id + '">' +
+      '<div class="ib-meta"><button class="who-chip" style="color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)" data-act="open-student" data-id="' + r.studentId + '">' +
+        (st ? st.num + "번 " + esc(st.name) : "학생") + "</button><span>" + fmtDate(r.date) + "</span></div>" +
+      '<div class="ib-content">' + esc(r.content) + "</div>" +
+      '<p class="ib-label">종류</p><div class="seg" role="radiogroup" aria-label="기록 종류">' +
+        TYPES.map(t => '<label><input type="radio" name="ib-type-' + r.id + '" value="' + t + '"' +
+          (r.type === t ? " checked" : "") + ">" + t.replace("학부모 상담·연락", "학부모 연락") + "</label>").join("") + "</div>" +
+      '<p class="ib-label">주제</p><div class="chips">' +
+        TAGS.map(t => '<label><input type="checkbox" name="ib-tag-' + r.id + '" value="' + t + '"' +
+          ((r.tags || []).includes(t) ? " checked" : "") + ">" + t + "</label>").join("") + "</div>" +
+      '<p class="ib-label">후속 확인</p><div class="quick-chips">' +
+        [["", "없음"], ["7", "1주 뒤"], ["14", "2주 뒤"], ["30", "한 달 뒤"]].map(([v, label]) =>
+          '<button type="button" data-act="ib-follow" data-id="' + r.id + '" data-days="' + v + '"' +
+          (((r.followDate || "") === (v ? todayISO(Number(v)) : "")) ? ' class="on"' : "") + ">" + label + "</button>").join("") +
+        '<button type="button" data-act="ib-star" data-id="' + r.id + '"' + (r.star ? ' class="on"' : "") + ">생기부 후보</button></div>" +
+      '<div class="row" style="margin-top:14px"><button class="btn primary" data-act="ib-done" data-id="' + r.id + '">분류 완료</button>' +
+      '<button class="btn quiet" data-act="edit-record" data-id="' + r.id + '">자세히 수정</button>' +
+      '<button class="btn quiet danger-q" data-act="delete-record" data-id="' + r.id + '">삭제</button></div></div>';
+  }).join("");
+  return html;
+}
+
+/* ---------- 후속 조치 전용 뷰 ---------- */
+function viewFollowups() {
+  const t = todayISO(0);
+  const pending = DB.records.filter(r => r.followDate && !r.followDone)
+    .sort((a, b) => a.followDate.localeCompare(b.followDate));
+  const over = pending.filter(r => r.followDate < t);
+  const soon = pending.filter(r => r.followDate >= t);
+  const doneRecent = DB.records.filter(r => r.followDone && r.followDate)
+    .sort((a, b) => b.followDate.localeCompare(a.followDate)).slice(0, 5);
+  const row = r => {
+    const st = studentById(r.studentId);
+    const late = r.followDate < t;
+    return '<div class="focus-row" data-follow-id="' + r.id + '" style="cursor:default">' +
+      '<span class="dot' + (late ? "" : " soon") + '"></span><span class="fr-main">' +
+      '<span class="fr-title">' + (st ? st.num + "번 " + esc(st.name) : "") + " · " +
+        (late ? fmtDate(r.followDate) + " 지남 (" + daysSince(r.followDate) + "일)" : fmtDate(r.followDate)) + "</span>" +
+      '<div class="fr-sub">' + esc(r.action || r.content) + "</div></span>" +
+      '<span style="display:flex;gap:7px;flex:none;flex-wrap:wrap;justify-content:flex-end">' +
+      '<button class="btn small primary" data-act="follow-done" data-id="' + r.id + '">완료</button>' +
+      '<button class="btn small" data-act="follow-snooze" data-id="' + r.id + '">1주 미루기</button>' +
+      (st ? '<button class="btn small quiet" data-act="open-student" data-id="' + st.id + '">학생</button>' : "") +
+      "</span></div>";
+  };
+  return '<div class="page-head"><h1>후속 조치</h1><p class="sub">약속한 확인을 한곳에서 처리하세요.</p></div>' +
+    '<div class="stat-grid compact">' +
+    '<div class="stat"><div class="num' + (over.length ? " alert" : "") + '" data-count="' + over.length + '">' + over.length + '</div><div class="lbl">기한 지남</div></div>' +
+    '<div class="stat"><div class="num" data-count="' + soon.length + '">' + soon.length + '</div><div class="lbl">예정</div></div></div>' +
+    (over.length ? '<div class="card"><div class="card-head"><h2 class="sec">기한 지남<span class="cnt">' + over.length + '건</span></h2></div>' + over.map(row).join("") + "</div>" : "") +
+    (soon.length ? '<div class="card"><div class="card-head"><h2 class="sec">예정<span class="cnt">' + soon.length + '건</span></h2></div>' + soon.map(row).join("") + "</div>" : "") +
+    (!pending.length ? '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.checkMark + '</div><div class="e-title">남은 후속 조치가 없어요</div>기록에 후속 확인 날짜를 정하면 여기에 모입니다.</div></div>' : "") +
+    (doneRecent.length ? '<div class="card"><div class="card-head"><h2 class="sec">최근 완료</h2></div>' +
+      doneRecent.map(r => { const st = studentById(r.studentId);
+        return '<div class="focus-row" style="cursor:default;opacity:.55"><span class="dot soon"></span><span class="fr-main">' +
+          '<span class="fr-title">' + (st ? st.num + "번 " + esc(st.name) : "") + " · " + fmtDate(r.followDate) + " 완료</span>" +
+          '<div class="fr-sub">' + esc(r.action || r.content) + "</div></span></div>"; }).join("") + "</div>" : "");
+}
+
+/* ---------- 통계: 타이포 막대 ---------- */
+function viewStats() {
+  const bar = (label, n, max) =>
+    '<div class="bar-row"><span class="bar-lbl">' + esc(label) + '</span>' +
+    '<span class="bar-track"><span class="bar-fill" style="width:' + (max ? Math.max(2, Math.round(n / max * 100)) : 0) + '%"></span></span>' +
+    '<span class="bar-num">' + n + "</span></div>";
+  const months = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i);
+    const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    months.push({label: (d.getMonth() + 1) + "월", n: DB.records.filter(r => r.date.startsWith(key)).length});
+  }
+  const typeCounts = TYPES.map(t => ({label: t, n: DB.records.filter(r => r.type === t).length}));
+  const tagCounts = TAGS.map(t => ({label: t, n: DB.records.filter(r => (r.tags || []).includes(t)).length}))
+    .filter(x => x.n).sort((a, b) => b.n - a.n);
+  const perStudent = activeStudents().map(st => ({
+    st, n: DB.records.filter(r => r.studentId === st.id && COUNSEL_TYPES.includes(r.type)).length,
+    last: lastCounselDate(st.id)
+  })).sort((a, b) => b.n - a.n || a.st.num - b.st.num);
+  const maxM = Math.max(1, ...months.map(x => x.n));
+  const maxT = Math.max(1, ...typeCounts.map(x => x.n));
+  const maxTag = Math.max(1, ...tagCounts.map(x => x.n), 1);
+  return '<div class="page-head"><h1>통계</h1><p class="sub">기록 ' + DB.records.length + '건 · 상담 ' +
+    DB.records.filter(r => COUNSEL_TYPES.includes(r.type)).length + "건</p></div>" +
+    '<div class="card"><div class="card-head"><h2 class="sec">월별 기록</h2></div>' +
+      months.map(x => bar(x.label, x.n, maxM)).join("") + "</div>" +
+    '<div class="card"><div class="card-head"><h2 class="sec">종류별</h2></div>' +
+      typeCounts.map(x => bar(x.label, x.n, maxT)).join("") + "</div>" +
+    (tagCounts.length ? '<div class="card"><div class="card-head"><h2 class="sec">주제별</h2></div>' +
+      tagCounts.map(x => bar(x.label, x.n, maxTag)).join("") + "</div>" : "") +
+    '<div class="card"><div class="card-head"><h2 class="sec">학생별 상담 횟수</h2></div>' +
+      perStudent.map(x => '<button class="focus-row" data-act="open-student" data-id="' + x.st.id + '">' +
+        '<span class="dot' + (x.n ? " soon" : "") + '"></span><span class="fr-main">' +
+        '<span class="fr-title">' + x.st.num + "번 " + esc(x.st.name) + " · " + x.n + "회</span>" +
+        '<div class="fr-sub">' + staleLabel(x.st.id) + "</div></span>" +
+        '<span style="color:var(--faint);display:flex">' + ICONS.chevR + "</span></button>").join("") + "</div>";
+}
+
 function viewStar() {
-  const starred = DB.records.filter(r => r.star);
+  const inScope = r => starScope === "all" || r.date >= DB.meta.semesterStart;
+  const starred = DB.records.filter(r => r.star && inScope(r));
+  const chip = (v, label) => '<button data-act="star-scope" data-scope="' + v + '"' +
+    (starScope === v ? ' class="on"' : "") + ">" + label + "</button>";
   let html = '<div class="page-head"><h1>생기부</h1>' +
-    '<p class="sub">별 표시한 기록을 학생별로 모아 봅니다.<br>복사해서 나이스에 붙여넣으세요.</p></div>';
+    '<p class="sub">별 표시한 기록을 영역별로 모아 봅니다. 복사해서 나이스에 붙여넣으세요.</p></div>' +
+    '<div class="sort-chips">' + chip("all", "전체") + chip("semester", "이번 학기") + "</div>";
   if (!starred.length) return html + '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.star + '</div><div class="e-title">아직 표시한 기록이 없어요</div>기록 옆의 별을 누르면 여기에 모입니다.</div></div>';
   for (const s of sortedStudents()) {
-    const recs = recordsOf(s.id).filter(r => r.star);
+    const recs = recordsOf(s.id).filter(r => r.star && inScope(r));
     if (!recs.length) continue;
     const dates = recs.map(r => r.date).sort();
     const range = dates[0] === dates[dates.length - 1] ? fmtDate(dates[0])
       : fmtDate(dates[0]) + " ~ " + fmtDate(dates[dates.length - 1]);
+    const allText = [...recs].sort((a, b) => a.date.localeCompare(b.date))
+      .map(r => r.content + (r.action ? " (" + r.action + ")" : "")).join(" ");
     html += '<div class="card"><div class="card-head row"><h2 class="sec">' + avatar(s) + s.num + "번 " + esc(s.name) +
-      '<span class="cnt">' + recs.length + "건 · " + range + '</span></h2><span class="spacer"></span>' +
-      '<button class="btn small" data-act="copy-star" data-id="' + s.id + '">' + ICONS.copy + "복사</button></div>" +
-      recs.map(r => recordCard(r, false)).join("") + "</div>";
+      '<span class="cnt">' + recs.length + "건 · " + range + " · " + allText.length + "자 · " + byteLen(allText) + '바이트</span></h2>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn small" data-act="copy-star" data-id="' + s.id + '">' + ICONS.copy + "전체 복사</button></div>";
+    for (const area of STAR_AREAS) {
+      const ars = recs.filter(r => (r.starArea || STAR_AREAS[0]) === area);
+      if (!ars.length) continue;
+      const aText = [...ars].sort((a, b) => a.date.localeCompare(b.date))
+        .map(r => r.content + (r.action ? " (" + r.action + ")" : "")).join(" ");
+      html += '<div class="area-head"><h3>' + esc(area) + '</h3><span class="cnt">' + ars.length + "건 · " +
+        aText.length + "자 · " + byteLen(aText) + '바이트</span><span style="flex:1"></span>' +
+        '<button class="btn small quiet" data-act="copy-star-area" data-id="' + s.id + '" data-area="' + esc(area) + '">' + ICONS.copy + "영역 복사</button></div>" +
+        ars.map(r => recordCard(r, false)).join("");
+    }
+    html += "</div>";
   }
   return html;
 }
-async function copyStarred(studentId) {
+async function copyStarred(studentId, area) {
   const s = studentById(studentId);
-  const recs = recordsOf(studentId).filter(r => r.star)
+  const inScope = r => starScope === "all" || r.date >= DB.meta.semesterStart;
+  const recs = recordsOf(studentId).filter(r => r.star && inScope(r) &&
+      (!area || (r.starArea || STAR_AREAS[0]) === area))
     .sort((a, b) => a.date.localeCompare(b.date));
   const text = recs.map(r => r.date + " · " + r.content + (r.action ? " (" + r.action + ")" : "")).join("\n");
   try { await navigator.clipboard.writeText(text); }
@@ -1040,12 +1513,12 @@ async function copyStarred(studentId) {
     ta.value = text; document.body.appendChild(ta); ta.select();
     document.execCommand("copy"); ta.remove();
   }
-  toast(s.num + "번 " + s.name + " 생기부 후보 " + recs.length + "건을 복사했어요.");
+  toast(s.num + "번 " + s.name + (area ? " " + area : "") + " 생기부 후보 " + recs.length + "건을 복사했어요. (" + text.length + "자 · " + byteLen(text) + "바이트)");
 }
 
 function viewSearch() {
   return '<div class="page-head"><h1>검색</h1><p class="sub">기록 내용, 조치, 학생 이름, 주제로 찾습니다.</p></div>' +
-  '<input type="search" id="record-search" placeholder="검색어 입력" autocomplete="off">' +
+  '<input type="search" id="record-search" placeholder="내용 · 이름 · 초성(ㄱㅊㅇ) · 주제" autocomplete="off">' +
   '<div class="quick-chips">' + TAGS.map(t => '<button data-act="search-tag" data-q="' + t + '">' + t + "</button>").join("") + "</div>" +
   '<div id="search-results"><div class="empty"><div class="e-ic">' + ICONS.search + '</div><div class="e-title">무엇을 찾을까요?</div>학생 이름, 주제, 기록 내용으로 찾을 수 있어요.</div></div>';
 }
@@ -1058,7 +1531,8 @@ function bindRecordSearch() {
     const hits = DB.records.filter(r => {
       const s = studentById(r.studentId);
       return r.content.includes(q) || (r.action || "").includes(q) ||
-             (s && s.name.includes(q)) || (r.tags || []).some(t => t.includes(q));
+             (s && matchStudent(s, q)) || (r.tags || []).some(t => t.includes(q)) ||
+             r.type.includes(q);
     }).sort((a, b) => b.date.localeCompare(a.date));
     $("#search-results").innerHTML = hits.length
       ? '<p class="muted small">' + hits.length + "건 찾음</p>" +
@@ -1080,8 +1554,16 @@ function viewMore() {
       '<div class="today-actions"><button class="btn primary" data-act="start-fresh">가짜 데이터 지우고 시작</button></div></div>'
     : "") +
   '<div class="group">' +
+    row(ICONS.users, "green", "명단 관리 · 파일 가져오기", "번호·학번·이름·전화번호 관리, 엑셀·PDF·한글 파일 자동 인식.", "go-roster") +
+    row(ICONS.chart, "green", "기록 통계", "월별·종류별·주제별 기록과 학생별 상담 횟수를 봅니다.", "go-stats") +
+    row(ICONS.check, "green", "후속 조치", "기한 지난 확인과 예정된 확인을 한곳에서 처리합니다.", "go-followups") +
+    row(ICONS.pencil, "green", "자주 쓰는 문장", "기록할 때 눌러서 끼워 넣는 문장 조각을 관리합니다.", "snippets") +
+    row(ICONS.spark, "green", "새 학기 시작", "기록은 보관한 채 학기 기준일을 새로 잡습니다. 명단은 유지하거나 교체할 수 있어요.", "new-semester") +
+    row(ICONS.search, "green", "단축키 안내", "키보드로 빠르게 기록하고 이동하는 법입니다. (? 키)", "shortcuts") +
+  "</div>" +
+  '<div class="group">' +
     row(ICONS.chart, "green", "기록 CSV 내보내기", "기록 전체를 엑셀에서 열리는 파일로 내려받습니다.", "export-csv") +
-    row(ICONS.download, "blue", "암호화 백업 내려받기", "암호화된 상태 그대로 저장합니다. 파일만으로는 읽을 수 없습니다.", "export-backup") +
+    row(ICONS.download, "blue", "암호화 백업 내려받기", "암호화된 상태 그대로 저장합니다. " + (DB.meta.lastBackupAt ? "마지막 백업 " + DB.meta.lastBackupAt.slice(0, 10) + " (" + daysSince(DB.meta.lastBackupAt.slice(0, 10)) + "일 전)" : "아직 백업한 적이 없습니다."), "export-backup") +
     '<label class="set-row" style="cursor:pointer"><span class="ic purple">' + ICONS.upload + "</span>" +
       '<span class="tx">백업 파일 불러오기<span class="d">불러올 때는 백업 당시 비밀번호가 필요합니다.</span></span>' +
       '<span class="chev">' + ICONS.chevR + "</span>" +
@@ -1169,10 +1651,11 @@ function modalButtons(saveLabel) {
 }
 
 function studentFormModal(student) {
-  const s = student || {num: (DB.students.reduce((m, x) => Math.max(m, x.num), 0) + 1), name: "", phone: "", parentPhone: "", parentRel: "어머니", contactMemo: ""};
+  const s = student || {num: (DB.students.reduce((m, x) => Math.max(m, x.num), 0) + 1), sid: "", name: "", phone: "", parentPhone: "", parentRel: "어머니", contactMemo: ""};
   openModal("<h2>" + (student ? "학생 정보 수정" : "학생 추가") + '</h2><form id="student-form" novalidate>' +
     '<div class="form-err" id="form-err" role="alert"></div>' +
     '<label class="flabel" for="sf-num">번호</label><input type="number" id="sf-num" name="num" value="' + s.num + '" min="1" inputmode="numeric">' +
+    '<label class="flabel" for="sf-sid">학번</label><input type="text" id="sf-sid" name="sid" value="' + esc(s.sid || "") + '" placeholder="예: 20503" inputmode="numeric" autocomplete="off">' +
     '<label class="flabel" for="sf-name">이름</label><input type="text" id="sf-name" name="name" value="' + esc(s.name) + '" autocomplete="off">' +
     '<label class="flabel" for="sf-phone">학생 연락처</label><input type="tel" id="sf-phone" name="phone" value="' + esc(s.phone) + '" placeholder="010-0000-0000" autocomplete="off">' +
     '<label class="flabel" for="sf-rel">학부모 관계</label><select id="sf-rel" name="parentRel">' +
@@ -1180,18 +1663,24 @@ function studentFormModal(student) {
         '<option' + (s.parentRel === r ? " selected" : "") + ">" + r + "</option>").join("") + "</select>" +
     '<label class="flabel" for="sf-pphone">학부모 연락처</label><input type="tel" id="sf-pphone" name="parentPhone" value="' + esc(s.parentPhone) + '" placeholder="010-0000-0000" autocomplete="off">' +
     '<label class="flabel" for="sf-memo">연락 메모</label><input type="text" id="sf-memo" name="contactMemo" value="' + esc(s.contactMemo) + '" placeholder="예: 저녁 7시 이후 연락 가능">' +
+    '<label class="flabel" for="sf-status">상태</label><select id="sf-status" name="status">' +
+      ["재학", "전학", "졸업", "휴학"].map(v =>
+        '<option' + ((s.status || "재학") === v ? " selected" : "") + ">" + v + "</option>").join("") + "</select>" +
     modalButtons("저장") + "</form>");
   const err = msg => { const e = $("#form-err"); e.textContent = msg; e.classList.add("show"); };
   $("#student-form").addEventListener("submit", async e => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const data = {num: Number(f.get("num")), name: String(f.get("name")).trim(),
+    const data = {num: Number(f.get("num")), sid: String(f.get("sid") || "").trim(), name: String(f.get("name")).trim(),
       phone: String(f.get("phone")).trim(), parentRel: f.get("parentRel"),
-      parentPhone: String(f.get("parentPhone")).trim(), contactMemo: String(f.get("contactMemo")).trim()};
+      parentPhone: String(f.get("parentPhone")).trim(), contactMemo: String(f.get("contactMemo")).trim(),
+      status: f.get("status") || "재학"};
     if (!data.name) return err("학생 이름을 입력해 주세요.");
     if (!data.num || data.num < 1) return err("번호는 1 이상의 숫자로 입력해 주세요.");
     const dup = DB.students.find(x => x.num === data.num && (!student || x.id !== student.id));
     if (dup) return err(data.num + "번은 이미 " + dup.name + " 학생이 쓰고 있어요. 다른 번호를 입력해 주세요.");
+    const dupSid = data.sid && DB.students.find(x => x.sid === data.sid && (!student || x.id !== student.id));
+    if (dupSid) return err("학번 " + data.sid + "은 이미 " + dupSid.name + " 학생이 쓰고 있어요.");
     if (student) Object.assign(student, data);
     else DB.students.push(Object.assign({id: uid(), memo: ""}, data));
     $("#modal-root").innerHTML = "";
@@ -1248,7 +1737,7 @@ function bulkAddModal() {
         : "추가할 학생이 없어요. 명단을 붙여넣어 주세요.";
       er.classList.add("show"); return;
     }
-    fresh.forEach(r => DB.students.push({id: uid(), num: r.num, name: r.name,
+    fresh.forEach(r => DB.students.push({id: uid(), num: r.num, sid: r.sid || "", name: r.name,
       phone: r.phone, parentPhone: r.parentPhone, parentRel: "어머니", contactMemo: "", memo: ""}));
     $("#modal-root").innerHTML = "";
     await saveAndRender(fresh.length + "명을 추가했어요." +
@@ -1274,6 +1763,10 @@ function recordFormModal(record, presetStudentId, draft, preset) {
     '<label class="flabel">종류</label><div class="seg" role="radiogroup" aria-label="기록 종류">' +
       TYPES.map(t => '<label><input type="radio" name="type" value="' + t + '"' + (r.type === t ? " checked" : "") + ">" + t + "</label>").join("") + "</div>" +
     '<label class="flabel" for="rf-content">내용</label>' +
+    (DB.meta.snippets.length
+      ? '<div class="snippet-chips" aria-label="자주 쓰는 문장">' + DB.meta.snippets.map((t, i) =>
+          '<button type="button" data-snippet="' + i + '">' + esc(t.length > 26 ? t.slice(0, 26) + "…" : t) + "</button>").join("") + "</div>"
+      : "") +
     '<textarea id="rf-content" name="content" placeholder="상담한 내용, 관찰한 모습을 적으세요">' + esc(r.content) + "</textarea>" +
     '<label class="flabel">날짜</label>' +
     '<div class="quick-chips" id="date-chips">' +
@@ -1292,8 +1785,12 @@ function recordFormModal(record, presetStudentId, draft, preset) {
       '<button type="button" data-follow="14">2주 뒤</button>' +
       '<button type="button" data-follow="30">한 달 뒤</button></div>' +
     '<input type="date" name="followDate" id="rf-follow" value="' + (r.followDate || "") + '" aria-label="후속 확인 날짜">' +
-    '<label class="checkline"><input type="checkbox" name="star"' + (r.star ? " checked" : "") + "> 생기부 후보로 표시</label>" +
-    modalButtons("저장") +
+    '<label class="checkline"><input type="checkbox" name="star" id="rf-star"' + (r.star ? " checked" : "") + "> 생기부 후보로 표시</label>" +
+    '<div id="rf-area-wrap" style="' + (r.star ? "" : "display:none") + '">' +
+    '<label class="flabel" for="rf-area">생기부 영역</label><select id="rf-area" name="starArea">' +
+      STAR_AREAS.map(a => '<option' + ((r.starArea || STAR_AREAS[0]) === a ? " selected" : "") + ">" + a + "</option>").join("") +
+    "</select></div>" +
+    modalButtons("기록하기 →") +
     '<p class="kbd-hint">⌘/Ctrl + Enter 로 바로 저장 · Esc 로 닫기 (내용은 임시 보관돼요)</p></form>');
   const form = $("#record-form");
   const syncChips = () => {
@@ -1315,6 +1812,34 @@ function recordFormModal(record, presetStudentId, draft, preset) {
   $("#rf-date").addEventListener("change", syncChips);
   $("#rf-follow").addEventListener("change", syncChips);
   syncChips();
+  const TYPE_HINT = {
+    "학생 상담": ["학생이 한 말, 표정, 정한 약속을 적으세요", "학생과 약속한 것"],
+    "학부모 상담·연락": ["학부모 말씀과 합의한 내용을 적으세요", "가정과 합의한 것"],
+    "관찰 메모": ["본 그대로, 짧게 적으세요", "지켜볼 것"],
+    "생활지도": ["상황과 지도한 내용을 적으세요", "학생과 약속한 것"]
+  };
+  const applyTypeHint = () => {
+    const t = form.querySelector('input[name=type]:checked');
+    const hint = TYPE_HINT[t ? t.value : ""] || TYPE_HINT["학생 상담"];
+    $("#rf-content").placeholder = hint[0];
+    const al = form.querySelector('label[for=rf-action]');
+    if (al) al.textContent = hint[1];
+  };
+  form.querySelectorAll('input[name=type]').forEach(el => el.addEventListener("change", applyTypeHint));
+  applyTypeHint();
+  $("#rf-star").addEventListener("change", e => {
+    $("#rf-area-wrap").style.display = e.target.checked ? "" : "none";
+  });
+  form.querySelectorAll("[data-snippet]").forEach(b => b.addEventListener("click", () => {
+    const ta = $("#rf-content"), text = DB.meta.snippets[Number(b.dataset.snippet)];
+    const start = ta.selectionStart || ta.value.length;
+    const before = ta.value.slice(0, start), after = ta.value.slice(ta.selectionEnd || start);
+    const glue = before && !/[\s.!?]$/.test(before) ? " " : "";
+    ta.value = before + glue + text + after;
+    ta.focus();
+    const pos = (before + glue + text).length;
+    ta.setSelectionRange(pos, pos);
+  }));
   form.addEventListener("keydown", e => {
     if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); form.requestSubmit(); }
   });
@@ -1324,7 +1849,7 @@ function recordFormModal(record, presetStudentId, draft, preset) {
     const data = {studentId: f.get("studentId"), type: f.get("type"), date: f.get("date") || todayISO(0),
       method: f.get("method"), tags: f.getAll("tags"), content: String(f.get("content")).trim(),
       action: String(f.get("action")).trim(), followDate: f.get("followDate") || "",
-      star: !!f.get("star")};
+      star: !!f.get("star"), starArea: f.get("starArea") || STAR_AREAS[0], inbox: false};
     if (!data.studentId) { const er = $("#form-err"); er.textContent = "학생을 먼저 등록해 주세요."; er.classList.add("show"); return; }
     if (!data.content) {
       const er = $("#form-err");
@@ -1349,7 +1874,7 @@ function quickMemoModal(draft) {
     (currentView === "student" ? currentStudentId : null);
   const qtype = (draft && draft.type) || "관찰 메모";
   const recent = (DB.meta.recent || []).map(studentById).filter(Boolean);
-  openModal('<h2>빠른 메모</h2><form id="quick-form" novalidate>' +
+  openModal('<h2>빠른 메모</h2><p class="small muted" style="margin:-10px 0 16px">던져 두면 <b>정리</b>에서 나중에 분류할 수 있어요.</p><form id="quick-form" novalidate>' +
     '<div class="form-err" id="form-err" role="alert"></div>' +
     (draft ? '<div class="draft-banner" style="margin-bottom:16px"><span>작성 중이던 메모를 불러왔어요.</span></div>' : "") +
     '<label class="flabel">종류</label><div class="seg" role="radiogroup" aria-label="메모 종류">' +
@@ -1362,7 +1887,7 @@ function quickMemoModal(draft) {
           st.num + "번 " + esc(st.name) + "</button>").join("") + "</div>"
       : "") +
     '<label class="flabel" for="quick-search">학생 검색</label>' +
-    '<input type="search" id="quick-search" placeholder="이름이나 번호" autocomplete="off">' +
+    '<input type="search" id="quick-search" placeholder="이름 · 초성(ㄱㅊㅇ) · 번호" autocomplete="off">' +
     '<div class="pick-list" id="quick-list"></div>' +
     '<label class="flabel" for="quick-content">한 줄 메모</label>' +
     '<input type="text" name="content" id="quick-content" placeholder="예: 오늘 발표를 먼저 했다" value="' +
@@ -1370,7 +1895,7 @@ function quickMemoModal(draft) {
     modalButtons("바로 저장") +
     '<p class="kbd-hint">Enter 로 바로 저장</p></form>');
   const drawList = q => {
-    let list = sortedStudents().filter(st => !q || st.name.includes(q) || String(st.num) === q);
+    let list = sortedStudents().filter(st => matchStudent(st, q));
     if (!q && recent.length)
       list = [...recent, ...list.filter(st => !recent.some(r => r.id === st.id))];
     $("#quick-list").innerHTML = list.length ? list.map(st =>
@@ -1403,11 +1928,11 @@ function quickMemoModal(draft) {
     const type = f.get("qtype");
     DB.records.push({id: uid(), studentId: quickPickId, type, date: todayISO(0),
       method: type === "학부모 상담·연락" ? "전화" : "", tags: [], content, action: "",
-      followDate: "", followDone: false, star: false, created: Date.now()});
+      followDate: "", followDone: false, star: false, inbox: true, created: Date.now()});
     touchRecent(quickPickId);
     pendingDraft = null;
     $("#modal-root").innerHTML = "";
-    await saveAndRender("빠른 메모를 저장했습니다.");
+    await saveAndRender("빠른 메모를 저장했습니다. 정리에서 분류하세요.");
   });
 }
 
@@ -1425,6 +1950,716 @@ function changePasswordModal() {
     else { plainPassword = pw; await Store.save(); }
     closeModal(); toast("비밀번호를 바꿨습니다. 새 비밀번호를 기억해 두세요.");
   });
+}
+
+
+/* ---------- 상담 일정 배정 ---------- */
+function slotModal(studentId) {
+  const st = studentById(studentId);
+  const slot = (DB.meta.schedule || {})[studentId] || {date: todayISO(0), time: "15:30"};
+  openModal("<h2>" + st.num + "번 " + esc(st.name) + ' 학부모 상담 일정</h2><form id="slot-form">' +
+    '<label class="flabel" for="slot-date">날짜</label><input type="date" id="slot-date" value="' + slot.date + '">' +
+    '<div class="quick-chips">' +
+      '<button type="button" data-slot-days="0">오늘</button>' +
+      '<button type="button" data-slot-days="1">내일</button>' +
+      '<button type="button" data-slot-days="7">다음 주</button></div>' +
+    '<label class="flabel" for="slot-time">시간</label><input type="time" id="slot-time" value="' + esc(slot.time || "") + '" style="width:100%;padding:13px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);margin:6px 0 18px;font-size:1rem">' +
+    '<div class="row modal-btns"><button type="button" class="btn" data-act="close-modal">취소</button>' +
+    ((DB.meta.schedule || {})[studentId] ? '<button type="button" class="btn danger" id="slot-clear">일정 지우기</button>' : "") +
+    '<span class="spacer"></span><button type="submit" class="btn primary">일정 저장</button></div></form>');
+  document.querySelectorAll("[data-slot-days]").forEach(b =>
+    b.addEventListener("click", () => { $("#slot-date").value = todayISO(Number(b.dataset.slotDays)); }));
+  const clear = $("#slot-clear");
+  if (clear) clear.addEventListener("click", async () => {
+    delete DB.meta.schedule[studentId];
+    $("#modal-root").innerHTML = "";
+    await saveAndRender("상담 일정을 지웠습니다.");
+  });
+  $("#slot-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    DB.meta.schedule[studentId] = {date: $("#slot-date").value || todayISO(0), time: $("#slot-time").value || ""};
+    $("#modal-root").innerHTML = "";
+    await saveAndRender(st.num + "번 " + st.name + " 상담 일정을 잡았습니다.");
+  });
+}
+
+/* ---------- 자주 쓰는 문장 관리 ---------- */
+function snippetsModal() {
+  openModal('<h2>자주 쓰는 문장</h2><p class="small muted">기록을 쓸 때 눌러서 내용에 끼워 넣는 문장 조각입니다.</p>' +
+    '<div id="snip-list">' + DB.meta.snippets.map((t, i) =>
+      '<div class="snip-row"><span class="tx">' + esc(t) + '</span>' +
+      '<button class="btn quiet small danger-q" data-snip-del="' + i + '">삭제</button></div>').join("") + "</div>" +
+    '<form id="snip-form"><label class="flabel" for="snip-new">새 문장</label>' +
+    '<input type="text" id="snip-new" placeholder="예: 스스로 계획을 세워 실천함.">' +
+    '<div class="row modal-btns"><button type="button" class="btn" data-act="close-modal">닫기</button>' +
+    '<span class="spacer"></span><button type="submit" class="btn primary">문장 추가</button></div></form>');
+  document.querySelectorAll("[data-snip-del]").forEach(b =>
+    b.addEventListener("click", async () => {
+      DB.meta.snippets.splice(Number(b.dataset.snipDel), 1);
+      await Store.save(); snippetsModal();
+    }));
+  $("#snip-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = $("#snip-new").value.trim();
+    if (!v) return;
+    DB.meta.snippets.push(v);
+    await Store.save(); snippetsModal();
+    toast("문장을 추가했습니다.");
+  });
+}
+
+/* ---------- 새 학기 시작 ---------- */
+function newSemesterModal() {
+  openModal('<h2>새 학기 시작</h2><p class="small muted">지금까지의 기록 ' + DB.records.length +
+    '건은 지우지 않고 보관합니다. 학기 기준일을 새로 잡으면 생기부 "이번 학기" 보기가 이 날짜부터 셉니다.</p>' +
+    '<form id="semester-form"><label class="flabel" for="sem-date">새 학기 시작일</label>' +
+    '<input type="date" id="sem-date" value="' + todayISO(0) + '">' +
+    '<label class="flabel">명단</label><div class="seg" role="radiogroup" aria-label="명단 처리">' +
+      '<label><input type="radio" name="roster" value="keep" checked>명단 유지</label>' +
+      '<label><input type="radio" name="roster" value="replace">새 명단으로 교체</label></div>' +
+    '<p class="small muted">교체를 고르면 지금 명단을 비우고 명단 붙여넣기 화면으로 이동합니다. 지난 기록은 보관되지만, 지운 학생의 기록은 학생별로 다시 볼 수 없습니다. 먼저 백업을 권합니다.</p>' +
+    '<div class="row modal-btns"><button type="button" class="btn" data-act="close-modal">취소</button>' +
+    '<span class="spacer"></span><button type="submit" class="btn primary">새 학기 시작</button></div></form>');
+  $("#semester-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    DB.meta.semesterStart = $("#sem-date").value || todayISO(0);
+    DB.meta.schedule = {};
+    const replace = f.get("roster") === "replace";
+    if (replace) {
+      if (!confirm("지금 명단을 비우고 새 명단으로 교체할까요? 지난 기록은 보관됩니다.")) return;
+      DB.students = []; DB.meta.recent = []; DB.meta.sample = false;
+    }
+    $("#modal-root").innerHTML = "";
+    currentView = replace ? "students" : "home";
+    await saveAndRender("새 학기를 시작했습니다. 기준일 " + DB.meta.semesterStart);
+    if (replace) bulkAddModal();
+  });
+}
+
+/* ---------- 단축키 안내 ---------- */
+function shortcutsModal() {
+  const row = (k, d) => '<div class="help-row"><span class="hk">' + k + '</span><span>' + d + "</span></div>";
+  openModal('<h2>단축키</h2>' +
+    row('<span class="kbd">N</span>', "새 상담 기록") +
+    row('<span class="kbd">M</span> 또는 <span class="kbd">Ctrl/⌘ K</span>', "빠른 메모") +
+    row('<span class="kbd">/</span>', "기록 검색") +
+    row('<span class="kbd">1</span>–<span class="kbd">7</span>', "홈 · 정리 · 학생 · 상담주간 · 생기부 · 검색 · 더보기") +
+    row('<span class="kbd">?</span>', "이 안내 열기") +
+    row('<span class="kbd">Ctrl/⌘ Enter</span>', "기록 폼에서 바로 저장") +
+    row('<span class="kbd">Esc</span>', "창 닫기 (쓰던 내용은 임시 보관)") +
+    '<p class="small muted" style="margin-top:16px">학생 검색은 초성만 입력해도 됩니다. 예: <b>ㄱㅊㅇ</b> → 김채원. 번호를 입력하면 그 번호 학생으로 바로 좁혀집니다.</p>' +
+    '<div class="row modal-btns"><span class="spacer"></span><button type="button" class="btn primary" data-act="close-modal">닫기</button></div>');
+}
+
+
+/* ============================================================
+   파일에서 명단 가져오기 — 모든 해석은 이 브라우저 안에서만.
+   파일은 서버로 전송되지 않는다. 라이브러리(SheetJS/pdf.js/JSZip)만
+   CDN에서 내려받고, 막히면 붙여넣기로 안내한다.
+   ============================================================ */
+const IMPORT_FIELDS = [
+  ["", "사용 안 함"], ["num", "번호"], ["sid", "학번"], ["name", "이름"],
+  ["phone", "학생 전화"], ["parentPhone", "학부모 전화"],
+  ["parentRel", "학부모 관계"], ["contactMemo", "연락 메모"]
+];
+let importState = null; // {rows: [[cell]], mapping: [field], sourceName, hasHeader}
+const scriptCache = {};
+function loadScript(src) {
+  if (scriptCache[src]) return scriptCache[src];
+  scriptCache[src] = new Promise((resolve, reject) => {
+    const el = document.createElement("script");
+    el.src = src; el.onload = resolve;
+    el.onerror = () => reject(new Error("라이브러리를 불러오지 못했습니다"));
+    document.head.appendChild(el);
+  });
+  return scriptCache[src];
+}
+const normPhone = v => {
+  const d = String(v || "").replace(/[^0-9]/g, "");
+  if (/^01[016789]\d{7,8}$/.test(d))
+    return d.length === 11 ? d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7)
+                           : d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+  return String(v || "").trim();
+};
+const isPhoneCell = v => /^01[016789][-\s]?\d{3,4}[-\s]?\d{4}$/.test(String(v || "").trim());
+
+function guessMapping(matrix) {
+  const head = (matrix[0] || []).map(c => String(c || "").replace(/\s/g, ""));
+  const rules = [
+    ["parentPhone", /학부모|보호자|부모|parent/i],
+    ["parentRel", /관계/],
+    ["sid", /학번|studentid|^id$/i],
+    ["num", /^(번호|순번|연번|No\.?)$/i],
+    ["name", /이름|성명|학생명|^name$/i],
+    ["phone", /학생.*(전화|휴대|연락)|휴대폰|전화번호|연락처|핸드폰|phone/i],
+    ["contactMemo", /메모|비고|선호|특이/]
+  ];
+  const mapping = head.map(() => "");
+  let headerHits = 0;
+  head.forEach((h, i) => {
+    for (const [field, re] of rules) {
+      if (re.test(h) && !mapping.includes(field)) { mapping[i] = field; headerHits++; break; }
+    }
+  });
+  if (headerHits >= 2) return {mapping, hasHeader: true};
+  // 머리글이 없으면 값 모양으로 추정
+  const cols = Math.max(...matrix.map(r => r.length), 0);
+  const m2 = Array(cols).fill("");
+  const colVals = i => matrix.map(r => String(r[i] || "").trim()).filter(Boolean);
+  const phoneCols = [];
+  for (let i = 0; i < cols; i++) {
+    const vals = colVals(i);
+    if (vals.length && vals.filter(isPhoneCell).length >= Math.max(1, vals.length * 0.6)) phoneCols.push(i);
+  }
+  if (phoneCols[0] !== undefined) m2[phoneCols[0]] = "phone";
+  if (phoneCols[1] !== undefined) m2[phoneCols[1]] = "parentPhone";
+  for (let i = 0; i < cols; i++) {
+    if (m2[i]) continue;
+    const vals = colVals(i);
+    if (!vals.length) continue;
+    if (!m2.includes("name") && vals.filter(v => /^[가-힣]{2,4}$/.test(v)).length >= vals.length * 0.7) { m2[i] = "name"; continue; }
+    if (!m2.includes("sid") && vals.filter(v => /^\d{4,6}$/.test(v)).length >= vals.length * 0.7) { m2[i] = "sid"; continue; }
+    if (!m2.includes("num") && vals.filter(v => /^\d{1,2}$/.test(v)).length >= vals.length * 0.7) { m2[i] = "num"; continue; }
+    if (!m2.includes("parentRel") && vals.filter(v => /^(어머니|아버지|보호자|모|부)$/.test(v)).length >= vals.length * 0.6) m2[i] = "parentRel";
+  }
+  return {mapping: m2, hasHeader: false};
+}
+function matrixToStudents(matrix, mapping, hasHeader) {
+  const dataRows = hasHeader ? matrix.slice(1) : matrix;
+  return dataRows.map(cells => {
+    const st = {num: 0, sid: "", name: "", phone: "", parentPhone: "", parentRel: "", contactMemo: ""};
+    mapping.forEach((field, i) => {
+      if (!field) return;
+      const v = String(cells[i] == null ? "" : cells[i]).trim();
+      if (field === "num") st.num = Number(v.replace(/[^0-9]/g, "")) || 0;
+      else if (field === "phone" || field === "parentPhone") st[field] = normPhone(v);
+      else st[field] = v;
+    });
+    if (st.parentRel === "모") st.parentRel = "어머니";
+    if (st.parentRel === "부") st.parentRel = "아버지";
+    return st;
+  }).filter(st => st.name || st.sid || st.num);
+}
+function findExisting(st) {
+  if (st.sid) { const bySid = DB.students.find(x => x.sid && x.sid === st.sid); if (bySid) return bySid; }
+  if (st.num && st.name) return DB.students.find(x => x.num === st.num && x.name === st.name) || null;
+  return null;
+}
+
+
+/* 내장 ZIP 해제 (엑셀·한글 파일용, CDN 없이 동작) */
+async function unzipEntries(buf) {
+  const bytes = new Uint8Array(buf);
+  const dv = new DataView(buf);
+  let eocd = -1;
+  for (let i = bytes.length - 22; i >= 0 && i > bytes.length - 66000; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("ZIP 형식이 아닙니다");
+  const count = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+  const entries = new Map();
+  const dec = new TextDecoder("utf-8");
+  for (let n = 0; n < count; n++) {
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    const method = dv.getUint16(off + 10, true);
+    const compSize = dv.getUint32(off + 20, true);
+    const nameLen = dv.getUint16(off + 28, true);
+    const extraLen = dv.getUint16(off + 30, true);
+    const commentLen = dv.getUint16(off + 32, true);
+    const localOff = dv.getUint32(off + 42, true);
+    const name = dec.decode(bytes.slice(off + 46, off + 46 + nameLen));
+    const lNameLen = dv.getUint16(localOff + 26, true);
+    const lExtraLen = dv.getUint16(localOff + 28, true);
+    const dataStart = localOff + 30 + lNameLen + lExtraLen;
+    const comp = bytes.slice(dataStart, dataStart + compSize);
+    let data;
+    if (method === 0) data = comp;
+    else if (method === 8) {
+      const stream = new Blob([comp]).stream()
+        .pipeThrough(new DecompressionStream("deflate-raw"));
+      data = new Uint8Array(await new Response(stream).arrayBuffer());
+    } else throw new Error("지원하지 않는 압축 방식입니다");
+    entries.set(name, data);
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+const xmlText = (entries, name) => {
+  const data = entries.get(name);
+  return data ? new TextDecoder("utf-8").decode(data) : null;
+};
+async function parseXlsxLocal(buf) {
+  const entries = await unzipEntries(buf);
+  const shared = [];
+  const ssXml = xmlText(entries, "xl/sharedStrings.xml");
+  if (ssXml) {
+    const doc = new DOMParser().parseFromString(ssXml, "text/xml");
+    [...doc.getElementsByTagNameNS("*", "si")].forEach(si =>
+      shared.push([...si.getElementsByTagNameNS("*", "t")].map(t => t.textContent).join("")));
+  }
+  let sheetName = [...entries.keys()].find(n => /^xl\/worksheets\/sheet1\.xml$/i.test(n)) ||
+    [...entries.keys()].filter(n => /^xl\/worksheets\/.+\.xml$/i.test(n)).sort()[0];
+  if (!sheetName) throw new Error("엑셀 시트를 찾지 못했습니다");
+  const doc = new DOMParser().parseFromString(xmlText(entries, sheetName), "text/xml");
+  const colIndex = ref => {
+    const letters = (ref || "").replace(/[^A-Z]/gi, "").toUpperCase();
+    let n = 0;
+    for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64);
+    return Math.max(0, n - 1);
+  };
+  const rows = [];
+  [...doc.getElementsByTagNameNS("*", "row")].forEach(rowEl => {
+    const cells = [];
+    [...rowEl.getElementsByTagNameNS("*", "c")].forEach(c => {
+      const idx = colIndex(c.getAttribute("r"));
+      const t = c.getAttribute("t");
+      let v = "";
+      if (t === "s") {
+        const vEl = c.getElementsByTagNameNS("*", "v")[0];
+        v = vEl ? (shared[Number(vEl.textContent)] || "") : "";
+      } else if (t === "inlineStr") {
+        v = [...c.getElementsByTagNameNS("*", "t")].map(x => x.textContent).join("");
+      } else {
+        const vEl = c.getElementsByTagNameNS("*", "v")[0];
+        v = vEl ? vEl.textContent : "";
+      }
+      cells[idx] = String(v).trim();
+    });
+    const filled = Array.from({length: cells.length}, (_, i) => cells[i] || "");
+    if (filled.some(c => c)) rows.push(filled);
+  });
+  return rows;
+}
+async function parseHwpxLocal(buf) {
+  const entries = await unzipEntries(buf);
+  const sectionNames = [...entries.keys()]
+    .filter(n => /Contents\/section\d+\.xml$/i.test(n)).sort();
+  if (!sectionNames.length) throw new Error("한글 파일에서 본문을 찾지 못했습니다");
+  const rows = [];
+  for (const sn of sectionNames) {
+    const doc = new DOMParser().parseFromString(xmlText(entries, sn), "text/xml");
+    const trs = doc.getElementsByTagNameNS("*", "tr");
+    if (trs.length) {
+      [...trs].forEach(tr => {
+        const cells = [...tr.getElementsByTagNameNS("*", "tc")].map(tc =>
+          [...tc.getElementsByTagNameNS("*", "t")].map(t => t.textContent).join("").trim());
+        if (cells.some(c => c)) rows.push(cells);
+      });
+    } else {
+      [...doc.getElementsByTagNameNS("*", "p")].forEach(par => {
+        const text = [...par.getElementsByTagNameNS("*", "t")].map(t => t.textContent).join("").trim();
+        if (text) rows.push(text.split(/\t|\s{2,}/).map(c => c.trim()).filter(Boolean));
+      });
+    }
+  }
+  return rows;
+}
+/* 단순 PDF 텍스트 추출 (CDN 불가 시 폴백; 복잡한 한글 PDF는 pdf.js 사용) */
+async function parsePdfBasic(buf) {
+  const bytes = new Uint8Array(buf);
+  const latin = new TextDecoder("latin1").decode(bytes);
+  const rows = [];
+  const streamRe = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+  let m;
+  while ((m = streamRe.exec(latin))) {
+    let content = m[1];
+    if (!/Tj|TJ/.test(content)) {
+      try {
+        const raw = Uint8Array.from(content, c => c.charCodeAt(0));
+        const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"));
+        content = new TextDecoder("latin1").decode(await new Response(stream).arrayBuffer());
+      } catch (e) { continue; }
+    }
+    if (!/Tj|TJ/.test(content)) continue;
+    const items = [];
+    let x = 0, y = 0;
+    const tokenRe = /1 0 0 1 ([\d.]+) ([\d.]+) Tm|\((?:\\.|[^()\\])*\)\s*Tj|(-?[\d.]+) (-?[\d.]+) Td/g;
+    let t;
+    while ((t = tokenRe.exec(content))) {
+      if (t[1] !== undefined) { x = Number(t[1]); y = Number(t[2]); }
+      else if (t[3] !== undefined) { x += Number(t[3]); y += Number(t[4]); }
+      else {
+        const str = t[0].slice(1, t[0].lastIndexOf(")"))
+          .replace(/\\([()\\])/g, "$1").trim();
+        if (str) items.push({x, y, str});
+      }
+    }
+    const byY = new Map();
+    items.forEach(it => {
+      const key = Math.round(it.y);
+      if (!byY.has(key)) byY.set(key, []);
+      byY.get(key).push(it);
+    });
+    [...byY.entries()].sort((a, b) => b[0] - a[0]).forEach(([, its]) => {
+      its.sort((a, b) => a.x - b.x);
+      rows.push(its.map(i => i.str));
+    });
+  }
+  return rows;
+}
+
+async function parseImportFile(file) {
+  const name = file.name || "";
+  const ext = (name.split(".").pop() || "").toLowerCase();
+  const buf = await file.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  if (ext === "hwp" || (bytes[0] === 0xD0 && bytes[1] === 0xCF && bytes[2] === 0x11 && bytes[3] === 0xE0))
+    throw new Error("HWP_BINARY");
+  if (ext === "xlsx") {
+    try { return await parseXlsxLocal(buf); }
+    catch (e) { /* 아래 CDN 방식으로 재시도 */ }
+    await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+    const wb = XLSX.read(buf, {type: "array"});
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    return XLSX.utils.sheet_to_json(ws, {header: 1, raw: false, defval: ""})
+      .map(r => r.map(c => String(c == null ? "" : c).trim()))
+      .filter(r => r.some(c => c));
+  }
+  if (ext === "xls") {
+    await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+    const wb = XLSX.read(buf, {type: "array"});
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    return XLSX.utils.sheet_to_json(ws, {header: 1, raw: false, defval: ""})
+      .map(r => r.map(c => String(c == null ? "" : c).trim()))
+      .filter(r => r.some(c => c));
+  }
+  if (ext === "pdf") {
+    try {
+      await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");
+    } catch (e) {
+      const basic = await parsePdfBasic(buf);
+      if (basic.length) return basic;
+      throw e;
+    }
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    const pdf = await pdfjsLib.getDocument({data: buf}).promise;
+    const lines = [];
+    for (let pn = 1; pn <= pdf.numPages; pn++) {
+      const page = await pdf.getPage(pn);
+      const tc = await page.getTextContent();
+      const byY = new Map();
+      tc.items.forEach(it => {
+        const y = Math.round(it.transform[5]);
+        if (!byY.has(y)) byY.set(y, []);
+        byY.get(y).push({x: it.transform[4], str: it.str});
+      });
+      [...byY.entries()].sort((a, b) => b[0] - a[0]).forEach(([, items]) => {
+        items.sort((a, b) => a.x - b.x);
+        const cells = items.map(i => i.str.trim()).filter(Boolean);
+        if (cells.length) lines.push(cells);
+      });
+    }
+    return lines;
+  }
+  if (ext === "hwpx") {
+    try { return await parseHwpxLocal(buf); }
+    catch (e) {
+      if (/본문/.test(e.message)) throw e;
+      await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");
+      const zip = await JSZip.loadAsync(buf);
+      const names = Object.keys(zip.files).filter(n => /Contents\/section\d+\.xml$/i.test(n)).sort();
+      if (!names.length) throw new Error("한글 파일에서 본문을 찾지 못했습니다");
+      const rows = [];
+      for (const sn of names) {
+        const doc = new DOMParser().parseFromString(await zip.files[sn].async("string"), "text/xml");
+        [...doc.getElementsByTagNameNS("*", "tr")].forEach(tr => {
+          const cells = [...tr.getElementsByTagNameNS("*", "tc")].map(tc =>
+            [...tc.getElementsByTagNameNS("*", "t")].map(t => t.textContent).join("").trim());
+          if (cells.some(c => c)) rows.push(cells);
+        });
+      }
+      return rows;
+    }
+  }
+  // csv / txt / 기타 텍스트
+  let text = new TextDecoder("utf-8").decode(buf);
+  if ((text.match(/�/g) || []).length > 3) {
+    try { text = new TextDecoder("euc-kr").decode(buf); } catch (e) {}
+  }
+  return textToMatrix(text);
+}
+function textToMatrix(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  const delim = lines.some(l => l.includes("\t")) ? "\t"
+    : lines.some(l => l.includes(",")) ? "," : null;
+  return lines.map(l => delim
+    ? l.split(delim).map(c => c.trim().replace(/^"|"$/g, ""))
+    : l.trim().split(/\s{2,}|\s(?=\d{4,6}\b)|(?<=\S)\s+(?=01[016789])/).map(c => c.trim()).filter(Boolean)
+  ).filter(r => r.some(c => c));
+}
+
+function importModal() {
+  importState = null;
+  openModal('<h2>파일에서 명단 가져오기</h2>' +
+    '<p class="import-note">엑셀(.xlsx/.xls/.csv), PDF, 한글(.hwpx) 파일을 읽어 번호·학번·이름·전화번호를 자동으로 인식합니다. ' +
+    '<b>파일은 이 기기 안에서만 해석되고, 어디에도 전송되지 않습니다.</b></p>' +
+    '<div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="파일 선택">' +
+      '<div class="dz-title">파일을 여기에 끌어다 놓으세요</div>' +
+      '<div class="dz-sub">또는 눌러서 파일 고르기 · 엑셀 / PDF / 한글(.hwpx)</div></div>' +
+    '<input type="file" id="import-input" accept=".xlsx,.xls,.csv,.pdf,.hwpx,.hwp,.txt" style="display:none">' +
+    '<div id="import-status" style="margin-top:16px"></div>' +
+    '<div id="import-preview"></div>' +
+    '<label class="flabel" for="import-paste" style="margin-top:22px">표 붙여넣기로 가져오기</label>' +
+    '<p class="small muted" style="margin:0 0 8px">한글(.hwp) 파일은 브라우저에서 직접 읽을 수 없어요. 한글에서 표를 복사해 아래에 붙여넣거나, .hwpx로 저장해서 가져오세요.</p>' +
+    '<textarea id="import-paste" placeholder="번호&#9;학번&#9;이름&#9;학생 전화&#9;학부모 전화" style="min-height:110px"></textarea>' +
+    '<div class="row"><button type="button" class="btn" id="import-paste-btn">붙여넣은 표 인식하기</button>' +
+    '<span class="spacer"></span><button type="button" class="btn quiet" data-act="close-modal">닫기</button></div>');
+  const zone = $("#drop-zone"), input = $("#import-input");
+  zone.addEventListener("click", () => input.click());
+  zone.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+  ["dragenter", "dragover"].forEach(ev => zone.addEventListener(ev, e => {
+    e.preventDefault(); zone.classList.add("over");
+  }));
+  ["dragleave", "drop"].forEach(ev => zone.addEventListener(ev, e => {
+    e.preventDefault(); zone.classList.remove("over");
+  }));
+  zone.addEventListener("drop", e => {
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleImportFile(f);
+  });
+  input.addEventListener("change", () => { if (input.files[0]) handleImportFile(input.files[0]); });
+  $("#import-paste-btn").addEventListener("click", () => {
+    const text = $("#import-paste").value;
+    if (!text.trim()) { importStatus("붙여넣은 내용이 없어요.", true); return; }
+    showImportPreview(textToMatrix(text), "붙여넣은 표");
+  });
+}
+function importStatus(msg, isErr) {
+  const el = $("#import-status");
+  if (el) el.innerHTML = '<p class="' + (isErr ? "err" : "notice") + '" style="margin:0">' + esc(msg) + "</p>";
+}
+async function handleImportFile(file) {
+  importStatus(file.name + " 읽는 중…");
+  try {
+    const matrix = await parseImportFile(file);
+    if (!matrix.length) { importStatus("파일에서 읽을 수 있는 표를 찾지 못했어요. 표 붙여넣기를 이용해 주세요.", true); return; }
+    showImportPreview(matrix, file.name);
+  } catch (e) {
+    if (e.message === "HWP_BINARY") {
+      importStatus("한글(.hwp) 파일은 브라우저에서 직접 읽을 수 없어요. 한글에서 .hwpx로 저장해 다시 가져오거나, 표를 복사해 아래에 붙여넣어 주세요.", true);
+      const ta = $("#import-paste"); if (ta) ta.focus();
+    } else {
+      importStatus("파일을 읽지 못했어요 (" + e.message + "). 인터넷 연결을 확인하거나 표 붙여넣기를 이용해 주세요.", true);
+    }
+  }
+}
+function showImportPreview(matrix, sourceName) {
+  const {mapping, hasHeader} = guessMapping(matrix);
+  importState = {matrix, mapping, hasHeader, sourceName, dupPolicy: "skip"};
+  renderImportPreview();
+}
+function renderImportPreview() {
+  const {matrix, mapping, hasHeader, sourceName} = importState;
+  const students = matrixToStudents(matrix, mapping, hasHeader);
+  const valid = students.filter(st => st.name);
+  const invalid = students.length - valid.length;
+  const dups = valid.filter(st => findExisting(st));
+  const cols = Math.max(...matrix.map(r => r.length), 0);
+  const headRow = hasHeader ? matrix[0] : null;
+  const previewRows = (hasHeader ? matrix.slice(1) : matrix).slice(0, 8);
+  importStatus(sourceName + " · " + valid.length + "명 인식" +
+    (dups.length ? " · 이미 있는 학생 " + dups.length + "명" : "") +
+    (invalid ? " · 이름 없는 줄 " + invalid + "개 제외" : "") +
+    ". 열이 잘못 인식됐으면 아래에서 바꿔 주세요.");
+  $("#import-preview").innerHTML =
+    '<div class="map-table-wrap"><table class="map-table"><thead><tr>' +
+    Array.from({length: cols}, (_, i) =>
+      "<th><select data-map-col=\"" + i + "\" aria-label=\"" + (i + 1) + "번째 열\">" +
+      IMPORT_FIELDS.map(([v, label]) =>
+        '<option value="' + v + '"' + (mapping[i] === v ? " selected" : "") + ">" + label + "</option>").join("") +
+      "</select>" + (headRow ? '<div style="color:var(--faint);font-weight:600;margin-top:5px">' + esc(headRow[i] || "") + "</div>" : "") +
+      "</th>").join("") +
+    "</tr></thead><tbody>" +
+    previewRows.map(cells => {
+      const st = matrixToStudents([cells], mapping, false)[0] || {};
+      const cls = !st.name ? "invalid" : (findExisting(st) ? "dup" : "");
+      return '<tr class="' + cls + '">' + Array.from({length: cols}, (_, i) =>
+        "<td>" + esc(cells[i] || "") + "</td>").join("") + "</tr>";
+    }).join("") +
+    "</tbody></table></div>" +
+    (dups.length
+      ? '<label class="flabel">이미 있는 학생 처리</label><div class="seg" role="radiogroup" aria-label="중복 처리">' +
+        '<label><input type="radio" name="dup-policy" value="skip"' + (importState.dupPolicy === "skip" ? " checked" : "") + ">건너뛰기</label>" +
+        '<label><input type="radio" name="dup-policy" value="overwrite"' + (importState.dupPolicy === "overwrite" ? " checked" : "") + ">새 정보로 덮어쓰기</label></div>"
+      : "") +
+    '<div class="row modal-btns"><button type="button" class="btn" id="import-cancel">다시 고르기</button>' +
+    '<span class="spacer"></span><button type="button" class="btn primary" id="import-confirm">' +
+    valid.length + "명 가져오기</button></div>";
+  document.querySelectorAll("[data-map-col]").forEach(sel =>
+    sel.addEventListener("change", () => {
+      importState.mapping[Number(sel.dataset.mapCol)] = sel.value;
+      renderImportPreview();
+    }));
+  document.querySelectorAll('input[name="dup-policy"]').forEach(r =>
+    r.addEventListener("change", () => { importState.dupPolicy = r.value; }));
+  $("#import-cancel").addEventListener("click", importModal);
+  $("#import-confirm").addEventListener("click", doImport);
+}
+async function doImport() {
+  const {matrix, mapping, hasHeader, dupPolicy} = importState;
+  const students = matrixToStudents(matrix, mapping, hasHeader).filter(st => st.name);
+  let added = 0, updated = 0, skipped = 0;
+  let nextNum = DB.students.reduce((m, x) => Math.max(m, x.num), 0) + 1;
+  const seenNums = new Set(DB.students.map(x => x.num));
+  for (const st of students) {
+    const existing = findExisting(st);
+    if (existing) {
+      if (dupPolicy === "overwrite") {
+        if (st.sid) existing.sid = st.sid;
+        if (st.phone) existing.phone = st.phone;
+        if (st.parentPhone) existing.parentPhone = st.parentPhone;
+        if (st.parentRel) existing.parentRel = st.parentRel;
+        if (st.contactMemo) existing.contactMemo = st.contactMemo;
+        updated++;
+      } else skipped++;
+      continue;
+    }
+    let num = st.num;
+    if (!num || seenNums.has(num)) num = nextNum;
+    seenNums.add(num); nextNum = Math.max(nextNum, num + 1);
+    DB.students.push({id: uid(), num, sid: st.sid || "", name: st.name,
+      phone: st.phone || "", parentPhone: st.parentPhone || "",
+      parentRel: st.parentRel || "어머니", contactMemo: st.contactMemo || "", memo: "", status: "재학"});
+    added++;
+  }
+  importState = null;
+  $("#modal-root").innerHTML = "";
+  currentView = "roster";
+  await saveAndRender(added + "명을 가져왔습니다." +
+    (updated ? " " + updated + "명 정보 갱신." : "") +
+    (skipped ? " 중복 " + skipped + "명 건너뜀." : ""));
+}
+
+
+/* ---------- 학생별 기록지 복사 / 내보내기 ---------- */
+function studentRecordsChrono(id) {
+  return DB.records.filter(r => r.studentId === id)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.created - b.created);
+}
+function buildRecordSheetText(st, includeContacts) {
+  const recs = studentRecordsChrono(st.id);
+  const lines = [];
+  lines.push("상담 기록지");
+  lines.push((st.sid ? "학번 " + st.sid + " · " : "") + st.num + "번 " + st.name +
+    (st.status && st.status !== "재학" ? " (" + st.status + ")" : ""));
+  if (includeContacts) {
+    if (st.phone) lines.push("학생 전화 " + st.phone);
+    if (st.parentPhone) lines.push("학부모" + (st.parentRel ? "(" + st.parentRel + ")" : "") + " 전화 " + st.parentPhone);
+    if (st.contactMemo) lines.push("연락 메모 " + st.contactMemo);
+  }
+  if (st.memo) lines.push("특이사항 " + st.memo);
+  lines.push("기록 " + recs.length + "건 · " + todayISO(0) + " 기준");
+  lines.push("");
+  recs.forEach(r => {
+    lines.push("[" + r.date + "] " + r.type +
+      (r.method ? " · " + r.method : "") +
+      (r.tags && r.tags.length ? " · " + r.tags.join(", ") : "") +
+      (r.star ? " · ★ 생기부 후보" + (r.starArea ? "(" + r.starArea + ")" : "") : ""));
+    lines.push(r.content);
+    if (r.action) lines.push("조치/약속: " + r.action);
+    if (r.followDate) lines.push("후속 확인: " + r.followDate + (r.followDone ? " (완료)" : ""));
+    lines.push("");
+  });
+  return lines.join("\n").trim() + "\n";
+}
+function buildRecordSheetHTML(st, includeContacts) {
+  const recs = studentRecordsChrono(st.id);
+  const cell = v => "<td>" + esc(v == null ? "" : v).replace(/\n/g, "<br>") + "</td>";
+  let html = "<h2>상담 기록지 — " + (st.sid ? "학번 " + esc(st.sid) + " · " : "") +
+    st.num + "번 " + esc(st.name) + "</h2>";
+  if (includeContacts && (st.phone || st.parentPhone))
+    html += "<p>" + [st.phone ? "학생 전화 " + esc(st.phone) : "",
+      st.parentPhone ? "학부모 전화 " + esc(st.parentPhone) : ""].filter(Boolean).join(" · ") + "</p>";
+  html += '<table border="1" cellspacing="0" cellpadding="6">' +
+    "<thead><tr><th>날짜</th><th>종류</th><th>방식</th><th>주제</th><th>내용</th><th>조치/약속</th><th>후속 확인</th><th>생기부</th></tr></thead><tbody>";
+  recs.forEach(r => {
+    html += "<tr>" + cell(r.date) + cell(r.type) + cell(r.method || "") +
+      cell((r.tags || []).join(", ")) + cell(r.content) + cell(r.action || "") +
+      cell(r.followDate ? r.followDate + (r.followDone ? " 완료" : "") : "") +
+      cell(r.star ? "★ " + (r.starArea || "") : "") + "</tr>";
+  });
+  return html + "</tbody></table>";
+}
+function studentCSV(st, includeContacts) {
+  const cell = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const head = ["학번", "번호", "이름", "날짜", "종류", "방식", "주제", "내용", "조치/약속", "후속 확인일", "후속 완료", "생기부 후보", "생기부 영역"];
+  if (includeContacts) head.push("학생 전화", "학부모 전화");
+  const rows = studentRecordsChrono(st.id).map(r => {
+    const base = [st.sid || "", st.num, st.name, r.date, r.type, r.method || "",
+      (r.tags || []).join("; "), r.content, r.action || "", r.followDate || "",
+      r.followDone ? "완료" : "", r.star ? "★" : "", r.star ? (r.starArea || "") : ""];
+    if (includeContacts) base.push(st.phone || "", st.parentPhone || "");
+    return base.map(cell).join(",");
+  });
+  return "﻿" + head.map(cell).join(",") + "\r\n" + rows.join("\r\n");
+}
+async function copyToClipboard(text, html) {
+  if (html && navigator.clipboard && window.ClipboardItem) {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([html], {type: "text/html"}),
+        "text/plain": new Blob([text], {type: "text/plain"})
+      })]);
+      return true;
+    } catch (e) { /* 아래 텍스트 복사로 폴백 */ }
+  }
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    const okCopy = document.execCommand("copy"); ta.remove();
+    return okCopy;
+  }
+}
+function exportStudentModal(studentId) {
+  const st = studentById(studentId);
+  if (!st) return;
+  const recs = studentRecordsChrono(st.id);
+  openModal("<h2>" + st.num + "번 " + esc(st.name) + ' 기록지</h2>' +
+    '<p class="small muted">' + (st.sid ? "학번 " + esc(st.sid) + " · " : "") + "기록 " + recs.length +
+    "건을 복사하거나 파일로 저장합니다.</p>" +
+    '<label class="checkline"><input type="checkbox" id="export-contacts"> 연락처 포함하기 ' +
+    '<span class="small muted">(기본은 제외 — 파일이 앱 밖으로 나가요)</span></label>' +
+    '<div class="group" style="margin-top:10px">' +
+      '<button class="set-row" id="export-copy-text"><span class="ic">' + ICONS.copy + '</span><span class="tx">기록 복사<span class="d">읽기 좋은 텍스트로 복사합니다.</span></span></button>' +
+      '<button class="set-row" id="export-copy-table"><span class="ic">' + ICONS.chart + '</span><span class="tx">표로 복사<span class="d">한글·엑셀에 붙여넣으면 표가 됩니다.</span></span></button>' +
+      '<button class="set-row" id="export-csv"><span class="ic">' + ICONS.download + '</span><span class="tx">CSV 파일로 저장<span class="d">상담기록_' + esc(st.sid || st.num) + "_" + esc(st.name) + '.csv</span></span></button>' +
+      '<button class="set-row" id="export-print"><span class="ic">' + ICONS.printer + '</span><span class="tx">인쇄 / PDF로 저장<span class="d">인쇄 화면에서 PDF 저장을 고를 수 있어요.</span></span></button>' +
+    "</div>" +
+    '<div class="row modal-btns"><span class="spacer"></span><button type="button" class="btn" data-act="close-modal">닫기</button></div>');
+  const contacts = () => $("#export-contacts").checked;
+  $("#export-copy-text").addEventListener("click", async () => {
+    const okCopy = await copyToClipboard(buildRecordSheetText(st, contacts()));
+    toast(okCopy ? st.name + " 기록지를 복사했습니다." : "복사에 실패했습니다.");
+  });
+  $("#export-copy-table").addEventListener("click", async () => {
+    const okCopy = await copyToClipboard(
+      buildRecordSheetText(st, contacts()), buildRecordSheetHTML(st, contacts()));
+    toast(okCopy ? "표로 복사했습니다. 한글·엑셀에 붙여넣으세요." : "복사에 실패했습니다.");
+  });
+  $("#export-csv").addEventListener("click", () => {
+    download("상담기록_" + (st.sid || st.num) + "_" + st.name + ".csv",
+      studentCSV(st, contacts()), "text/csv;charset=utf-8");
+    toast(st.name + " 기록 파일을 저장했습니다.");
+  });
+  $("#export-print").addEventListener("click", () => {
+    $("#modal-root").innerHTML = "";
+    currentStudentId = st.id; currentView = "student"; render();
+    setTimeout(() => window.print(), 350);
+  });
+}
+function exportRosterCSV() {
+  const cell = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const head = ["번호", "학번", "이름", "학생 전화", "학부모 전화", "관계", "연락 메모", "상태"];
+  const rows = sortedStudents().map(st =>
+    [st.num, st.sid || "", st.name, st.phone || "", st.parentPhone || "",
+     st.parentRel || "", st.contactMemo || "", st.status || "재학"].map(cell).join(","));
+  download("우리반_명단_" + todayISO(0) + ".csv",
+    "﻿" + head.map(cell).join(",") + "\r\n" + rows.join("\r\n"), "text/csv;charset=utf-8");
+  toast("명단 파일을 저장했습니다. 전화번호가 들어 있으니 보관에 주의하세요.");
 }
 
 /* ---------- 이벤트 처리 ---------- */
@@ -1458,16 +2693,23 @@ document.addEventListener("click", async e => {
   }
   else if (act === "toggle-star") {
     const r = DB.records.find(x => x.id === id); r.star = !r.star;
+    if (r.star && !r.starArea) r.starArea = STAR_AREAS[0];
     await saveAndRender(r.star ? "생기부 후보로 표시했습니다." : "표시를 해제했습니다.");
   }
   else if (act === "follow-done") {
     DB.records.find(x => x.id === id).followDone = true;
-    await saveAndRender("후속 확인을 완료로 표시했습니다.");
+    await Store.save();
+    const rowEl = el.closest("[data-follow-id]");
+    if (rowEl && currentView === "followups")
+      collapseThen(rowEl, () => { render(); toast("후속 확인을 완료로 표시했습니다."); });
+    else { render(); toast("후속 확인을 완료로 표시했습니다."); }
   }
   else if (act === "delete-record") {
     const idx = DB.records.findIndex(r => r.id === id);
     const [gone] = DB.records.splice(idx, 1);
-    await Store.save(); render();
+    await Store.save();
+    const recEl = el.closest(".rec, .inbox-item");
+    if (recEl) collapseThen(recEl, render); else render();
     toast("기록을 삭제했습니다.", {actionLabel: "실행 취소", duration: 6000, onAction: async () => {
       DB.records.splice(Math.min(idx, DB.records.length), 0, gone);
       await saveAndRender("삭제를 취소했습니다.");
@@ -1479,7 +2721,7 @@ document.addEventListener("click", async e => {
     const goneRecords = DB.records.filter(r => r.studentId === id);
     DB.students = DB.students.filter(x => x.id !== id);
     DB.records = DB.records.filter(r => r.studentId !== id);
-    currentView = "students";
+    if (currentView !== "roster") currentView = "students";
     await Store.save(); render();
     toast(s.num + "번 " + s.name + " 학생을 삭제했습니다.", {actionLabel: "실행 취소", duration: 8000, onAction: async () => {
       DB.students.push(s); DB.records.push(...goneRecords);
@@ -1487,6 +2729,59 @@ document.addEventListener("click", async e => {
     }});
   }
   else if (act === "home-add-record") recordFormModal(null, null);
+  else if (act === "student-sort") { studentSort = el.dataset.sort; render(); }
+  else if (act === "star-scope") { starScope = el.dataset.scope; render(); }
+  else if (act === "copy-star-area") copyStarred(id, el.dataset.area);
+  else if (act === "slot-assign") slotModal(id);
+  else if (act === "go-roster") { currentView = "roster"; render(); window.scrollTo(0, 0); }
+  else if (act === "import-file-open") importModal();
+  else if (act === "export-student") exportStudentModal(id);
+  else if (act === "export-roster") exportRosterCSV();
+  else if (act === "go-stats") { currentView = "stats"; render(); window.scrollTo(0, 0); }
+  else if (act === "go-followups") { currentView = "followups"; render(); window.scrollTo(0, 0); }
+  else if (act === "snippets") snippetsModal();
+  else if (act === "new-semester") newSemesterModal();
+  else if (act === "shortcuts") shortcutsModal();
+  else if (act === "contact-dismiss") { pendingContact = null; render(); }
+  else if (act === "contact-record") {
+    const pc = pendingContact; pendingContact = null;
+    recordFormModal(null, pc.studentId, null, {
+      type: pc.who === "학부모" ? "학부모 상담·연락" : "학생 상담",
+      method: pc.kind === "sms" ? "문자" : "전화"});
+  }
+  else if (act === "follow-snooze") {
+    const r = DB.records.find(x => x.id === id);
+    const base = r.followDate && r.followDate > todayISO(0) ? r.followDate : todayISO(0);
+    const d = new Date(base + "T00:00:00"); d.setDate(d.getDate() + 7);
+    r.followDate = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    await saveAndRender("후속 확인을 " + fmtDate(r.followDate) + "로 미뤘습니다.");
+  }
+  else if (act === "ib-follow") {
+    const r = DB.records.find(x => x.id === id);
+    r.followDate = el.dataset.days ? todayISO(Number(el.dataset.days)) : "";
+    if (!r.followDate) r.followDone = false;
+    await Store.save(); render();
+  }
+  else if (act === "ib-star") {
+    const r = DB.records.find(x => x.id === id);
+    r.star = !r.star;
+    if (r.star && !r.starArea) r.starArea = STAR_AREAS[0];
+    await Store.save(); render();
+  }
+  else if (act === "ib-done") {
+    const r = DB.records.find(x => x.id === id);
+    const typeEl = document.querySelector('input[name="ib-type-' + id + '"]:checked');
+    if (typeEl) r.type = typeEl.value;
+    r.tags = [...document.querySelectorAll('input[name="ib-tag-' + id + '"]:checked')].map(x => x.value);
+    r.inbox = false;
+    touchRecent(r.studentId);
+    const item = el.closest(".inbox-item");
+    await Store.save();
+    collapseThen(item, () => {
+      render();
+      toast(inboxRecords().length ? "분류했습니다. " + inboxRecords().length + "건 남았어요." : "전부 분류했습니다.");
+    });
+  }
   else if (act === "checklist-record") recordFormModal(null, id, null, {type: "학부모 상담·연락", method: "전화"});
   else if (act === "copy-star") copyStarred(id);
   else if (act === "print-student") window.print();
@@ -1522,6 +2817,8 @@ document.addEventListener("click", async e => {
   else if (act === "export-backup") {
     const blob = Store.readBlob();
     download("상담일지_백업_" + todayISO(0) + ".json", JSON.stringify(blob, null, 2), "application/json");
+    DB.meta.lastBackupAt = new Date().toISOString();
+    await Store.save(); render();
     toast("암호화 백업 파일을 내려받았습니다.");
   }
   else if (act === "change-password") changePasswordModal();
@@ -1530,11 +2827,50 @@ document.addEventListener("click", async e => {
     Store.clear(); lock("데이터를 지웠습니다. 처음부터 다시 시작합니다.");
   }
 });
+document.addEventListener("click", e => {
+  const c = e.target.closest && e.target.closest("[data-contact]");
+  if (!c || !DB) return;
+  pendingContact = {studentId: c.dataset.student, who: c.dataset.who,
+    kind: c.dataset.contact, at: Date.now(), returned: false};
+  setTimeout(() => { if (pendingContact && !pendingContact.returned) render(); }, 600);
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && pendingContact && DB &&
+      Date.now() - pendingContact.at > 4000 && !pendingContact.returned) {
+    pendingContact.returned = true;
+    render();
+    const st = studentById(pendingContact.studentId);
+    if (st) toast(st.num + "번 " + st.name + " " + pendingContact.who + " 연락, 기록해 둘까요?",
+      {actionLabel: "기록하기", duration: 7000, onAction: () => {
+        const pc = pendingContact; pendingContact = null;
+        recordFormModal(null, pc.studentId, null, {
+          type: pc.who === "학부모" ? "학부모 상담·연락" : "학생 상담",
+          method: pc.kind === "sms" ? "문자" : "전화"});
+      }});
+  }
+});
 document.addEventListener("keydown", e => {
   if (!DB) return;
-  if (e.key === "Escape" && $("#modal-root").innerHTML) closeModal();
-  else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-    e.preventDefault(); quickMemoModal();
+  if (e.key === "Escape" && $("#modal-root").innerHTML) { closeModal(); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault(); quickMemoModal(); return;
+  }
+  const t = e.target;
+  const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
+    t.tagName === "SELECT" || t.isContentEditable);
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ($("#modal-root").innerHTML) return;
+  const k = e.key.toLowerCase();
+  if (k === "?") { e.preventDefault(); shortcutsModal(); }
+  else if (k === "n") { e.preventDefault(); recordFormModal(null, currentView === "student" ? currentStudentId : null); }
+  else if (k === "m") { e.preventDefault(); quickMemoModal(); }
+  else if (k === "/") {
+    e.preventDefault(); currentView = "search"; render();
+    const inp = $("#record-search"); if (inp) inp.focus();
+  }
+  else if (/^[1-7]$/.test(k)) {
+    const view = NAV[Number(k) - 1][0];
+    currentView = view; render(); window.scrollTo(0, 0);
   }
 });
 renderLock();
