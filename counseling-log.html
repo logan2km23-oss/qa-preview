@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>담임 상담일지 (시제품)</title>
+<title>담임 상담일지 (시제품 v6)</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="상담일지">
-<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='white'/%3E%3Crect x='10' y='40' width='44' height='5' fill='%23111'/%3E%3Ccircle cx='50' cy='42.5' r='7' fill='%23e8322a'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -612,6 +611,210 @@ table.map-table tr.dup td{background:var(--accent-soft)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
 }
+
+/* ============================================================
+   v6 — 디자인 레퍼런스 팩 적용 레이어
+   모티프는 그대로 '기록선': 선이 그어지고 빨간 점이 주인공.
+   패턴 출처:
+   - radix-themes tokens: space/radius 스케일, 링+근거리+원거리 다층 그림자
+   - shadcn-ui input: 채움 배경 + focus-visible 링(3px) 상태 규율
+   - motion-primitives animated-background/segmented: 선택 배경이 미끄러지는 전환, spring
+   - magicui blur-fade: blur(6px)+6px 상승 입장 / border-beam: 모서리를 훑는 빛
+   ============================================================ */
+:root{
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:40px; --space-8:48px; --space-9:64px;
+  --radius-1:3px; --radius-2:4px; --radius-3:6px; --radius-4:8px;
+  --radius-5:12px; --radius-6:16px; --radius-full:999px;
+  --shadow-2:0 0 0 1px rgba(0,0,0,.05),0 1px 1px rgba(0,0,0,.04),0 2px 4px -1px rgba(0,0,0,.07);
+  --shadow-3:0 0 0 1px rgba(0,0,0,.05),0 2px 3px -2px rgba(0,0,0,.08),0 4px 16px -6px rgba(0,0,0,.14);
+  --shadow-5:0 0 0 1px rgba(0,0,0,.06),0 12px 32px -12px rgba(0,0,0,.22),0 24px 64px -24px rgba(0,0,0,.18);
+  --shadow-inset:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 1.5px 2px rgba(0,0,0,.04);
+  --spring:cubic-bezier(.34,1.4,.44,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --dot-grid:rgba(0,0,0,.055);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --shadow-2:0 0 0 1px rgba(255,255,255,.07),0 1px 1px rgba(0,0,0,.4),0 2px 4px -1px rgba(0,0,0,.5);
+    --shadow-3:0 0 0 1px rgba(255,255,255,.07),0 2px 3px -2px rgba(0,0,0,.5),0 4px 16px -6px rgba(0,0,0,.6);
+    --shadow-5:0 0 0 1px rgba(255,255,255,.09),0 12px 32px -12px rgba(0,0,0,.7),0 24px 64px -24px rgba(0,0,0,.8);
+    --shadow-inset:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1.5px 2px rgba(0,0,0,.5);
+    --dot-grid:rgba(255,255,255,.06);
+  }
+}
+
+/* 배경: 옅은 도트 그리드 + 상단 글로우 (magicui dot-pattern 번역, 흑백 유지) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle,var(--dot-grid) 1px,transparent 1.2px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 340px);
+  mask-image:linear-gradient(to bottom,#000 0,transparent 340px)}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:rgba(128,128,128,.6)}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--accent)}
+
+/* 입장: blur-fade (blur 6px + 6px 상승, 40ms 단위 스태거) */
+@keyframes viewIn{from{opacity:0;transform:translateY(6px);filter:blur(6px)}}
+@keyframes titleIn{from{opacity:0;transform:translateY(8px);filter:blur(6px)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px);filter:blur(3px)}}
+.wrap{animation:viewIn .42s var(--ease-out)}
+.page-head h1{animation:titleIn .5s var(--ease-out) both;letter-spacing:-.048em}
+.page-head .sub{animation:titleIn .5s .06s var(--ease-out) both}
+.page-head h1::after{animation:lineDraw .65s .16s var(--spring) both;position:relative}
+.student-row,.rec,.focus-row,.set-row,.roster-row,.inbox-item{animation:rowIn .42s var(--ease-out) both}
+.student-row:nth-child(2),.rec:nth-child(2),.focus-row:nth-child(2),.set-row:nth-child(2){animation-delay:.04s}
+.student-row:nth-child(3),.rec:nth-child(3),.focus-row:nth-child(3),.set-row:nth-child(3){animation-delay:.08s}
+.student-row:nth-child(4),.rec:nth-child(4),.focus-row:nth-child(4),.set-row:nth-child(4){animation-delay:.12s}
+.student-row:nth-child(5),.rec:nth-child(5),.focus-row:nth-child(5),.set-row:nth-child(5){animation-delay:.16s}
+.student-row:nth-child(6),.rec:nth-child(6),.focus-row:nth-child(6),.set-row:nth-child(6){animation-delay:.2s}
+.student-row:nth-child(n+7),.rec:nth-child(n+7),.focus-row:nth-child(n+7),.set-row:nth-child(n+7){animation-delay:.24s}
+
+/* 상단 바: 글래스 블러 + 브랜드 점 호흡 */
+.appbar{background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.brand .badge{border:1px solid var(--line);border-radius:var(--radius-full);padding:1px 8px}
+.brand-dot{transition:transform .35s var(--spring)}
+.brand:hover .brand-dot{transform:scale(1.55)}
+nav.mainnav button{transition:color .18s,transform .18s var(--spring)}
+nav.mainnav button:active{transform:scale(.96)}
+.nav-ink{transition:left .42s var(--spring),width .42s var(--spring),opacity .2s}
+nav.bottom{background:color-mix(in srgb,var(--bg) 86%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+nav.bottom button{transition:color .18s,transform .18s var(--spring)}
+nav.bottom button:active{transform:scale(.94)}
+
+/* 입력: shadcn 상태 규율 — 채움 배경, 포커스 링, 무효 상태 */
+input[type=text],input[type=tel],input[type=number],input[type=date],input[type=password],
+input[type=search],select,textarea{
+  background:var(--fill);border-color:transparent;box-shadow:var(--shadow-inset);
+  transition:border-color .18s,box-shadow .18s,background-color .18s}
+input[type=text]:hover,input[type=tel]:hover,input[type=number]:hover,input[type=date]:hover,
+input[type=password]:hover,input[type=search]:hover,select:hover,textarea:hover{background:var(--fill-2)}
+input:focus,select:focus,textarea:focus{background:var(--bg);border-color:var(--ink);
+  box-shadow:0 0 0 3px var(--accent-soft)}
+input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{
+  border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
+textarea{border-radius:var(--radius-6)}
+label.flabel{font-size:.8rem;letter-spacing:.01em;color:var(--muted)}
+
+/* 버튼: 스프링 눌림 + 다층 그림자 리프트 */
+.btn{transition:background .18s,color .18s,border-color .18s,transform .22s var(--spring),box-shadow .22s}
+.btn:hover{box-shadow:var(--shadow-3);transform:translateY(-1px)}
+.btn:active{transform:scale(.965);box-shadow:none}
+.btn.primary{box-shadow:var(--shadow-2)}
+.btn.primary:hover{opacity:1;box-shadow:var(--shadow-3)}
+.btn.quiet:hover{box-shadow:none;transform:none}
+.btn:disabled{box-shadow:none;transform:none}
+.fab{box-shadow:var(--shadow-5);transition:transform .25s var(--spring),box-shadow .25s,opacity .2s}
+.fab:hover{opacity:1;transform:translateY(-2px);box-shadow:var(--shadow-5)}
+.fab:active{transform:scale(.95)}
+.fab::before{animation:dotPulse .5s var(--spring)}
+
+/* 칩/세그먼트: 선택 배경이 차오르는 전환 (animated-background 번역) */
+.chips label,.sort-chips button,.quick-chips button,.snippet-chips button,.name-chip{
+  background-image:linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;background-size:0% 100%;background-position:left center;
+  transition:background-size .32s var(--spring),color .18s,border-color .18s,transform .2s var(--spring)}
+.chips label:active,.sort-chips button:active,.quick-chips button:active,.name-chip:active{transform:scale(.96)}
+.chips label:has(input:checked),.sort-chips button.on,.quick-chips button.on{
+  background-size:100% 100%}
+.seg{box-shadow:var(--shadow-inset);background:var(--fill)}
+.seg label{background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;
+  background-size:0% 100%;background-position:left center;
+  transition:background-size .34s var(--spring),color .18s,transform .2s var(--spring)}
+.seg label:has(input:checked){background-size:100% 100%}
+.seg label:active{transform:scale(.97)}
+.tag{transition:border-color .18s,color .18s,transform .2s var(--spring)}
+.tag:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+
+/* 목록 행: 배경이 왼쪽에서 그어지듯 차오르고 빨간 점이 따라온다 */
+.student-row,.focus-row,.set-row,.roster-row{
+  background-image:linear-gradient(var(--fill),var(--fill));
+  background-repeat:no-repeat;background-size:0% 100%;background-position:left center;
+  transition:background-size .38s var(--ease-out),padding-left .26s var(--spring)}
+.student-row:hover,.focus-row:hover,.set-row:hover,.roster-row:hover{background-size:100% 100%}
+.avatar{box-shadow:var(--shadow-2);transition:transform .3s var(--spring)}
+.student-row:hover .avatar{transform:scale(1.07) rotate(-3deg)}
+.check-circle{transition:all .25s var(--spring)}
+.check-circle.done{box-shadow:0 0 0 3px var(--accent-soft)}
+.pick-list{box-shadow:var(--shadow-inset);background:var(--fill)}
+.pick-list button{transition:background .15s,padding-left .24s var(--spring),transform .2s var(--spring)}
+.pick-list button:active{transform:scale(.985)}
+
+/* 기록 타임라인: 선은 스프링으로 그어지고 점이 튀어오른다 */
+.rec::before{animation:tlDraw .8s var(--spring) both}
+.rec::after{animation:dotIn .45s .18s var(--spring) both;transition:box-shadow .2s}
+.rec:hover::after{box-shadow:0 0 0 4px var(--accent-soft)}
+.rec.starred::after{box-shadow:0 0 0 4px var(--accent-soft)}
+.rec .action{border-left:none;position:relative;padding-left:18px}
+.rec .action::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:2px;
+  background:var(--ink);transform-origin:top;animation:tlDraw .55s var(--spring) both}
+.star-btn{transition:color .18s,transform .3s var(--spring)}
+.star-btn:active{transform:scale(1.35) rotate(12deg)}
+
+/* 통계/막대: 숫자는 tabular, 막대 끝 빨간 점이 주인공 */
+.stat .num{letter-spacing:-.05em}
+.bar-row{transition:background .15s}
+.bar-row:hover{background:var(--fill)}
+.bar-row .bar-fill{animation:lineDraw .8s var(--spring) both}
+.progress{border-radius:var(--radius-full)}
+.progress>div{position:relative;border-radius:var(--radius-full);
+  transition:width .65s var(--spring)}
+.progress>div::after{content:"";position:absolute;right:-3px;top:50%;width:8px;height:8px;
+  border-radius:50%;background:var(--accent);transform:translateY(-50%)}
+
+/* 모달 시트: 다층 그림자 + 스프링 등장, 백드롭 블러 */
+.modal-back{background:rgba(0,0,0,.38);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal{box-shadow:var(--shadow-5);animation:sheetUp .48s var(--spring)}
+@media(min-width:820px){.modal{animation:popIn .42s var(--spring)}}
+@keyframes sheetUp{from{transform:translateY(64px) scale(.99);opacity:.3}}
+@keyframes popIn{from{transform:translateY(16px) scale(.97);opacity:0;filter:blur(4px)}}
+.modal h2{letter-spacing:-.04em}
+
+/* 잠금 화면: 선 그리기 스프링, 입력 밑줄이 빨갛게 차오른다 */
+.lock-title{animation:titleIn .55s var(--ease-out) both}
+.lock-line::before{animation:lineDraw .9s .22s var(--spring) both}
+.lock-line .run-dot{animation:dotRun .9s .22s var(--spring) both}
+.pw-row{position:relative}
+.pw-row::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .42s var(--spring)}
+.pw-row:focus-within{border-bottom-color:var(--ink)}
+.pw-row:focus-within::after{transform:scaleX(1)}
+.pw-go{transition:gap .26s var(--spring),color .2s,transform .2s var(--spring)}
+.pw-go:active{transform:scale(.96)}
+
+/* 토스트/배너/빈 상태 */
+.toast{box-shadow:var(--shadow-5);transition:opacity .26s,transform .38s var(--spring)}
+.toast.show::before{animation:dotPulse .55s var(--spring)}
+.draft-banner,.contact-banner{border-radius:0 var(--radius-5) var(--radius-5) 0;background:var(--fill)}
+.empty .e-ic{position:relative;box-shadow:var(--shadow-inset);background:var(--fill)}
+.empty .e-ic::after{content:"";position:absolute;right:6px;bottom:6px;width:7px;height:7px;
+  border-radius:50%;background:var(--accent)}
+
+/* 파일 가져오기: 표 밀도/호버, 드롭존 빔 */
+.map-table-wrap{border-radius:0 0 var(--radius-5) var(--radius-5)}
+table.map-table th{letter-spacing:.01em}
+table.map-table tbody tr{transition:background .14s}
+table.map-table tbody tr:hover td{background:var(--fill)}
+table.map-table tr.dup:hover td{background:var(--accent-soft)}
+.drop-zone{position:relative;overflow:hidden;background:var(--fill)}
+.drop-zone::before{content:"";position:absolute;top:0;left:-40%;width:40%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0}
+.drop-zone:hover::before,.drop-zone.over::before{opacity:1;animation:beamSweep 1.1s var(--ease-out)}
+@keyframes beamSweep{from{left:-40%}to{left:100%}}
+.drop-zone.over{box-shadow:0 0 0 3px var(--accent-soft)}
+.kbd{box-shadow:0 1px 0 var(--line);border-radius:var(--radius-2)}
+
+@media print{
+  body::before{display:none!important}
+  .btn,.fab,.toast,.modal{box-shadow:none!important}
+}
 </style>
 </head>
 <body>
@@ -1012,7 +1215,7 @@ function render() {
     "</button>").join("");
   $("#root").innerHTML =
     '<header class="appbar"><div class="appbar-in">' +
-      '<div class="brand">상담일지' + BRAND_MARK + '<span class="badge gray">시제품</span></div>' +
+      '<div class="brand">상담일지' + BRAND_MARK + '<span class="badge gray">시제품 v6</span></div>' +
       '<nav class="mainnav">' + navBtns + '<span class="nav-ink" aria-hidden="true"></span></nav>' +
       '<span class="spacer"></span>' +
       '<button class="lock-btn" data-act="lock">' + ICONS.lock + "잠그기</button>" +
@@ -2087,11 +2290,11 @@ const isPhoneCell = v => /^01[016789][-\s]?\d{3,4}[-\s]?\d{4}$/.test(String(v ||
 function guessMapping(matrix) {
   const head = (matrix[0] || []).map(c => String(c || "").replace(/\s/g, ""));
   const rules = [
-    ["parentPhone", /학부모|보호자|부모|parent/i],
     ["parentRel", /관계/],
+    ["parentPhone", /(학부모|보호자|부모).*(전화|연락|휴대|핸드폰)|parent.*phone/i],
     ["sid", /학번|studentid|^id$/i],
     ["num", /^(번호|순번|연번|No\.?)$/i],
-    ["name", /이름|성명|학생명|^name$/i],
+    ["name", /^(?!학부모|보호자|부모).*(이름|성명|학생명)|^name$/i],
     ["phone", /학생.*(전화|휴대|연락)|휴대폰|전화번호|연락처|핸드폰|phone/i],
     ["contactMemo", /메모|비고|선호|특이/]
   ];
