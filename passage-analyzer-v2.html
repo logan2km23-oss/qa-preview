@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지문 분석 레이어 · 중2 지학사 영어</title>
+<style>
+:root{
+  /* 색 — v1 아이덴티티 유지 */
+  --cream:#faf5ea; --paper:#fffdf6; --navy:#1c2a4a; --navy-soft:#3c4a6b;
+  --orange:#c2511d; --orange-deep:#a63f12; --orange-soft:#f7e3d3;
+  --mint:#dcebe0; --mint-deep:#2e6b4f; --bluegray:#dbe4ef; --bluegray-deep:#33506e;
+  --yellow:#ffe98a; --line:#e7dcc6; --muted:#7a7f8f;
+  /* 토큰 스케일 (radix-themes radius/space/shadow 토큰 방식) */
+  --radius-2:6px; --radius-3:9px; --radius-4:12px; --radius-5:16px; --radius-6:20px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
+  --shadow-2:0 0 0 1px rgba(28,42,74,.05),0 1px 1px rgba(28,42,74,.05),0 2px 4px -1px rgba(28,42,74,.06);
+  --shadow-3:0 0 0 1px rgba(28,42,74,.05),0 3px 12px -4px rgba(28,42,74,.12),0 6px 20px -10px rgba(28,42,74,.14);
+  --shadow-4:0 0 0 1px rgba(28,42,74,.06),0 12px 36px -14px rgba(28,42,74,.22),0 4px 12px -6px rgba(28,42,74,.10);
+  /* 모션 커브 — spring bounce .2 (motion-primitives animated-background) 근사 */
+  --spring:cubic-bezier(.34,1.4,.44,1);
+  --ease-out:cubic-bezier(.22,.61,.21,1);
+  --radius:var(--radius-6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--navy);
+  /* 배경: 크림 위에 아주 옅은 도트 그리드 + 상단 워밍 글로우 (magicui dot-pattern 계열을 정적으로 번역) */
+  background:
+    radial-gradient(1100px 420px at 50% -160px,rgba(194,81,29,.10),transparent 65%),
+    radial-gradient(rgba(28,42,74,.055) 1px,transparent 1.4px),
+    var(--cream);
+  background-size:auto,22px 22px,auto;
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,sans-serif;
+  font-size:17px;line-height:1.58;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+select{font:inherit}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--cream),0 0 0 5px rgba(194,81,29,.55)}
+
+/* 입장 모션 — magicui blur-fade (offset 6px, blur 6px, easeOut, delay .04+stagger) */
+@keyframes blurFadeIn{
+  from{opacity:0;transform:translateY(6px);filter:blur(6px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.enter{animation:blurFadeIn .5s var(--ease-out) both;animation-delay:calc(.04s + var(--i,0)*.07s)}
+
+/* ── 헤더 ─────────────────────────────── */
+header{position:sticky;top:0;z-index:50;background:rgba(250,245,234,.86);
+  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+  border-bottom:1px solid rgba(28,42,74,.16);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -18px rgba(28,42,74,.35)}
+.head-inner{max-width:1440px;margin:0 auto;padding:16px 28px 10px;
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{width:44px;height:44px;flex:none;position:relative}
+.brand-mark i{position:absolute;left:0;width:40px;height:11px;border-radius:4px;
+  border:2px solid var(--navy);background:var(--paper);
+  transition:transform .45s var(--spring)}
+.brand-mark i:nth-child(1){top:0;background:var(--orange);border-color:var(--orange-deep)}
+.brand-mark i:nth-child(2){top:13px;left:3px;background:var(--yellow)}
+.brand-mark i:nth-child(3){top:26px;left:6px;background:var(--mint)}
+.brand:hover .brand-mark i:nth-child(1){transform:translateY(-3px) rotate(-2deg)}
+.brand:hover .brand-mark i:nth-child(3){transform:translateY(3px) rotate(1.5deg)}
+.brand h1{margin:0;font-size:27px;letter-spacing:-.03em;line-height:1.12;font-weight:850}
+.v2-badge{display:inline-block;vertical-align:6px;margin-left:8px;font-size:12px;font-weight:850;
+  letter-spacing:.06em;color:#fff;background:var(--orange);border-radius:999px;padding:2px 9px;
+  box-shadow:0 2px 0 var(--orange-deep),0 6px 14px -6px rgba(194,81,29,.7)}
+.brand p{margin:3px 0 0;font-size:14px;color:var(--muted);letter-spacing:-.01em}
+.lesson-nav{margin-left:auto;display:flex;align-items:center;gap:10px}
+.lesson-nav select{font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-.01em;
+  background:var(--paper);border:1.5px solid rgba(28,42,74,.55);border-radius:var(--radius-4);
+  padding:10px 14px;max-width:min(420px,62vw);box-shadow:var(--shadow-2);
+  transition:border-color .2s,box-shadow .2s}
+.lesson-nav select:hover{border-color:var(--navy);box-shadow:var(--shadow-3)}
+.nav-btn{width:44px;height:44px;border-radius:var(--radius-4);border:1.5px solid rgba(28,42,74,.55);
+  background:var(--paper);color:var(--navy);font-size:20px;font-weight:800;line-height:1;
+  box-shadow:0 3px 0 rgba(28,42,74,.55);transition:transform .18s var(--spring),box-shadow .18s,border-color .18s}
+.nav-btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--navy)}
+.nav-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 rgba(28,42,74,.55)}
+.nav-btn:disabled{opacity:.3;cursor:default;box-shadow:none}
+
+/* ── 토글 바 : 레이어 쌓기 ─────────────── */
+.toggle-bar{max-width:1440px;margin:0 auto;padding:2px 28px 14px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* motion-primitives animated-background: 배경이 미끄러져 들어오는 필 */
+.pill{position:relative;isolation:isolate;overflow:hidden;
+  border:1.5px solid rgba(28,42,74,.5);background:var(--paper);color:var(--navy-soft);
+  border-radius:999px;padding:7px 17px;font-size:15px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:var(--shadow-2);
+  transition:color .25s,border-color .25s,transform .3s var(--spring),box-shadow .25s}
+.pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(180deg,#d35f27,var(--orange) 55%,var(--orange-deep));
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .45s var(--spring)}
+.pill:hover{transform:translateY(-1px);border-color:var(--navy)}
+.pill:active{transform:translateY(0) scale(.97)}
+.pill.on{color:#fff;border-color:var(--orange-deep);
+  box-shadow:0 3px 0 var(--orange-deep),0 10px 20px -10px rgba(194,81,29,.75)}
+.pill.on::before{transform:scaleX(1)}
+.pill.all{border-style:dashed}
+.stack-meter{margin-left:auto;display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.stack-bars{display:flex;align-items:flex-end;gap:3px;height:22px}
+.stack-bars i{width:9px;border-radius:3px 3px 2px 2px;background:#e3d9c2;
+  transition:background .3s,height .45s var(--spring)}
+.stack-bars i.filled{background:linear-gradient(180deg,#d35f27,var(--orange-deep))}
+#stackCount{font-variant-numeric:tabular-nums;min-width:38px}
+
+/* ── 레이아웃 ─────────────────────────── */
+.layout{max-width:1440px;margin:0 auto;padding:28px 28px 72px;
+  display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:26px;align-items:start}
+.layout.no-side{grid-template-columns:minmax(0,1fr)}
+main{min-width:0;display:flex;flex-direction:column;gap:26px}
+aside{position:sticky;top:156px;display:flex;flex-direction:column;gap:20px;min-width:0}
+
+section.card{background:linear-gradient(180deg,#fffefa,var(--paper));
+  border:1px solid rgba(231,220,198,.9);border-radius:var(--radius);
+  box-shadow:var(--shadow-3);overflow:hidden;
+  transition:box-shadow .35s var(--ease-out),transform .35s var(--ease-out)}
+section.card:hover{box-shadow:var(--shadow-4)}
+.sec-head{display:flex;align-items:center;gap:12px;padding:15px 24px;
+  font-size:19px;font-weight:850;letter-spacing:-.02em}
+.sec-head .tag{font-size:12.5px;font-weight:850;padding:3px 10px;border-radius:999px;
+  background:var(--navy);color:#fff;letter-spacing:.05em;box-shadow:0 2px 0 rgba(28,42,74,.35)}
+.sec-head.mint{background:linear-gradient(90deg,var(--mint),#e7f2e9);color:var(--mint-deep)}
+.sec-head.bluegray{background:linear-gradient(90deg,var(--bluegray),#e8eef7);color:var(--bluegray-deep)}
+.sec-head.cream{background:linear-gradient(90deg,var(--orange-soft),#fbeee1);color:var(--orange-deep)}
+.sec-body{padding:20px 24px 24px}
+
+/* 개요 표 */
+table.overview{width:100%;border-collapse:collapse;font-size:16.5px}
+table.overview th{width:110px;text-align:left;vertical-align:top;
+  padding:10px 14px;color:var(--mint-deep);font-weight:850;white-space:nowrap;letter-spacing:.01em}
+table.overview td{padding:10px 14px;border-bottom:1px dashed var(--line)}
+table.overview tr{transition:background .2s}
+table.overview tr:hover{background:rgba(220,235,224,.35)}
+table.overview tr:last-child td{border-bottom:none}
+table.overview .en{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:0}
+
+/* 글의 구조 — 커넥터가 그어지는 흐름 카드 */
+.flow-cards{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.flow-card{flex:1 1 160px;background:linear-gradient(180deg,#fffefa,var(--cream));
+  border:1px solid var(--line);border-radius:var(--radius-5);padding:16px 18px;position:relative;
+  box-shadow:var(--shadow-2);
+  transition:transform .35s var(--spring),box-shadow .35s var(--ease-out),border-color .25s}
+.flow-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-3);border-color:#d9c9a4}
+.flow-card .step{display:inline-block;font-size:12px;font-weight:850;letter-spacing:.06em;
+  color:#fff;background:linear-gradient(180deg,#d35f27,var(--orange-deep));
+  border-radius:999px;padding:2px 10px;margin-bottom:8px;
+  box-shadow:0 2px 0 rgba(166,63,18,.55)}
+.flow-card h4{margin:0 0 6px;font-size:17px;letter-spacing:-.02em}
+.flow-card p{margin:0;font-size:15px;color:var(--navy-soft)}
+.flow-arrow{align-self:center;padding:0 8px;font-size:22px;font-weight:800;color:var(--orange);
+  animation:arrowNudge 2.6s var(--ease-out) infinite}
+@keyframes arrowNudge{0%,100%{transform:translateX(0);opacity:.65}50%{transform:translateX(3px);opacity:1}}
+
+/* 핵심 어휘 표 */
+table.vocab{width:100%;border-collapse:collapse;font-size:15.5px}
+table.vocab th{text-align:left;padding:9px 14px;background:var(--bluegray);
+  color:var(--bluegray-deep);font-size:13.5px;letter-spacing:.03em}
+table.vocab td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.vocab tbody tr{transition:background .2s}
+table.vocab tbody tr:hover{background:rgba(219,228,239,.4)}
+table.vocab tr:last-child td{border-bottom:none}
+table.vocab .word{font-family:Georgia,serif;font-weight:700;font-size:17px;white-space:nowrap}
+table.vocab .pos{color:var(--muted);font-size:13px;font-style:italic}
+table.vocab .def{color:var(--navy-soft)}
+.syn{color:var(--mint-deep);font-weight:700}
+.ant{color:var(--orange-deep);font-weight:700}
+
+/* ── 문장 카드와 레이어 ───────────────── */
+.passage-note{font-size:14px;color:var(--muted);margin:0 0 16px}
+.passage-note b{color:var(--orange-deep)}
+.sentence{background:linear-gradient(180deg,#fffefa,var(--paper));
+  border:1px solid rgba(231,220,198,.9);border-radius:var(--radius);
+  box-shadow:var(--shadow-3);padding:22px 26px 20px;position:relative;overflow:hidden;
+  transition:box-shadow .35s var(--ease-out),transform .35s var(--ease-out)}
+.sentence:hover{box-shadow:var(--shadow-4);transform:translateY(-2px)}
+/* magicui border-beam을 정적 호버 빔으로 번역: 상단 모서리를 빛이 훑음 */
+.sentence::before{content:"";position:absolute;top:0;left:0;height:3px;width:38%;
+  border-radius:0 0 4px 4px;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--orange),var(--yellow),transparent);
+  transform:translateX(-110%)}
+.sentence:hover::before{opacity:1;transition:transform 1.1s var(--ease-out),opacity .3s;
+  transform:translateX(290%)}
+.sentence + .sentence{margin-top:20px}
+.s-head{display:flex;gap:16px;align-items:flex-start}
+.s-num{flex:none;width:38px;height:38px;border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 32% 28%,#41537c,var(--navy) 68%);
+  display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:850;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 3px 0 rgba(28,42,74,.35),0 8px 16px -8px rgba(28,42,74,.55),
+    inset 0 1px 0 rgba(255,255,255,.35);margin-top:14px;
+  transition:transform .35s var(--spring)}
+.sentence:hover .s-num{transform:scale(1.08) rotate(-4deg)}
+.s-text{flex:1;min-width:0;font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(21px,1.55vw,27px);line-height:1.52;color:var(--navy);letter-spacing:.002em}
+.chunk{display:inline-flex;flex-direction:column;vertical-align:top;
+  margin-right:.28em;transition:margin .4s var(--spring)}
+.chunk .role{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;
+  font-size:11.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--orange);text-align:center;height:0;opacity:0;overflow:hidden;
+  transform:translateY(4px);
+  transition:height .35s var(--spring),opacity .3s,transform .35s var(--spring)}
+body.show-roles .chunk .role{height:20px;opacity:1;transform:translateY(0)}
+.chunk .txt{border-radius:4px;padding:0 2px;transition:box-shadow .3s}
+.chunk.marker .txt{font-weight:800}
+body.chunked .chunk{margin-right:1.05em;position:relative}
+body.chunked .chunk:not(:last-child)::after{content:"";position:absolute;right:-.55em;top:34%;
+  width:2px;height:52%;border-radius:2px;background:repeating-linear-gradient(
+  to bottom,var(--orange) 0 4px,transparent 4px 8px);opacity:.55}
+/* magicui highlighter: 형광펜이 왼쪽에서 그어짐 */
+body.highlight .chunk.hl .txt{
+  background-image:linear-gradient(to top,var(--yellow) 0 46%,transparent 46%);
+  background-repeat:no-repeat;background-size:0% 100%;
+  animation:highlightDraw .65s var(--ease-out) forwards;
+  box-shadow:inset 0 -3px 0 var(--orange)}
+@keyframes highlightDraw{from{background-size:0% 100%}to{background-size:100% 100%}}
+
+/* 쌓이는 레이어 — 스태거 + 깊이 그림자 */
+.layers{margin:6px 0 0 54px;display:flex;flex-direction:column}
+.layer{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-10px) scale(.995);
+  transition:grid-template-rows .45s var(--spring),opacity .32s ease,transform .45s var(--spring)}
+.layer.open{grid-template-rows:1fr;opacity:1;transform:translateY(0) scale(1)}
+.layer:nth-child(1).open{transition-delay:0s}
+.layer:nth-child(2).open{transition-delay:.06s}
+.layer:nth-child(3).open{transition-delay:.12s}
+.layer:nth-child(4).open{transition-delay:.18s}
+.layer-inner{overflow:hidden;min-height:0}
+.layer-card{display:flex;gap:14px;align-items:flex-start;margin-top:10px;
+  border-radius:var(--radius-4);padding:13px 18px;font-size:16.5px;
+  border:1px solid rgba(231,220,198,.8);border-left:6px solid var(--line);
+  background:linear-gradient(180deg,#fffefa,var(--cream));
+  box-shadow:var(--shadow-2)}
+.layer:nth-child(2) .layer-card{margin-left:10px}
+.layer:nth-child(3) .layer-card{margin-left:20px}
+.layer:nth-child(4) .layer-card{margin-left:30px}
+.layer-card .lab{flex:none;font-size:13px;font-weight:850;letter-spacing:.04em;
+  padding:3px 11px;border-radius:999px;color:#fff;margin-top:2px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px -2px rgba(28,42,74,.4)}
+.layer.flow .layer-card{border-left-color:var(--mint-deep)}
+.layer.flow .lab{background:linear-gradient(180deg,#3a8262,var(--mint-deep))}
+.layer.solve .layer-card{border-left-color:var(--bluegray-deep)}
+.layer.solve .lab{background:linear-gradient(180deg,#42648a,var(--bluegray-deep))}
+.layer.literal .layer-card{border-left-color:var(--orange)}
+.layer.literal .lab{background:linear-gradient(180deg,#d35f27,var(--orange-deep))}
+.layer.trans .layer-card{border-left-color:var(--navy)}
+.layer.trans .lab{background:linear-gradient(180deg,#41537c,var(--navy))}
+.layer-card p{margin:0}
+.layer.literal p{font-weight:600}
+.layer.trans p{font-weight:700;font-size:17.5px;letter-spacing:-.015em}
+
+/* 쉬운 말 */
+.easy-box{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-10px);
+  transition:grid-template-rows .45s var(--spring),opacity .32s ease,transform .45s var(--spring)}
+.easy-box.open{grid-template-rows:1fr;opacity:1;transform:translateY(0)}
+.easy-inner{overflow:hidden;min-height:0}
+.easy-card{background:linear-gradient(135deg,#e3f0e6,var(--mint));
+  border:2px dashed var(--mint-deep);border-radius:var(--radius);
+  padding:20px 26px;font-size:19px;font-weight:700;color:#1e4634;line-height:1.68;
+  letter-spacing:-.015em;box-shadow:var(--shadow-3)}
+.easy-card .lab{display:inline-block;background:var(--mint-deep);color:#fff;font-size:13px;
+  font-weight:850;border-radius:999px;padding:3px 12px;margin-right:10px;vertical-align:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* 사이드바 */
+.side-card{background:linear-gradient(180deg,#fffefa,var(--paper));
+  border:1px solid rgba(231,220,198,.9);border-radius:var(--radius);
+  box-shadow:var(--shadow-3);overflow:hidden;
+  transition:box-shadow .35s var(--ease-out)}
+.side-card:hover{box-shadow:var(--shadow-4)}
+.side-card .sec-head{font-size:17px;padding:12px 20px}
+.side-body{padding:16px 20px 18px}
+.side-vocab{list-style:none;margin:0;padding:0}
+.side-vocab li{display:flex;gap:10px;padding:7px 6px;margin:0 -6px;border-radius:var(--radius-3);
+  border-bottom:1px dashed var(--line);font-size:15.5px;align-items:baseline;
+  transition:background .2s,transform .25s var(--spring)}
+.side-vocab li:hover{background:rgba(219,228,239,.45);transform:translateX(3px)}
+.side-vocab li:last-child{border-bottom:none}
+.side-vocab .w{font-family:Georgia,serif;font-weight:700;min-width:104px}
+.side-vocab .m{color:var(--navy-soft)}
+.grammar-item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.grammar-item:first-child{padding-top:2px}
+.grammar-item:last-child{border-bottom:none;padding-bottom:2px}
+.grammar-item .form{display:inline-block;color:var(--orange-deep);
+  background:linear-gradient(180deg,#fbeee1,var(--orange-soft));
+  border:1px solid rgba(194,81,29,.28);
+  font-weight:850;font-size:15px;border-radius:var(--radius-3);padding:4px 12px;margin-bottom:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px -3px rgba(194,81,29,.5)}
+.grammar-item p{margin:0 0 8px;font-size:15.5px;color:var(--navy-soft)}
+.grammar-item .ex{font-family:Georgia,serif;font-size:16px;background:var(--cream);
+  border-left:4px solid var(--orange);border-radius:0 var(--radius-3) var(--radius-3) 0;padding:9px 14px}
+.hidden{display:none !important}
+
+footer{max-width:1440px;margin:0 auto;padding:0 28px 44px;color:var(--muted);font-size:14px}
+
+@media (max-width:1080px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside{position:static}
+  .layers{margin-left:0}
+  .layer:nth-child(2) .layer-card,.layer:nth-child(3) .layer-card,
+  .layer:nth-child(4) .layer-card{margin-left:0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .head-inner,.toggle-bar{padding-left:16px;padding-right:16px}
+  .layout{padding:18px 14px 50px}
+  .brand h1{font-size:21px}
+  .brand p{display:none}
+  .sec-body{padding:16px}
+  .sentence{padding:18px 16px 16px}
+  .s-num{width:32px;height:32px;font-size:16px;margin-top:10px}
+  .s-head{gap:10px}
+  table.overview th{width:76px;padding:8px}
+  table.overview td{padding:8px}
+  table.vocab th:nth-child(3),table.vocab td:nth-child(3){display:none}
+  .flow-arrow{transform:rotate(90deg);padding:4px 0;margin:0 auto;animation:none}
+  .flow-cards{flex-direction:column}
+  .stack-meter{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+  body.highlight .chunk.hl .txt{background-size:100% 100%}
+}
+@media print{
+  header .toggle-bar,.lesson-nav,footer{display:none}
+  header{position:static}
+  body{background:#fff}
+  .enter{animation:none}
+  .layout{grid-template-columns:minmax(0,1fr) 300px;padding:10px}
+  aside{position:static}
+  .layer,.easy-box{grid-template-rows:1fr !important;opacity:1 !important;transform:none !important}
+  .chunk .role{height:20px !important;opacity:1 !important;transform:none !important}
+  .chunk{margin-right:1em}
+  .chunk.hl .txt{background-image:linear-gradient(to top,var(--yellow) 0 46%,transparent 46%);
+    background-size:100% 100%;box-shadow:inset 0 -3px 0 var(--orange)}
+  .hidden{display:block !important}
+  section.card,.sentence,.side-card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <h1>지문 분석 레이어<span class="v2-badge">v2</span></h1>
+        <p>중2 지학사 영어 · 2022 개정 교육과정 · 단원 주제 연습 지문</p>
+      </div>
+    </div>
+    <div class="lesson-nav">
+      <button class="nav-btn" id="prevBtn" aria-label="이전 단원">‹</button>
+      <select id="lessonSelect" aria-label="단원 선택"></select>
+      <button class="nav-btn" id="nextBtn" aria-label="다음 단원">›</button>
+    </div>
+  </div>
+  <div class="toggle-bar" id="toggleBar" role="group" aria-label="분석 레이어 토글"></div>
+</header>
+
+<div class="layout" id="layout">
+  <main id="main"></main>
+  <aside id="sidebar"></aside>
+</div>
+
+<footer>연습 지문은 단원 주제와 핵심 문법을 담아 새로 쓴 글입니다. 교과서 본문이 아니에요.</footer>
+
+<script>
+"use strict";
+/* 청크 표기: [텍스트, 성분, 하이라이트(1), 담화표지(1)] */
+const LESSONS = [
+{
+ id:"L1", title:"My Favorite Things",
+ overview:{제목:"Small Things, Bright Days",주제:"내가 좋아하는 작은 물건들",
+  요지:"작은 물건들이 하루를 밝고 힘차게 만든다.",
+  요약:"필자는 생각을 적는 공책, 책상 위 작은 식물처럼 좋아하는 작은 물건들이 아침과 책상을 밝게 만들고 새 하루를 시작할 힘을 준다고 말한다."},
+ structure:[["도입","좋아하는 물건 소개","생각을 적는 작은 공책을 소개한다."],
+  ["전개 1","아침을 밝게","한 줄 쓰기가 아침을 밝게 만든다."],
+  ["전개 2","책상을 신선하게","작은 식물이 책상을 신선하고 차분하게 만든다."],
+  ["마무리","힘을 주는 것들","작은 것들이 새 하루를 시작할 힘을 준다."]],
+ vocab:[["favorite","형","가장 좋아하는","liked more than others","best-loved","least favorite"],
+  ["notebook","명","공책","a book with blank pages for writing","pad","—"],
+  ["bright","형","밝은","full of light; cheerful","cheerful","dark"],
+  ["tiny","형","아주 작은","very small","small","huge"],
+  ["fresh","형","신선한","clean and new","clean","stale"],
+  ["energy","명","힘, 에너지","the power to do things","power","tiredness"]],
+ grammar:[["make + 목적어 + 형용사","'~을 …하게 만들다'. 목적어 뒤 형용사가 목적어의 상태를 설명한다.","Writing one happy line makes my morning bright."],
+  ["to부정사의 형용사적 용법","명사 뒤에서 to부정사가 앞 명사를 꾸며 '~할, ~하는'으로 해석한다.","a small notebook to write my ideas in"]],
+ easy:"내가 좋아하는 작은 공책이랑 식물이 있어. 아침에 한 줄 쓰면 기분이 밝아지고, 초록 잎을 보면 책상이 시원해져. 이런 작은 것들이 하루를 시작할 힘을 줘.",
+ sentences:[
+  {chunks:[["My favorite thing","S"],["is","V"],["a small notebook","C"],["to write my ideas in","수식",1]],
+   flow:"도입 — 좋아하는 물건을 소개하며 글의 주제를 연다.",
+   solve:"주어 My favorite thing + be동사 is + 보어. 뒤의 to write my ideas in은 notebook을 꾸미는 to부정사(형용사적 용법)로 '~을 적을 공책'.",
+   literal:"내가 가장 좋아하는 것은 / 이다 / 작은 공책 / 내 생각을 적을",
+   trans:"내가 가장 좋아하는 것은 내 생각을 적을 작은 공책이다."},
+  {chunks:[["Writing one happy line","S"],["makes","V",1],["my morning","O",1],["bright","C",1]],
+   flow:"전개 — 공책에 쓰는 행동이 주는 효과를 말한다.",
+   solve:"동명사구 Writing one happy line이 주어. makes + 목적어 my morning + 형용사 bright = '아침을 밝게 만들다'.",
+   literal:"행복한 한 줄을 쓰는 것은 / 만든다 / 내 아침을 / 밝게",
+   trans:"행복한 한 줄을 쓰면 내 아침이 밝아진다."},
+  {chunks:[["I","S"],["also keep","V"],["a tiny plant","O"],["to look at","수식",1],["when I study","수식"]],
+   flow:"전개 — 두 번째로 좋아하는 물건인 식물을 소개한다.",
+   solve:"to look at이 plant를 꾸며 '바라볼 식물'. when I study는 시간의 부사절.",
+   literal:"나는 / 또한 둔다 / 아주 작은 식물을 / 바라볼 / 내가 공부할 때",
+   trans:"나는 공부할 때 바라볼 아주 작은 식물도 두고 있다."},
+  {chunks:[["Its green leaves","S"],["make","V",1],["my desk","O",1],["fresh and calm","C",1]],
+   flow:"전개 — 식물이 책상에 주는 느낌을 설명한다.",
+   solve:"make + 목적어 my desk + 형용사 fresh and calm. 주어 leaves가 복수라 동사는 make.",
+   literal:"그것의 초록 잎은 / 만든다 / 내 책상을 / 신선하고 차분하게",
+   trans:"그 초록 잎은 내 책상을 신선하고 차분하게 만든다."},
+  {chunks:[["These small things","S"],["give","V"],["me","O"],["energy","O"],["to start a new day","수식",1]],
+   flow:"마무리 — 작은 것들의 의미를 정리하며 글을 닫는다.",
+   solve:"give + 간접목적어 me + 직접목적어 energy. to start a new day는 energy를 꾸미는 to부정사.",
+   literal:"이 작은 것들은 / 준다 / 나에게 / 힘을 / 새 하루를 시작할",
+   trans:"이 작은 것들은 나에게 새 하루를 시작할 힘을 준다."}
+ ]
+},
+{
+ id:"L2", title:"Stay Safe",
+ overview:{제목:"Stay Safe Every Day",주제:"일상 속 안전 규칙",
+  요지:"안전 규칙을 지키면 사고 없이 하루를 즐길 수 있다.",
+  요약:"안전 규칙은 우리를 지켜 주는 표지판과 같다. 자전거를 탈 때는 헬멧을 쓰고, 길이 젖었을 때는 속도를 줄이는 것처럼 규칙을 지키는 사람이 사고 없이 하루를 즐긴다."},
+ structure:[["도입","안전 규칙이란","우리를 지켜 주는 표지판이라고 정의한다."],
+  ["전개 1","헬멧 쓰기","자전거를 탈 때 헬멧이 머리를 보호한다."],
+  ["전개 2","젖은 길 조심","길이 젖으면 속도를 줄이고 차를 살핀다."],
+  ["마무리","규칙을 지키는 사람","사고 없이 하루를 즐길 수 있다."]],
+ vocab:[["safety","명","안전","being safe from danger","security","danger"],
+  ["helmet","명","헬멧","a hard hat that protects your head","hard hat","—"],
+  ["protect","동","보호하다","to keep someone safe","guard","harm"],
+  ["wet","형","젖은","covered with water","damp","dry"],
+  ["accident","명","사고","a bad event that happens by chance","crash","—"],
+  ["rule","명","규칙","something you must follow","law","—"]],
+ grammar:[["접속사 if (조건)","'만약 ~하면'. if절은 조건, 주절은 그때 할 일·결과를 말한다.","If you ride a bike, wear a helmet on your head."],
+  ["주격 관계대명사 who / that","앞 명사(선행사)를 꾸미는 절을 이끌며, 절 안에서 주어 역할을 한다.","People who follow safety rules can enjoy their day."]],
+ easy:"안전 규칙은 우리를 지켜 주는 표지판 같아. 자전거 탈 땐 헬멧 쓰고, 길이 젖었으면 천천히 가. 규칙을 지키면 사고 없이 하루를 즐길 수 있어.",
+ sentences:[
+  {chunks:[["Safety rules","S"],["are","V"],["signs","C"],["that keep us safe every day","수식",1]],
+   flow:"도입 — 안전 규칙을 표지판에 비유해 주제를 연다.",
+   solve:"that keep us safe every day가 signs를 꾸미는 주격 관계대명사절. that이 절 안에서 주어 역할.",
+   literal:"안전 규칙은 / 이다 / 표지판 / 매일 우리를 안전하게 지켜 주는",
+   trans:"안전 규칙은 매일 우리를 안전하게 지켜 주는 표지판이다."},
+  {chunks:[["If you ride a bike","조건",1],["wear","V"],["a helmet","O"],["on your head","수식"]],
+   flow:"전개 — 첫 번째 안전 수칙으로 헬멧 착용을 제시한다.",
+   solve:"If + 주어 + 동사 = 조건절 '만약 자전거를 탄다면'. 주절 wear a helmet은 명령문.",
+   literal:"만약 네가 자전거를 탄다면 / 써라 / 헬멧을 / 네 머리에",
+   trans:"자전거를 탄다면 머리에 헬멧을 써라."},
+  {chunks:[["A helmet","S"],["is","V"],["a strong hat","C"],["that protects your head","수식",1]],
+   flow:"전개 — 헬멧이 왜 필요한지 설명한다.",
+   solve:"that protects your head가 hat을 꾸미는 주격 관계대명사절. 선행사가 사물이라 that 사용.",
+   literal:"헬멧은 / 이다 / 튼튼한 모자 / 네 머리를 보호하는",
+   trans:"헬멧은 네 머리를 보호하는 튼튼한 모자이다."},
+  {chunks:[["If the road is wet","조건",1],["slow down","V"],["and watch for","V"],["cars","O"]],
+   flow:"전개 — 젖은 길에서의 주의 사항을 이어 말한다.",
+   solve:"if 조건절 + 명령문 두 개(slow down, watch for cars)가 and로 연결된 구조.",
+   literal:"만약 길이 젖어 있다면 / 속도를 줄여라 / 그리고 살펴라 / 차를",
+   trans:"길이 젖어 있다면 속도를 줄이고 차를 살펴라."},
+  {chunks:[["People","S"],["who follow safety rules","수식",1],["can enjoy","V"],["their day","O"],["without accidents","수식"]],
+   flow:"마무리 — 규칙을 지키는 사람의 하루로 결론을 맺는다.",
+   solve:"who follow safety rules가 People을 꾸미는 주격 관계대명사절. 선행사가 사람이라 who.",
+   literal:"사람들은 / 안전 규칙을 지키는 / 즐길 수 있다 / 그들의 하루를 / 사고 없이",
+   trans:"안전 규칙을 지키는 사람들은 사고 없이 하루를 즐길 수 있다."}
+ ]
+},
+{
+ id:"L3", title:"Unique Festivals Around the World",
+ overview:{제목:"Festivals Full of Color",주제:"세계의 독특한 축제",
+  요지:"독특한 축제는 오랫동안 사람들을 하나로 모아 왔다.",
+  요약:"세계 곳곳에서는 오랫동안 특별한 축제가 열려 왔다. 스페인의 토마토 축제는 방문객에게 재미있고 지저분한 하루를 선물하고, 이런 축제는 수년 동안 사람들을 하나로 모아 왔다."},
+ structure:[["도입","오래된 축제들","세계 사람들이 오랫동안 축제를 열어 왔다."],
+  ["전개 1","토마토 축제","스페인 축제가 방문객에게 특별한 하루를 준다."],
+  ["전개 2","축제의 풍경","토마토를 던지며 서로에게 웃음을 보인다."],
+  ["마무리","사람을 모으는 힘","축제가 사람들을 하나로 모아 왔다."]],
+ vocab:[["festival","명","축제","a special day of celebration","celebration","—"],
+  ["celebrate","동","기념하다, 축하하다","to do something fun for a special day","honor","mourn"],
+  ["visitor","명","방문객","a person who visits a place","guest","host"],
+  ["messy","형","지저분한","dirty and not tidy","dirty","clean"],
+  ["throw","동","던지다","to send something through the air","toss","catch"],
+  ["unique","형","독특한","different from everything else","special","common"]],
+ grammar:[["현재완료 (have + 과거분사)","과거에 시작해 지금까지 이어지는 일·경험을 말한다. for/since/never와 자주 함께 쓴다.","People have celebrated special festivals for a long time."],
+  ["수여동사 (4형식)","give/show 등 + 간접목적어(~에게) + 직접목적어(~을). '~에게 ~을 주다'.","The tomato festival gives visitors a fun and messy day."]],
+ easy:"세계에는 오랫동안 이어져 온 특별한 축제가 많아. 스페인에서는 토마토를 던지는 축제가 열리는데, 사람들이 서로 웃으며 하나가 돼.",
+ sentences:[
+  {chunks:[["People around the world","S"],["have celebrated","V",1],["special festivals","O"],["for a long time","수식"]],
+   flow:"도입 — 세계 축제라는 주제를 넓게 연다.",
+   solve:"have celebrated는 현재완료. for a long time이 '오랫동안 계속'이라는 지속을 보여 준다.",
+   literal:"세계 곳곳의 사람들은 / 기념해 왔다 / 특별한 축제들을 / 오랫동안",
+   trans:"세계 곳곳의 사람들은 오랫동안 특별한 축제를 열어 왔다."},
+  {chunks:[["In Spain","수식"],["the tomato festival","S"],["gives","V",1],["visitors","O",1],["a fun and messy day","O",1]],
+   flow:"전개 — 스페인 토마토 축제를 예로 든다.",
+   solve:"gives + visitors(간접목적어, ~에게) + a fun and messy day(직접목적어, ~을)의 4형식.",
+   literal:"스페인에서는 / 토마토 축제가 / 준다 / 방문객들에게 / 재미있고 지저분한 하루를",
+   trans:"스페인에서 토마토 축제는 방문객들에게 재미있고 지저분한 하루를 선물한다."},
+  {chunks:[["I","S"],["have never seen","V",1],["so many red tomatoes","O"],["in one street","수식"]],
+   flow:"전개 — 축제 풍경에 대한 놀라움을 전한다.",
+   solve:"have never seen은 경험의 현재완료. never가 '한 번도 ~한 적 없다'를 만든다.",
+   literal:"나는 / 한 번도 본 적이 없다 / 그렇게 많은 빨간 토마토를 / 한 거리에서",
+   trans:"나는 한 거리에서 그렇게 많은 빨간 토마토를 본 적이 없다."},
+  {chunks:[["At the festival","수식"],["friends","S"],["throw","V"],["tomatoes","O"],["and show","V",1],["each other","O",1],["big smiles","O",1]],
+   flow:"전개 — 축제에서 사람들이 어울리는 모습을 그린다.",
+   solve:"show + each other(간접목적어) + big smiles(직접목적어). throw tomatoes와 and로 연결.",
+   literal:"축제에서는 / 친구들이 / 던진다 / 토마토를 / 그리고 보여 준다 / 서로에게 / 큰 웃음을",
+   trans:"축제에서 친구들은 토마토를 던지고 서로에게 큰 웃음을 보여 준다."},
+  {chunks:[["These festivals","S"],["have brought","V",1],["people","O"],["together","수식"],["for many years","수식"]],
+   flow:"마무리 — 축제의 의미를 정리한다.",
+   solve:"have brought는 현재완료. bring people together = '사람들을 하나로 모으다'.",
+   literal:"이 축제들은 / 모아 왔다 / 사람들을 / 하나로 / 수년 동안",
+   trans:"이 축제들은 수년 동안 사람들을 하나로 모아 왔다."}
+ ]
+},
+{
+ id:"L4", title:"Robots Are Coming!",
+ overview:{제목:"Robots Help Us Every Day",주제:"일상 속 로봇의 도움",
+  요지:"로봇은 너무나 도움이 되어서 우리의 일상이 바뀌고 있다.",
+  요약:"로봇은 공장에서 상자를 빠르게 움직이고, 집에서는 청소 로봇이 우리를 쉬게 한다. 로봇이 너무 도움이 되어서 일상생활이 바뀌고 있다."},
+ structure:[["도입","로봇의 등장","로봇이 많은 곳에서 우리를 돕는다."],
+  ["전개 1","공장의 로봇 팔","상자를 빠르게 움직이게 한다."],
+  ["전개 2","집의 청소 로봇","우리가 소파에서 쉬게 한다."],
+  ["마무리","바뀌는 일상","로봇 덕분에 일상이 바뀌고 있다."]],
+ vocab:[["factory","명","공장","a building where things are made","plant","—"],
+  ["quickly","부","빠르게","in a fast way","fast","slowly"],
+  ["follow","동","따라가다, 좇다","to go after or watch closely","chase","lead"],
+  ["cleaning","명","청소","making something clean","tidying","—"],
+  ["helpful","형","도움이 되는","giving help","useful","useless"],
+  ["daily","형","일상의, 매일의","happening every day","everyday","rare"]],
+ grammar:[["사역동사 make / let + 목적어 + 동사원형","'~가 …하게 하다/허락하다'. 목적어 뒤에는 to 없는 동사원형이 온다.","A robot arm makes boxes move quickly."],
+  ["so ~ that …","'너무 ~해서 …하다'. so 뒤 형용사·부사, that 뒤 결과 절이 온다.","The work is so fast that people cannot follow it."]],
+ easy:"로봇이 공장에서 상자를 빠르게 옮기고, 집에서는 청소 로봇이 일하는 동안 우리는 쉴 수 있어. 로봇이 너무 도움이 돼서 우리 생활이 바뀌고 있어.",
+ sentences:[
+  {chunks:[["Robots","S"],["can help","V"],["us","O"],["in many places","수식"],["today","수식"]],
+   flow:"도입 — 로봇이 우리를 돕는다는 주제로 연다.",
+   solve:"can help는 조동사 can + 동사원형. in many places는 장소를 나타내는 수식어구.",
+   literal:"로봇은 / 도울 수 있다 / 우리를 / 많은 곳에서 / 오늘날",
+   trans:"오늘날 로봇은 많은 곳에서 우리를 도울 수 있다."},
+  {chunks:[["In a factory","수식"],["a robot arm","S"],["makes","V",1],["boxes","O",1],["move","C",1],["quickly","수식"]],
+   flow:"전개 — 공장에서 일하는 로봇 팔을 예로 든다.",
+   solve:"makes + boxes(목적어) + move(동사원형)의 사역동사 구조. '상자가 움직이게 하다'.",
+   literal:"공장에서는 / 로봇 팔이 / 만든다 / 상자가 / 움직이게 / 빠르게",
+   trans:"공장에서 로봇 팔은 상자를 빠르게 움직이게 한다."},
+  {chunks:[["The work","S"],["is","V"],["so fast","C",1],["that people cannot follow it","결과",1],["with their eyes","수식"]],
+   flow:"전개 — 로봇 작업 속도의 놀라움을 강조한다.",
+   solve:"so fast that ~ = '너무 빨라서 ~하다'. that 뒤에 결과 절이 온다.",
+   literal:"그 작업은 / 이다 / 너무 빨라서 / 사람들이 그것을 따라갈 수 없다 / 눈으로",
+   trans:"그 작업은 너무 빨라서 사람들이 눈으로 따라갈 수 없다."},
+  {chunks:[["At home","수식"],["a cleaning robot","S"],["lets","V",1],["us","O",1],["rest","C",1],["on the sofa","수식"]],
+   flow:"전개 — 집안일을 돕는 청소 로봇으로 장면을 옮긴다.",
+   solve:"lets + us(목적어) + rest(동사원형). let은 '~하게 해 주다, 허락하다'.",
+   literal:"집에서는 / 청소 로봇이 / 해 준다 / 우리가 / 쉬게 / 소파에서",
+   trans:"집에서는 청소 로봇 덕분에 우리가 소파에서 쉴 수 있다."},
+  {chunks:[["Robots","S"],["are","V"],["so helpful","C",1],["that our daily life is changing","결과",1]],
+   flow:"마무리 — 로봇이 일상을 바꾸고 있다는 결론으로 닫는다.",
+   solve:"so helpful that ~ = '너무 도움이 되어서 ~하다'. is changing은 현재진행형.",
+   literal:"로봇은 / 이다 / 너무 도움이 되어서 / 우리의 일상이 바뀌고 있다",
+   trans:"로봇은 너무나 도움이 되어서 우리의 일상생활이 바뀌고 있다."}
+ ]
+},
+{
+ id:"L5", title:"Hit the Road",
+ overview:{제목:"A Trip I Will Never Forget",주제:"잊지 못할 여행의 기억",
+  요지:"여행에서 보고 들은 장면과 소리가 오래 기억에 남는다.",
+  요약:"필자는 지난여름 여행에서 강가를 달리는 자전거 탄 사람들, 역 앞 거리 음악가들의 연주를 보고 들었고, 그곳에서 맛본 음식과 소리를 아직도 기억한다."},
+ structure:[["도입","잊지 못할 여행","지난여름 여행을 소개한다."],
+  ["전개 1","본 장면","강가를 달리는 자전거 탄 사람들을 봤다."],
+  ["전개 2","들은 소리와 맛","거리 음악 연주와 맛있는 음식을 경험했다."],
+  ["마무리","남은 기억","여행의 소리를 아직도 기억한다."]],
+ vocab:[["trip","명","여행","going to a place and coming back","journey","—"],
+  ["forget","동","잊다","to not remember","—","remember"],
+  ["along","전","~을 따라","from one end to the other of","beside","across"],
+  ["musician","명","음악가","a person who plays music","player","—"],
+  ["delicious","형","맛있는","tasting very good","tasty","awful"],
+  ["remember","동","기억하다","to keep something in your mind","recall","forget"]],
+ grammar:[["지각동사 + 목적어 + -ing","see/hear 등 + 목적어 + 현재분사. '~가 …하고 있는 것을 보다/듣다'로 진행 중인 동작을 강조한다.","I saw people riding bikes along the river."],
+  ["목적격 관계대명사 that","앞 명사를 꾸미는 절을 이끌며 절 안에서 목적어 역할을 한다. 절 안에 목적어가 비어 있다.","I took a trip that I will never forget."]],
+ easy:"지난여름 여행이 아직도 생생해. 강가에서 자전거 타는 사람들, 역 앞에서 노래하는 음악가들을 보고 들었고, 음식도 맛있었어. 그때 소리가 아직도 기억나.",
+ sentences:[
+  {chunks:[["Last summer","수식"],["I","S"],["took","V"],["a trip","O"],["that I will never forget","수식",1]],
+   flow:"도입 — 잊지 못할 여행이라는 주제로 연다.",
+   solve:"that I will never forget이 trip을 꾸미는 목적격 관계대명사절. forget 뒤 목적어가 비어 that이 그 역할을 한다.",
+   literal:"지난여름에 / 나는 / 했다 / 여행을 / 내가 결코 잊지 못할",
+   trans:"지난여름에 나는 결코 잊지 못할 여행을 했다."},
+  {chunks:[["In the city","수식"],["I","S"],["saw","V",1],["people","O",1],["riding bikes","C",1],["along the river","수식"]],
+   flow:"전개 — 여행지에서 본 장면을 그린다.",
+   solve:"saw + people(목적어) + riding bikes(현재분사). '자전거를 타고 있는 사람들을 봤다'.",
+   literal:"그 도시에서 / 나는 / 봤다 / 사람들이 / 자전거를 타고 있는 것을 / 강을 따라",
+   trans:"그 도시에서 나는 사람들이 강을 따라 자전거를 타고 있는 것을 봤다."},
+  {chunks:[["I","S"],["heard","V",1],["street musicians","O",1],["playing songs","C",1],["near the station","수식"]],
+   flow:"전개 — 본 장면에 이어 들은 소리를 전한다.",
+   solve:"heard + street musicians(목적어) + playing songs(현재분사). 지각동사 hear의 구조.",
+   literal:"나는 / 들었다 / 거리 음악가들이 / 노래를 연주하고 있는 것을 / 역 근처에서",
+   trans:"나는 역 근처에서 거리 음악가들이 노래를 연주하고 있는 것을 들었다."},
+  {chunks:[["The food","S"],["that I tried there","수식",1],["was","V"],["warm and delicious","C"]],
+   flow:"전개 — 여행지 음식에 대한 기억을 덧붙인다.",
+   solve:"that I tried there가 food를 꾸미는 목적격 관계대명사절. 주어는 The food, 동사는 was.",
+   literal:"그 음식은 / 내가 그곳에서 맛본 / 이었다 / 따뜻하고 맛있는",
+   trans:"내가 그곳에서 맛본 음식은 따뜻하고 맛있었다."},
+  {chunks:[["I","S"],["still remember","V"],["the sounds","O"],["that I heard on that trip","수식",1]],
+   flow:"마무리 — 여행의 소리가 기억에 남았다며 닫는다.",
+   solve:"that I heard on that trip이 sounds를 꾸미는 목적격 관계대명사절. heard의 목적어가 that.",
+   literal:"나는 / 아직도 기억한다 / 그 소리들을 / 내가 그 여행에서 들은",
+   trans:"나는 그 여행에서 들은 소리들을 아직도 기억한다."}
+ ]
+},
+{
+ id:"L6", title:"The Curious Garden",
+ overview:{제목:"The Potato Garden Trick",주제:"감자가 사랑받게 된 이야기",
+  요지:"호기심을 자극한 정원 덕분에 미움받던 감자가 모두에게 사랑받게 되었다.",
+  요약:"감자는 한때 유럽 사람들에게 미움받았다. 왕은 백성이 감자를 먹기를 원해 정원에서 감자를 기르고 경비병에게 방문객을 막으라고 했고, 곧 감자는 모두에게 사랑받게 되었다."},
+ structure:[["도입","미움받던 감자","감자가 사람들에게 미움받았다."],
+  ["전개 1","왕의 계획","왕이 백성에게 감자를 먹이고 싶어 했다."],
+  ["전개 2","지키는 정원","감자를 기르고 경비병이 방문객을 막았다."],
+  ["마무리","사랑받는 감자","감자가 모두에게 사랑받게 되었다."]],
+ vocab:[["potato","명","감자","a round vegetable that grows underground","—","—"],
+  ["once","부","한때","at some time in the past","before","now"],
+  ["hate","동","미워하다","to dislike very much","dislike","love"],
+  ["guard","명","경비병","a person who watches and protects","watchman","—"],
+  ["curious","형","호기심 많은","wanting to know more","interested","bored"],
+  ["stay away","동","멀리하다, 가까이 오지 않다","to not come near","keep away","come close"]],
+ grammar:[["수동태 (be동사 + 과거분사 + by)","주어가 동작을 받는 쪽일 때 쓴다. '~되다, ~받다'로 해석한다.","Potatoes were once hated by many people."],
+  ["동사 + 목적어 + to부정사","want/tell 등 + 목적어 + to부정사. '~가 …하기를 원하다/…하라고 말하다'.","A king wanted his people to eat potatoes."]],
+ easy:"감자는 옛날에 사람들이 싫어했어. 왕이 정원에서 감자를 기르며 경비병으로 지키게 했더니, 사람들이 궁금해져서 결국 감자를 좋아하게 됐어.",
+ sentences:[
+  {chunks:[["Potatoes","S"],["were once hated","V",1],["by many people","수식",1],["in Europe","수식"]],
+   flow:"도입 — 감자가 미움받던 과거 상황으로 연다.",
+   solve:"were hated는 수동태(be동사 + 과거분사). by many people이 동작의 주체를 밝힌다.",
+   literal:"감자는 / 한때 미움받았다 / 많은 사람들에게 / 유럽에서",
+   trans:"감자는 한때 유럽의 많은 사람들에게 미움받았다."},
+  {chunks:[["A king","S"],["wanted","V",1],["his people","O",1],["to eat potatoes","C",1]],
+   flow:"전개 — 왕이 감자를 퍼뜨리려는 계획을 세운다.",
+   solve:"wanted + his people(목적어) + to eat potatoes(to부정사). '백성이 감자를 먹기를 원했다'.",
+   literal:"한 왕은 / 원했다 / 그의 백성이 / 감자를 먹기를",
+   trans:"한 왕은 그의 백성이 감자를 먹기를 원했다."},
+  {chunks:[["So","담화표지",0,1],["potato plants","S"],["were grown","V",1],["in the king's garden","수식"]],
+   flow:"전개 — So로 이어 왕의 계획이 실행되는 장면이다.",
+   solve:"were grown은 수동태. 감자 식물이 '길러졌다'는 받는 쪽이 주어다.",
+   literal:"그래서 / 감자 식물은 / 길러졌다 / 왕의 정원에서",
+   trans:"그래서 왕의 정원에서 감자 식물이 길러졌다."},
+  {chunks:[["Guards","S"],["told","V",1],["visitors","O",1],["to stay away","C",1],["from the garden","수식"]],
+   flow:"전개 — 경비병이 정원을 지키며 호기심을 자극한다.",
+   solve:"told + visitors(목적어) + to stay away(to부정사). '방문객에게 가까이 오지 말라고 말했다'.",
+   literal:"경비병들은 / 말했다 / 방문객들에게 / 멀리하라고 / 정원에서",
+   trans:"경비병들은 방문객들에게 정원에서 멀리하라고 말했다."},
+  {chunks:[["Soon","수식"],["potatoes","S"],["were loved","V",1],["by everyone","수식",1],["at the table","수식"]],
+   flow:"마무리 — 감자가 사랑받게 된 결과로 닫는다.",
+   solve:"were loved는 수동태. 첫 문장의 were hated와 대조되며 변화가 드러난다.",
+   literal:"곧 / 감자는 / 사랑받게 되었다 / 모두에게 / 식탁에서",
+   trans:"곧 감자는 식탁에서 모두에게 사랑받게 되었다."}
+ ]
+},
+{
+ id:"L7", title:"The Beauty of Buildings",
+ overview:{제목:"Buildings That Tell Stories",주제:"건물이 전하는 이야기와 아름다움",
+  요지:"좋은 건물은 튼튼할 뿐만 아니라 아름답기도 하다.",
+  요약:"건물은 사람과 장소의 이야기를 전한다. 오래된 궁전과 높은 탑은 서로 다른 모습이고, 돌벽과 유리벽도 다른 역할을 한다. 건축가는 오늘뿐만 아니라 내일을 위해 건물을 설계한다."},
+ structure:[["도입","이야기를 전하는 건물","건물이 사람과 장소의 이야기를 전한다."],
+  ["전개 1","궁전과 탑의 대조","넓고 조용한 궁전, 가늘고 바쁜 탑을 비교한다."],
+  ["전개 2","돌벽과 유리벽","벽 재료에 따라 역할이 다르다."],
+  ["마무리","내일을 위한 설계","오늘과 내일을 위해 설계한다."]],
+ vocab:[["palace","명","궁전","a large home for a king or queen","castle","—"],
+  ["tower","명","탑","a tall, narrow building","—","—"],
+  ["stone","명","돌","hard material from the ground","rock","—"],
+  ["glass","명","유리","clear material used for windows","—","—"],
+  ["architect","명","건축가","a person who designs buildings","designer","—"],
+  ["design","동","설계하다","to plan how something will look","plan","destroy"]],
+ grammar:[["while (반면에)","두 대상·상황을 대조할 때 '~인 반면에'로 해석한다.","Old palaces are wide and quiet, while tall towers are thin and busy."],
+  ["not only A but also B","'A뿐만 아니라 B도'. A와 B는 같은 형태끼리 짝을 이룬다.","A good building is not only strong but also beautiful."]],
+ easy:"건물은 그곳 사람들의 이야기를 들려줘. 궁전은 넓고 조용하지만 탑은 가늘고 바빠. 좋은 건물은 튼튼하면서도 아름답고, 건축가는 내일까지 생각하며 설계해.",
+ sentences:[
+  {chunks:[["Buildings","S"],["tell","V"],["us","O"],["stories","O"],["about people and places","수식"]],
+   flow:"도입 — 건물이 이야기를 전한다는 주제로 연다.",
+   solve:"tell + us(간접목적어) + stories(직접목적어)의 4형식. about ~는 stories를 설명한다.",
+   literal:"건물은 / 전해 준다 / 우리에게 / 이야기들을 / 사람과 장소에 대한",
+   trans:"건물은 우리에게 사람과 장소에 대한 이야기를 전해 준다."},
+  {chunks:[["Old palaces","S"],["are","V"],["wide and quiet","C"],["while","접속사",1],["tall towers","S"],["are","V"],["thin and busy","C"]],
+   flow:"전개 — 궁전과 탑을 대조해 건물의 다양함을 보여 준다.",
+   solve:"while이 두 절을 대조로 연결한다. '궁전은 넓고 조용한 반면에 탑은 가늘고 바쁘다'.",
+   literal:"오래된 궁전은 / 이다 / 넓고 조용한 / 반면에 / 높은 탑은 / 이다 / 가늘고 바쁜",
+   trans:"오래된 궁전은 넓고 조용한 반면에, 높은 탑은 가늘고 바쁘다."},
+  {chunks:[["A good building","S"],["is","V"],["not only strong","C",1],["but also beautiful","C",1]],
+   flow:"전개 — 좋은 건물의 조건을 한 문장으로 정리한다.",
+   solve:"not only strong but also beautiful. 형용사 strong과 beautiful이 짝을 이룬다.",
+   literal:"좋은 건물은 / 이다 / 튼튼할 뿐만 아니라 / 아름답기도 하다",
+   trans:"좋은 건물은 튼튼할 뿐만 아니라 아름답기도 하다."},
+  {chunks:[["While","접속사",1],["stone walls","S"],["keep","V"],["a house","O"],["warm","C"],["glass walls","S"],["let in","V"],["bright sunlight","O"]],
+   flow:"전개 — 돌벽과 유리벽의 역할을 대조한다.",
+   solve:"While ~, … 구조의 대조. keep + 목적어 + 형용사(warm)는 '~을 따뜻하게 유지하다'.",
+   literal:"반면에 / 돌벽은 / 유지한다 / 집을 / 따뜻하게 / 유리벽은 / 들인다 / 밝은 햇빛을",
+   trans:"돌벽이 집을 따뜻하게 유지하는 반면에, 유리벽은 밝은 햇빛을 들인다."},
+  {chunks:[["Architects","S"],["design","V"],["buildings","O"],["not only for today","수식",1],["but also for tomorrow","수식",1]],
+   flow:"마무리 — 건축가의 시선을 미래로 넓히며 닫는다.",
+   solve:"not only for today but also for tomorrow. 전치사구 for ~끼리 짝을 이룬다.",
+   literal:"건축가들은 / 설계한다 / 건물을 / 오늘을 위해서뿐만 아니라 / 내일을 위해서도",
+   trans:"건축가들은 오늘을 위해서뿐만 아니라 내일을 위해서도 건물을 설계한다."}
+ ]
+},
+{
+ id:"L8", title:"Let's Find a Solution!",
+ overview:{제목:"Ask Why, Find the Answer",주제:"문제를 해결하는 질문 습관",
+  요지:"왜 그런지 계속 묻는 습관이 진짜 원인과 해결책을 찾게 한다.",
+  요약:"문제가 생기면 왜 일어나는지 물어야 한다. 하나의 답 뒤에 또 다른 문제가 숨어 있을 수 있어 다시 묻고, 작은 원인을 하나씩 확인하면 해결 방법을 찾을 수 있다."},
+ structure:[["도입","왜 묻기","문제가 왜 일어나는지 묻는다."],
+  ["전개 1","다시 묻기","답 뒤에 숨은 문제 때문에 또 묻는다."],
+  ["전개 2","진짜 원인 찾기","작은 원인을 하나씩 확인한다."],
+  ["마무리","해결 방법 발견","묻는 습관이 해결책을 찾게 한다."]],
+ vocab:[["solution","명","해결책","an answer to a problem","answer","problem"],
+  ["problem","명","문제","something difficult to deal with","trouble","solution"],
+  ["cause","명","원인","the reason something happens","reason","result"],
+  ["wonder","동","궁금해하다","to want to know something","ask","know"],
+  ["trouble","명","곤란, 문제","problems or difficulty","difficulty","peace"],
+  ["habit","명","습관","something you do often","custom","—"]],
+ grammar:[["since (이유)","'~이므로, ~이기 때문에'. 이유를 나타내는 접속사로 문장 앞뒤에 올 수 있다.","Since small causes can make big trouble, we should check them."],
+  ["간접의문문","의문문이 다른 문장 안에 들어간 형태. '의문사 + 주어 + 동사' 어순을 쓴다.","I wonder what the real cause is."]],
+ easy:"문제가 생기면 '왜?'라고 물어봐. 답 하나 뒤에 또 다른 문제가 숨어 있을 수 있으니까 다시 묻고, 작은 원인을 하나씩 확인하면 해결 방법이 보여.",
+ sentences:[
+  {chunks:[["When we have a problem","수식"],["we","S"],["should ask","V"],["why it happens","O",1]],
+   flow:"도입 — 문제를 대하는 첫 태도로 '왜 묻기'를 제시한다.",
+   solve:"why it happens는 간접의문문으로 ask의 목적어. 의문사 why + 주어 it + 동사 happens 어순.",
+   literal:"우리가 문제가 있을 때 / 우리는 / 물어야 한다 / 왜 그것이 일어나는지",
+   trans:"우리에게 문제가 있을 때, 우리는 왜 그것이 일어나는지 물어야 한다."},
+  {chunks:[["Since","접속사",1],["one answer","S"],["may hide","V"],["another problem","O"],["we","S"],["need to ask","V"],["again","수식"]],
+   flow:"전개 — 한 번 묻는 것으로 부족한 이유를 설명한다.",
+   solve:"Since는 이유의 접속사 '~이므로'. may hide는 '숨기고 있을지도 모른다'.",
+   literal:"~이므로 / 하나의 답이 / 숨기고 있을지도 모른다 / 또 다른 문제를 / 우리는 / 물어야 한다 / 다시",
+   trans:"하나의 답이 또 다른 문제를 숨기고 있을지도 모르므로, 우리는 다시 물어야 한다."},
+  {chunks:[["I","S"],["wonder","V"],["what the real cause is","O",1]],
+   flow:"전개 — 진짜 원인을 궁금해하는 마음을 보여 준다.",
+   solve:"what the real cause is는 간접의문문. 직접의문문 What is ~?와 달리 주어·동사 어순이 된다.",
+   literal:"나는 / 궁금하다 / 진짜 원인이 무엇인지",
+   trans:"나는 진짜 원인이 무엇인지 궁금하다."},
+  {chunks:[["Since","접속사",1],["small causes","S"],["can make","V"],["big trouble","O"],["we","S"],["should check","V"],["them","O"],["one by one","수식"]],
+   flow:"전개 — 작은 원인을 확인해야 하는 이유를 댄다.",
+   solve:"Since 이유절 + 주절. one by one은 '하나씩'이라는 부사구.",
+   literal:"~이므로 / 작은 원인들이 / 만들 수 있다 / 큰 곤란을 / 우리는 / 확인해야 한다 / 그것들을 / 하나씩",
+   trans:"작은 원인들이 큰 곤란을 만들 수 있으므로, 우리는 그것들을 하나씩 확인해야 한다."},
+  {chunks:[["This habit","S"],["helps","V"],["us","O"],["find","C"],["how we can solve the problem","O",1]],
+   flow:"마무리 — 묻는 습관이 해결로 이어진다는 결론이다.",
+   solve:"how we can solve the problem은 간접의문문으로 find의 목적어. help + 목적어 + 동사원형(find).",
+   literal:"이 습관은 / 돕는다 / 우리가 / 찾도록 / 우리가 어떻게 문제를 해결할 수 있는지를",
+   trans:"이 습관은 우리가 어떻게 문제를 해결할 수 있는지를 찾도록 돕는다."}
+ ]
+}
+];
+
+const TOGGLES = [
+  ["chunked","끊어읽기"],["roles","문장성분"],["highlight","하이라이트"],
+  ["flow","흐름 읽기"],["solve","풀이"],["literal","직독직해"],["trans","번역"],
+  ["easy","쉬운 말"],["grammar","문법"],["vocab","어휘"]
+];
+const state = { lesson:0, on:{chunked:true, roles:true, highlight:true,
+  flow:false, solve:false, literal:false, trans:false, easy:false,
+  grammar:true, vocab:true} };
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function buildChrome(){
+  const sel = $("#lessonSelect");
+  sel.innerHTML = LESSONS.map((l,i) =>
+    `<option value="${i}">${l.id}. ${esc(l.title)}</option>`).join("");
+  sel.addEventListener("change", () => { state.lesson = +sel.value; render(); window.scrollTo({top:0}); });
+  $("#prevBtn").addEventListener("click", () => move(-1));
+  $("#nextBtn").addEventListener("click", () => move(1));
+
+  const bar = $("#toggleBar");
+  bar.innerHTML =
+    `<button class="pill all" id="allPill" aria-pressed="false">전체</button>` +
+    TOGGLES.map(([k,label]) =>
+      `<button class="pill" data-k="${k}" aria-pressed="false">${label}</button>`).join("") +
+    `<div class="stack-meter" aria-hidden="true"><span>레이어</span>
+       <div class="stack-bars">${TOGGLES.map((_,i) =>
+         `<i style="height:${8 + i * 1.5}px"></i>`).join("")}</div>
+       <span id="stackCount"></span></div>`;
+  bar.querySelectorAll(".pill[data-k]").forEach(btn =>
+    btn.addEventListener("click", () => { state.on[btn.dataset.k] = !state.on[btn.dataset.k]; applyToggles(); }));
+  $("#allPill").addEventListener("click", () => {
+    const turnOn = !TOGGLES.every(([k]) => state.on[k]);
+    TOGGLES.forEach(([k]) => state.on[k] = turnOn);
+    applyToggles();
+  });
+}
+function move(d){
+  state.lesson = Math.min(LESSONS.length - 1, Math.max(0, state.lesson + d));
+  render(); window.scrollTo({top:0});
+}
+
+function sentenceHTML(s, idx){
+  const chunks = s.chunks.map(([text, role, hl, marker]) =>
+    `<span class="chunk${hl ? " hl" : ""}${marker ? " marker" : ""}">` +
+    `<span class="role">${esc(role)}</span><span class="txt">${esc(text)}</span></span>`
+  ).join("");
+  const layer = (key, label) =>
+    `<div class="layer ${key}" data-layer="${key}"><div class="layer-inner">` +
+    `<div class="layer-card"><span class="lab">${label}</span><p>${esc(s[key])}</p></div>` +
+    `</div></div>`;
+  return `<article class="sentence enter" style="--i:${3 + idx}">
+    <div class="s-head"><div class="s-num">${idx + 1}</div>
+    <p class="s-text" style="margin:0">${chunks}</p></div>
+    <div class="layers">
+      ${layer("flow","흐름")}${layer("solve","풀이")}
+      ${layer("literal","직독직해")}${layer("trans","번역")}
+    </div></article>`;
+}
+
+function render(){
+  const l = LESSONS[state.lesson];
+  $("#lessonSelect").value = state.lesson;
+  $("#prevBtn").disabled = state.lesson === 0;
+  $("#nextBtn").disabled = state.lesson === LESSONS.length - 1;
+  document.title = `${l.id} ${l.title} · 지문 분석 레이어`;
+
+  const ov = l.overview;
+  const overview = `<section class="card enter" style="--i:0">
+    <div class="sec-head mint"><span class="tag">${l.id}</span>개요 · ${esc(l.title)}</div>
+    <div class="sec-body"><table class="overview">
+      <tr><th>제목</th><td class="en">${esc(ov.제목)}</td></tr>
+      <tr><th>주제</th><td>${esc(ov.주제)}</td></tr>
+      <tr><th>요지</th><td>${esc(ov.요지)}</td></tr>
+      <tr><th>요약</th><td>${esc(ov.요약)}</td></tr>
+    </table></div></section>`;
+
+  const structure = `<section class="card enter" style="--i:1">
+    <div class="sec-head bluegray">글의 구조</div>
+    <div class="sec-body"><div class="flow-cards">` +
+    l.structure.map(([step, head, body], i) =>
+      (i ? `<div class="flow-arrow" aria-hidden="true">→</div>` : "") +
+      `<div class="flow-card"><span class="step">${esc(step)}</span>
+       <h4>${esc(head)}</h4><p>${esc(body)}</p></div>`).join("") +
+    `</div></div></section>`;
+
+  const vocabTable = `<section class="card enter" style="--i:2">
+    <div class="sec-head bluegray">핵심 어휘</div>
+    <div class="sec-body"><table class="vocab">
+      <thead><tr><th>단어</th><th>뜻</th><th>영어 뜻풀이 · 유의어/반의어</th></tr></thead>
+      <tbody>` +
+    l.vocab.map(([w,pos,ko,def,syn,ant]) =>
+      `<tr><td class="word">${esc(w)} <span class="pos">${esc(pos)}</span></td>
+       <td>${esc(ko)}</td>
+       <td class="def">${esc(def)}<br><span class="syn">≈ ${esc(syn)}</span> · <span class="ant">↔ ${esc(ant)}</span></td></tr>`
+    ).join("") + `</tbody></table></div></section>`;
+
+  const passage = `<section>
+    <div class="sec-head cream" style="border-radius:var(--radius);margin-bottom:16px">
+      지문 분석 <span style="font-size:14px;font-weight:600">— 단원 주제 연습 지문 (새로 쓴 글)</span></div>
+    ${l.sentences.map(sentenceHTML).join("")}
+  </section>`;
+
+  const easy = `<div class="easy-box" id="easyBox"><div class="easy-inner">
+    <div class="easy-card"><span class="lab">쉬운 말</span>${esc(l.easy)}</div>
+  </div></div>`;
+
+  $("#main").innerHTML = overview + structure + vocabTable + passage + easy;
+
+  $("#sidebar").innerHTML =
+    `<div class="side-card enter" style="--i:1" id="sideVocab">
+       <div class="sec-head bluegray">어휘 한눈에</div>
+       <div class="side-body"><ul class="side-vocab">` +
+       l.vocab.map(([w,pos,ko]) =>
+         `<li><span class="w">${esc(w)}</span><span class="m">${esc(ko)}</span></li>`).join("") +
+       `</ul></div></div>` +
+    `<div class="side-card enter" style="--i:2" id="sideGrammar">
+       <div class="sec-head cream">문법 포인트</div>
+       <div class="side-body">` +
+       l.grammar.map(([form, expl, ex]) =>
+         `<div class="grammar-item"><span class="form">${esc(form)}</span>
+          <p>${esc(expl)}</p><div class="ex">${esc(ex)}</div></div>`).join("") +
+       `</div></div>`;
+
+  applyToggles();
+}
+
+function applyToggles(){
+  const on = state.on;
+  document.body.classList.toggle("chunked", on.chunked);
+  document.body.classList.toggle("show-roles", on.roles);
+  document.body.classList.toggle("highlight", on.highlight);
+
+  document.querySelectorAll(".layer").forEach(el =>
+    el.classList.toggle("open", !!on[el.dataset.layer]));
+  const easy = $("#easyBox");
+  if (easy) easy.classList.toggle("open", on.easy);
+
+  const sv = $("#sideVocab"), sg = $("#sideGrammar");
+  if (sv) sv.classList.toggle("hidden", !on.vocab);
+  if (sg) sg.classList.toggle("hidden", !on.grammar);
+  $("#layout").classList.toggle("no-side", !on.vocab && !on.grammar);
+  $("#sidebar").classList.toggle("hidden", !on.vocab && !on.grammar);
+
+  document.querySelectorAll(".pill[data-k]").forEach(btn => {
+    const active = !!on[btn.dataset.k];
+    btn.classList.toggle("on", active);
+    btn.setAttribute("aria-pressed", active);
+  });
+  const count = TOGGLES.filter(([k]) => on[k]).length;
+  const all = $("#allPill");
+  all.classList.toggle("on", count === TOGGLES.length);
+  all.setAttribute("aria-pressed", count === TOGGLES.length);
+  document.querySelectorAll(".stack-bars i").forEach((bar, i) =>
+    bar.classList.toggle("filled", i < count));
+  $("#stackCount").textContent = count + " / " + TOGGLES.length;
+}
+
+buildChrome();
+render();
+</script>
+</body>
+</html>
