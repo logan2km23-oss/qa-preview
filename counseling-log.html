@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>담임 상담일지 (시제품 v6)</title>
+<title>담임 상담일지 (시제품 v7)</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -815,6 +815,53 @@ table.map-table tr.dup:hover td{background:var(--accent-soft)}
   body::before{display:none!important}
   .btn,.fab,.toast,.modal{box-shadow:none!important}
 }
+
+/* ---------- v7 명단 무결성 ---------- */
+.roster-row{grid-template-columns:34px 52px 1fr auto}
+.roster-row .r-check{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer}
+.roster-row .r-check input{width:22px;height:22px;accent-color:var(--ink);margin:0;cursor:pointer}
+.roster-row.selected{background:var(--fill)}
+.roster-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.roster-toolbar .spacer{flex:1}
+.roster-toolbar .sel-count{font-weight:800;font-size:.92rem}
+.warn-chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 4px}
+.warn-chips button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;
+  font-weight:700;font-size:.87rem;color:var(--muted);transition:all .18s}
+.warn-chips button b{color:var(--accent);font-variant-numeric:tabular-nums}
+.warn-chips button:hover{border-color:var(--ink);color:var(--ink)}
+.warn-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.warn-chips button.on b{color:var(--bg)}
+.dummy-banner{border-top:2px solid var(--accent);background:var(--fill);border-radius:0 0 16px 16px;
+  padding:16px 18px;margin:18px 0 4px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dummy-banner .tx{flex:1;min-width:220px;font-size:.95rem;line-height:1.6;word-break:keep-all}
+.danger-zone{border-top:2px solid var(--danger);margin-top:34px;padding-top:18px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.danger-zone .tx{flex:1;min-width:220px;font-size:.92rem;color:var(--muted);line-height:1.6;word-break:keep-all}
+.danger-zone .tx b{color:var(--danger)}
+.mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.mode-cards label{border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;cursor:pointer;
+  display:block;transition:border-color .18s,background .18s}
+.mode-cards label:has(input:checked){border-color:var(--ink);background:var(--fill)}
+.mode-cards input{accent-color:var(--ink);width:19px;height:19px;vertical-align:-3px;margin:0 7px 0 0}
+.mode-cards .m-title{font-weight:850;font-size:1.02rem;letter-spacing:-.02em}
+.mode-cards .m-desc{display:block;color:var(--muted);font-size:.87rem;line-height:1.55;margin-top:6px;word-break:keep-all}
+.mode-cards .m-rec{color:var(--accent);font-weight:850;font-size:.8rem;margin-left:6px}
+.import-warns{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:12px 0}
+.import-warns p{margin:5px 0;font-size:.92rem;line-height:1.6;word-break:keep-all}
+.import-summary{background:var(--fill);border-radius:14px;padding:13px 16px;font-size:.94rem;
+  line-height:1.65;margin:12px 0;word-break:keep-all}
+table.map-table td.st-ok{color:var(--ink);font-weight:750}
+table.map-table td.st-warn{color:var(--accent);font-weight:750;white-space:normal;min-width:130px}
+table.map-table td.st-skip{color:var(--faint);font-weight:700;white-space:normal;min-width:130px}
+.del-counts{background:var(--fill);border-radius:14px;padding:14px 16px;margin:12px 0;
+  font-size:.97rem;line-height:1.75;word-break:keep-all}
+.del-counts b{font-variant-numeric:tabular-nums}
+.renum-list{max-height:300px;overflow:auto;border-top:2px solid var(--line-strong);margin:10px 0}
+.renum-list .rr{display:flex;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:.94rem}
+.renum-list .rr .old{color:var(--faint);font-variant-numeric:tabular-nums;min-width:74px}
+.renum-list .rr .new{font-weight:850;font-variant-numeric:tabular-nums;min-width:44px}
+@media(max-width:560px){.mode-cards{grid-template-columns:1fr}
+  .roster-row{grid-template-columns:32px 40px 1fr}.roster-row .r-acts{grid-column:3}}
 </style>
 </head>
 <body>
@@ -852,6 +899,10 @@ let checklistSort = "remain";
 let studentSort = "num";       // num | stale | nocounsel
 let starScope = "all";         // all | semester
 let pendingContact = null;     // {studentId, who, kind, at}
+let rosterSort = "num";        // num | sid | name
+let rosterFilter = "";         // "" | dupNum | missingNum | dupSid | noSid | noContact | dummy
+let rosterSelected = new Set();
+const DUMMY_NAMES = ["김하늘","이도윤","박서연","최지호","정민아","강태양","윤채원","임준서","한소율","오건우","신예린","배시우"];
 const STAR_AREAS = ["행동특성 및 종합의견", "자율활동", "진로활동", "동아리활동", "봉사활동", "교과 세부능력"];
 const DEFAULT_SNIPPETS = [
   "스스로 목표를 세우고 꾸준히 실천하는 모습이 돋보임.",
@@ -945,7 +996,7 @@ function seedDB() {
   const rels = ["어머니","아버지"];
   const memos = ["저녁 7시 이후 연락 가능","근무 중이라 문자 먼저","오전 연락 선호",""];
   const students = names.map((name, i) => ({
-    id: uid() + i, num: i + 1, sid: "205" + String(i + 1).padStart(2, "0"), name,
+    id: uid() + i, num: i + 1, sid: "205" + String(i + 1).padStart(2, "0"), name, sample: true,
     phone: "010-0000-" + String(1001 + i),
     parentPhone: "010-1111-" + String(2001 + i),
     parentRel: rels[i % 2], contactMemo: memos[i % memos.length],
@@ -998,11 +1049,21 @@ function normalizeDB() {
   if (DB.meta.lastBackupAt === undefined) DB.meta.lastBackupAt = null;
   DB.students.forEach(st => {
     if (st.sid === undefined) st.sid = DB.meta.sample ? "205" + String(st.num).padStart(2, "0") : "";
+    // 가짜 학생 표식 마이그레이션: 이름·학번·전화 패턴이 모두 시제품 가짜 데이터와 같을 때만
+    if (st.sample === undefined)
+      st.sample = DUMMY_NAMES.includes(st.name) && /^205(0[1-9]|1[0-2])$/.test(st.sid || "") &&
+        String(st.phone || "").startsWith("010-0000-");
   });
+  const ids = new Set(DB.students.map(st => st.id));
+  Object.keys(DB.meta.schedule).forEach(id => { if (!ids.has(id)) delete DB.meta.schedule[id]; });
+  DB.meta.recent = DB.meta.recent.filter(id => ids.has(id));
+  DB.meta.sample = DB.students.some(st => st.sample);
 }
+const dummyStudents = () => DB.students.filter(st => st.sample);
+const hasRealStudents = () => DB.students.some(st => !st.sample);
 const isActive = st => !st.status || st.status === "재학";
 const activeStudents = () => sortedStudents().filter(isActive);
-const inboxRecords = () => DB.records.filter(r => r.inbox)
+const inboxRecords = () => DB.records.filter(r => r.inbox && studentById(r.studentId))
   .sort((a, b) => b.created - a.created);
 function lastCounselDate(id) {
   const ds = DB.records.filter(r => r.studentId === id && COUNSEL_TYPES.includes(r.type))
@@ -1066,12 +1127,12 @@ const sortedStudents = () => [...DB.students].sort((a, b) => a.num - b.num || a.
 function hasCounseling(id) { return DB.records.some(r => r.studentId === id && COUNSEL_TYPES.includes(r.type)); }
 function overdueFollows() {
   const t = todayISO(0);
-  return DB.records.filter(r => r.followDate && !r.followDone && r.followDate < t)
+  return DB.records.filter(r => r.followDate && !r.followDone && r.followDate < t && studentById(r.studentId))
     .sort((a, b) => a.followDate.localeCompare(b.followDate));
 }
 function upcomingFollows() {
   const t = todayISO(0), limit = todayISO(14);
-  return DB.records.filter(r => r.followDate && !r.followDone && r.followDate >= t && r.followDate <= limit)
+  return DB.records.filter(r => r.followDate && !r.followDone && r.followDate >= t && r.followDate <= limit && studentById(r.studentId))
     .sort((a, b) => a.followDate.localeCompare(b.followDate));
 }
 function maskPhone(p) {
@@ -1215,7 +1276,7 @@ function render() {
     "</button>").join("");
   $("#root").innerHTML =
     '<header class="appbar"><div class="appbar-in">' +
-      '<div class="brand">상담일지' + BRAND_MARK + '<span class="badge gray">시제품 v6</span></div>' +
+      '<div class="brand">상담일지' + BRAND_MARK + '<span class="badge gray">시제품 v7</span></div>' +
       '<nav class="mainnav">' + navBtns + '<span class="nav-ink" aria-hidden="true"></span></nav>' +
       '<span class="spacer"></span>' +
       '<button class="lock-btn" data-act="lock">' + ICONS.lock + "잠그기</button>" +
@@ -1271,7 +1332,8 @@ function recordCard(r, showStudent) {
     (r.method ? "<span>· " + esc(r.method) + "</span>" : "") +
     (r.inbox ? '<span class="badge warn">정리 필요</span>' : "") +
     (r.star && r.starArea ? '<span class="badge gray">' + esc(r.starArea) + "</span>" : "") +
-    (showStudent && s ? '<button class="who-chip" data-act="open-student" data-id="' + s.id + '">' + s.num + "번 " + esc(s.name) + "</button>" : "") +
+    (showStudent && s ? '<button class="who-chip" data-act="open-student" data-id="' + s.id + '">' + s.num + "번 " + esc(s.name) + "</button>"
+      : showStudent && r.orphanName ? '<span class="badge gray">' + esc(r.orphanName) + " · 보관 기록</span>" : "") +
     '<button class="star-btn ' + (r.star ? "on" : "") + '" data-act="toggle-star" data-id="' + r.id + '" title="생기부 후보" aria-label="생기부 후보 표시">' + ICONS.star + "</button>" +
     "</div>" +
     (r.tags && r.tags.length ? '<div class="tags">' + r.tags.map(t => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" : "") +
@@ -1335,12 +1397,12 @@ function viewHome() {
     .filter(x => x.d && daysSince(x.d) >= 30)
     .sort((a, b) => a.d.localeCompare(b.d)).slice(0, 4);
   const backupDays = DB.meta.lastBackupAt ? daysSince(DB.meta.lastBackupAt.slice(0, 10)) : null;
-  const backupDue = !DB.meta.sample && (backupDays === null || backupDays >= 14);
+  const backupDue = hasRealStudents() && (backupDays === null || backupDays >= 14);
   return '<div class="page-head"><h1>오늘</h1><p class="sub">' + dateLine + "</p></div>" +
   (!DB.meta.onboardDone
     ? '<div class="hint-card"><span class="h-ic">' + ICONS.spark + '</span><div style="flex:1">' +
       "<h3>이렇게 쓰면 빨라요.</h3><p>상담 직후에는 <b>상담 기록하기</b>, 전화 메모는 <b>빠른 메모</b>로 던져 두고 <b>정리</b>에서 분류하세요. " +
-      "학생 검색은 초성(ㄱㅊㅇ)도 됩니다. 지금 보이는 학생은 가짜 데이터예요.</p></div>" +
+      "학생 검색은 초성(ㄱㅊㅇ)도 됩니다." + (dummyStudents().length ? " 지금 명단에 가짜 학생 " + dummyStudents().length + "명이 섞여 있어요." : "") + "</p></div>" +
       '<button class="btn quiet" data-act="dismiss-onboard" aria-label="안내 닫기">' + ICONS.x + "</button></div>"
     : "") +
   (todaySlots.length
@@ -1356,7 +1418,7 @@ function viewHome() {
     '<span class="spacer"></span>' +
     (inboxN ? '<button class="section-link" data-act="nav" data-view="inbox">정리할 메모 ' + inboxN + "건 →</button>" : "") +
     '<button class="section-link" data-act="nav" data-view="followups">후속 조치 →</button></div>' +
-    (nothing ? '<div class="empty"><div class="e-ic">' + ICONS.checkMark + '</div><div class="e-title">오늘 챙길 일이 없어요</div>후속 확인도, 미상담 학생도 없습니다.</div>' : "") +
+    (!DB.students.length ? '<div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">명단이 비어 있어요</div>엑셀·PDF·한글 명단 파일을 가져오면 1번부터 번호가 맞아요.</div>' : nothing ? '<div class="empty"><div class="e-ic">' + ICONS.checkMark + '</div><div class="e-title">오늘 챙길 일이 없어요</div>후속 확인도, 미상담 학생도 없습니다.</div>' : "") +
     overdue.map(r => focusRow(r, "", "후속 확인 " + fmtDate(r.followDate) + " 지남")).join("") +
     upcoming.slice(0, 4).map(r => focusRow(r, "soon", "후속 확인 " + fmtDate(r.followDate))).join("") +
     (notCounseled.length
@@ -1370,8 +1432,12 @@ function viewHome() {
           '<button class="name-chip" data-act="add-record" data-id="' + x.st.id + '">' + x.st.num + "번 " + esc(x.st.name) +
           " · " + daysSince(x.d) + "일</button>").join("") + "</div>"
       : "") +
-    '<div class="today-actions"><button class="btn primary" data-act="home-add-record">' + ICONS.pencil + '상담 기록하기</button>' +
-    '<button class="btn" data-act="quick-memo">빠른 메모</button></div>' +
+    (DB.students.length
+      ? '<div class="today-actions"><button class="btn primary" data-act="home-add-record">' + ICONS.pencil + '상담 기록하기</button>' +
+        '<button class="btn" data-act="quick-memo">빠른 메모</button></div>'
+      : '<div class="today-actions"><button class="btn primary" data-act="import-file-open">명단 파일 가져오기</button>' +
+        '<button class="btn" data-act="bulk-add">명단 붙여넣기</button>' +
+        '<button class="btn" data-act="add-student">학생 추가</button></div>') +
     (backupDue
       ? '<div class="quiet-line"><span class="q-dot"></span><span>' +
         (backupDays === null ? "아직 백업한 적이 없어요." : "백업한 지 " + backupDays + "일 지났어요.") +
@@ -1413,7 +1479,7 @@ function viewStudents() {
   '<button class="btn" data-act="nav" data-view="roster">명단 관리 · 파일 가져오기</button></div>' +
   (DB.students.length
     ? '<div class="group" id="student-list">' + studentsSorted().map(studentRow).join("") + "</div>"
-    : '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">아직 학생이 없어요</div>명렬표를 복사해 붙여넣으면 한 번에 등록됩니다.<br><button class="btn primary" data-act="bulk-add">명단 붙여넣기</button></div></div>');
+    : '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">아직 학생이 없어요</div>명단 파일을 가져오거나 명렬표를 복사해 붙여넣으면 한 번에 등록됩니다.<br><button class="btn primary" data-act="import-file-open">파일에서 가져오기</button> <button class="btn" data-act="bulk-add">명단 붙여넣기</button></div></div>');
 }
 function bindStudentSearch() {
   const input = $("#student-search"); if (!input) return;
@@ -1475,11 +1541,206 @@ function viewStudentDetail() {
 }
 
 
-/* ---------- 명단 관리 (설정) ---------- */
+/* ---------- 명단 관리 (설정) + 무결성 ---------- */
+function rosterIssues() {
+  const byNum = new Map(), bySid = new Map();
+  DB.students.forEach(st => {
+    if (!byNum.has(st.num)) byNum.set(st.num, []);
+    byNum.get(st.num).push(st);
+    if (st.sid) {
+      if (!bySid.has(st.sid)) bySid.set(st.sid, []);
+      bySid.get(st.sid).push(st);
+    }
+  });
+  const dupNums = [...byNum.entries()].filter(([, v]) => v.length > 1).map(([n]) => n).sort((a, b) => a - b);
+  const maxNum = DB.students.reduce((m, st) => Math.max(m, st.num || 0), 0);
+  const missingNums = [];
+  if (maxNum > 0 && maxNum <= 200)
+    for (let n = 1; n <= maxNum; n++) if (!byNum.has(n)) missingNums.push(n);
+  const dupSids = [...bySid.entries()].filter(([, v]) => v.length > 1).map(([v]) => v);
+  return {
+    dupNums, missingNums, dupSids,
+    dupNumIds: new Set(dupNums.flatMap(n => byNum.get(n).map(st => st.id))),
+    dupSidIds: new Set(dupSids.flatMap(v => bySid.get(v).map(st => st.id))),
+    noSid: DB.students.filter(st => !st.sid),
+    noContact: DB.students.filter(st => !st.phone && !st.parentPhone),
+    dummy: dummyStudents()
+  };
+}
+function rosterVisible() {
+  let list = [...DB.students];
+  if (rosterSort === "sid")
+    list.sort((a, b) => (a.sid || "￿").localeCompare(b.sid || "￿", undefined, {numeric: true}) || a.num - b.num);
+  else if (rosterSort === "name")
+    list.sort((a, b) => a.name.localeCompare(b.name, "ko") || a.num - b.num);
+  else list.sort((a, b) => a.num - b.num || a.name.localeCompare(b.name, "ko"));
+  if (!rosterFilter) return list;
+  const iss = rosterIssues();
+  const keep = {
+    dupNum: st => iss.dupNumIds.has(st.id),
+    missingNum: st => iss.missingNums.some(n => Math.abs(st.num - n) === 1),
+    dupSid: st => iss.dupSidIds.has(st.id),
+    noSid: st => !st.sid,
+    noContact: st => !st.phone && !st.parentPhone,
+    dummy: st => !!st.sample
+  }[rosterFilter];
+  return keep ? list.filter(keep) : list;
+}
+function rosterCounts(ids) {
+  const set = new Set(ids);
+  return {
+    students: ids.length,
+    records: DB.records.filter(r => set.has(r.studentId)).length,
+    slots: ids.filter(id => (DB.meta.schedule || {})[id]).length
+  };
+}
+/* 학생 삭제 공통: 기록 함께 삭제 / 기록만 보관(검색에만 남음), 실행 취소 복원 */
+async function performDeleteStudents(ids, keepRecords, label) {
+  const set = new Set(ids);
+  const goneStudents = DB.students.filter(st => set.has(st.id));
+  const goneRecords = DB.records.filter(r => set.has(r.studentId));
+  const goneSlots = {};
+  ids.forEach(id => { if (DB.meta.schedule[id]) goneSlots[id] = DB.meta.schedule[id]; });
+  const prevRecent = [...DB.meta.recent], prevSample = DB.meta.sample;
+  const prevInbox = new Map(goneRecords.map(r => [r.id, !!r.inbox]));
+  DB.students = DB.students.filter(st => !set.has(st.id));
+  if (keepRecords) {
+    const nameOf = {};
+    goneStudents.forEach(st => { nameOf[st.id] = st.num + "번 " + st.name; });
+    goneRecords.forEach(r => { r.orphanName = nameOf[r.studentId] || "지운 학생"; r.inbox = false; });
+  } else {
+    DB.records = DB.records.filter(r => !set.has(r.studentId));
+  }
+  ids.forEach(id => { delete DB.meta.schedule[id]; rosterSelected.delete(id); });
+  DB.meta.recent = DB.meta.recent.filter(id => !set.has(id));
+  DB.meta.sample = DB.students.some(st => st.sample);
+  if (set.has(currentStudentId)) currentView = "roster";
+  await Store.save(); render();
+  toast(label, {actionLabel: "실행 취소", duration: 10000, onAction: async () => {
+    DB.students.push(...goneStudents);
+    if (keepRecords) goneRecords.forEach(r => { delete r.orphanName; r.inbox = prevInbox.get(r.id); });
+    else DB.records.push(...goneRecords);
+    Object.assign(DB.meta.schedule, goneSlots);
+    DB.meta.recent = prevRecent; DB.meta.sample = prevSample;
+    await saveAndRender("삭제를 취소했습니다. 명단이 그대로 돌아왔어요.");
+  }});
+}
+function deleteStudentsModal(ids, title) {
+  const targets = ids.map(studentById).filter(Boolean);
+  if (!targets.length) return;
+  const c = rosterCounts(ids);
+  const names = targets.slice(0, 5).map(st => st.num + "번 " + st.name).join(", ") +
+    (targets.length > 5 ? " 외 " + (targets.length - 5) + "명" : "");
+  const countsHtml = '<div class="del-counts">학생 <b>' + c.students + '명</b> · 연결된 기록 <b>' +
+    c.records + '건</b> · 상담 일정 <b>' + c.slots + '건</b><br>' +
+    '<span class="muted">' + esc(names) + "</span></div>";
+  const step1 = () => {
+    openModal("<h2>" + esc(title) + "</h2>" + countsHtml +
+      '<label class="flabel">연결된 기록은 어떻게 할까요?</label>' +
+      '<div class="mode-cards" role="radiogroup" aria-label="기록 처리">' +
+        '<label><input type="radio" name="del-records" value="delete" checked>' +
+          '<span class="m-title">기록도 함께 삭제</span>' +
+          '<span class="m-desc">학생과 기록 ' + c.records + '건이 모두 사라집니다. 명단을 새로 시작할 때 알맞아요.</span></label>' +
+        '<label><input type="radio" name="del-records" value="keep">' +
+          '<span class="m-title">기록만 보관</span>' +
+          '<span class="m-desc">학생만 지우고 기록은 검색에서만 볼 수 있게 남깁니다. 홈·후속 조치에서는 빠집니다.</span></label>' +
+      "</div>" +
+      '<p class="small muted">지운 뒤에도 잠깐 뜨는 <b>실행 취소</b>로 되돌릴 수 있어요.</p>' +
+      '<div class="row modal-btns"><button type="button" class="btn" data-act="close-modal">취소</button>' +
+      '<span class="spacer"></span><button type="button" class="btn danger" id="del-next">삭제하기</button></div>');
+    $("#del-next").addEventListener("click", () => {
+      const keep = document.querySelector('input[name="del-records"]:checked').value === "keep";
+      step2(keep);
+    });
+  };
+  const step2 = keep => {
+    openModal("<h2>정말 지울까요?</h2>" + countsHtml +
+      '<p class="small muted">' + (keep
+        ? "학생 " + c.students + "명과 상담 일정 " + c.slots + "건이 지워지고, 기록 " + c.records + "건은 보관됩니다."
+        : "학생 " + c.students + "명, 기록 " + c.records + "건, 상담 일정 " + c.slots + "건이 모두 지워집니다.") +
+      " 실행 취소는 삭제 직후에만 가능합니다.</p>" +
+      '<div class="row modal-btns"><button type="button" class="btn" id="del-back">돌아가기</button>' +
+      '<span class="spacer"></span><button type="button" class="btn danger" id="del-confirm">' +
+      c.students + "명 삭제</button></div>");
+    $("#del-back").addEventListener("click", step1);
+    $("#del-confirm").addEventListener("click", async () => {
+      $("#modal-root").innerHTML = "";
+      await performDeleteStudents(ids, keep,
+        c.students + "명을 삭제했습니다." + (keep && c.records ? " 기록 " + c.records + "건은 보관했어요." : ""));
+    });
+  };
+  step1();
+}
+function renumberPlan(basis) {
+  const list = [...DB.students].sort((a, b) => basis === "name"
+    ? a.name.localeCompare(b.name, "ko") || a.num - b.num
+    : (a.sid || "￿").localeCompare(b.sid || "￿", undefined, {numeric: true}) || a.num - b.num);
+  return list.map((st, i) => ({st, from: st.num, to: i + 1}));
+}
+function renumberModal() {
+  if (!DB.students.length) { toast("명단이 비어 있어요. 먼저 학생을 등록해 주세요."); return; }
+  const draw = basis => {
+    const plan = renumberPlan(basis);
+    const changed = plan.filter(x => x.from !== x.to);
+    openModal('<h2>번호 자동 재정렬</h2>' +
+      '<p class="small muted">전체 ' + plan.length + '명(전학·졸업 포함)의 번호를 1번부터 다시 매깁니다. 기록과 일정은 학생을 따라 그대로 유지돼요.</p>' +
+      '<label class="flabel">기준</label><div class="seg" role="radiogroup" aria-label="재정렬 기준">' +
+        '<label><input type="radio" name="renum-basis" value="sid"' + (basis === "sid" ? " checked" : "") + ">학번순</label>" +
+        '<label><input type="radio" name="renum-basis" value="name"' + (basis === "name" ? " checked" : "") + ">이름순</label></div>" +
+      (changed.length
+        ? '<p class="small" style="font-weight:750;margin:14px 0 0">' + changed.length + '명의 번호가 바뀝니다.</p>' +
+          '<div class="renum-list">' + changed.slice(0, 40).map(x =>
+            '<div class="rr"><span class="old">' + x.from + '번 →</span><span class="new">' + x.to + "번</span>" +
+            "<span>" + esc(x.st.name) + (x.st.sid ? ' <span class="muted">학번 ' + esc(x.st.sid) + "</span>" : "") + "</span></div>").join("") +
+          (changed.length > 40 ? '<div class="rr"><span class="muted">외 ' + (changed.length - 40) + "명</span></div>" : "") + "</div>"
+        : '<p class="small muted" style="margin:14px 0">이미 ' + (basis === "sid" ? "학번순" : "이름순") + "으로 1번부터 맞아 있어요. 바꿀 번호가 없습니다.</p>") +
+      '<div class="row modal-btns"><button type="button" class="btn" data-act="close-modal">취소</button>' +
+      '<span class="spacer"></span><button type="button" class="btn primary" id="renum-confirm"' +
+      (changed.length ? "" : " disabled") + ">이대로 재정렬</button></div>");
+    document.querySelectorAll('input[name="renum-basis"]').forEach(r =>
+      r.addEventListener("change", () => draw(r.value)));
+    const btn = $("#renum-confirm");
+    if (btn && changed.length) btn.addEventListener("click", async () => {
+      const prev = plan.map(x => ({id: x.st.id, num: x.from}));
+      plan.forEach(x => { x.st.num = x.to; });
+      $("#modal-root").innerHTML = "";
+      await Store.save(); render();
+      toast("번호를 " + (basis === "sid" ? "학번순" : "이름순") + "으로 1~" + plan.length + "번까지 다시 매겼어요.",
+        {actionLabel: "실행 취소", duration: 10000, onAction: async () => {
+          prev.forEach(x => { const st = studentById(x.id); if (st) st.num = x.num; });
+          await saveAndRender("재정렬을 취소했습니다.");
+        }});
+    });
+  };
+  draw(DB.students.some(st => st.sid) ? "sid" : "name");
+}
 function viewRoster() {
-  const rows = sortedStudents().map(st =>
-    '<div class="roster-row"><span class="r-num">' + st.num + '</span>' +
+  const total = DB.students.length;
+  const active = activeStudents().length;
+  const iss = rosterIssues();
+  const visible = rosterVisible();
+  const selVisible = visible.filter(st => rosterSelected.has(st.id)).length;
+  const warnChip = (key, label, n, detail) => n
+    ? '<button data-act="roster-filter" data-filter="' + key + '"' +
+      (rosterFilter === key ? ' class="on"' : "") + ">" + label + " <b>" + n + "</b>" +
+      (detail ? ' <span style="font-weight:600">' + esc(detail) + "</span>" : "") + "</button>" : "";
+  const warns =
+    warnChip("dupNum", "번호 중복", iss.dupNumIds.size, iss.dupNums.map(n => n + "번").join("·")) +
+    warnChip("missingNum", "번호 누락", iss.missingNums.length, iss.missingNums.slice(0, 6).map(n => n + "번").join("·")) +
+    warnChip("dupSid", "학번 중복", iss.dupSidIds.size, iss.dupSids.join("·")) +
+    warnChip("noSid", "학번 없음", iss.noSid.length) +
+    warnChip("noContact", "연락처 없음", iss.noContact.length) +
+    warnChip("dummy", "가짜 학생", iss.dummy.length);
+  const sortChip = (v, label) => '<button data-act="roster-sort" data-sort="' + v + '"' +
+    (rosterSort === v ? ' class="on"' : "") + ">" + label + "</button>";
+  const rows = visible.map(st =>
+    '<div class="roster-row' + (rosterSelected.has(st.id) ? " selected" : "") + '">' +
+    '<label class="r-check"><input type="checkbox" data-roster-check="' + st.id + '"' +
+      (rosterSelected.has(st.id) ? " checked" : "") +
+      ' aria-label="' + esc(st.name) + ' 선택"></label>' +
+    '<span class="r-num">' + st.num + '</span>' +
     '<span class="r-main"><span class="r-name">' + esc(st.name) +
+      (st.sample ? ' <span class="badge warn">가짜</span>' : "") +
       (!isActive(st) ? ' <span class="badge gray">' + esc(st.status) + "</span>" : "") + "</span>" +
     '<div class="r-sub">' + (st.sid ? "학번 " + esc(st.sid) + " · " : "학번 없음 · ") +
       "학생 " + esc(maskPhone(st.phone)) + " · 학부모" + (st.parentRel ? "(" + esc(st.parentRel) + ")" : "") +
@@ -1490,16 +1751,49 @@ function viewRoster() {
     '<button class="btn small quiet danger-q" data-act="delete-student" data-id="' + st.id + '">삭제</button></span></div>'
   ).join("");
   return '<button class="back-link" data-act="nav" data-view="students">' + ICONS.chevL + "학생 목록</button>" +
-  '<div class="page-head"><h1>명단 관리</h1><p class="sub">번호 · 학번 · 이름 · 학생/학부모 전화번호를 관리합니다.<br>' +
-  '엑셀 · PDF · 한글 파일에서 자동으로 읽어올 수도 있어요.</p></div>' +
-  '<div class="row" style="margin-bottom:26px">' +
+  '<div class="page-head"><h1>명단 관리</h1><p class="sub">전체 ' + total + "명 · 재학 " + active + "명" +
+    (total !== active ? " · 전학·졸업 " + (total - active) + "명" : "") +
+    " · 기록 " + DB.records.length + "건<br>번호 · 학번 · 이름 · 학생/학부모 전화번호를 관리합니다. " +
+    "엑셀 · PDF · 한글 파일에서 자동으로 읽어올 수도 있어요.</p></div>" +
+  '<div class="row" style="margin-bottom:6px">' +
     '<button class="btn primary" data-act="import-file-open">파일에서 가져오기</button>' +
     '<button class="btn" data-act="add-student">학생 추가</button>' +
     '<button class="btn" data-act="bulk-add">명단 붙여넣기</button>' +
-    '<button class="btn" data-act="export-roster">명단 CSV 저장</button></div>' +
-  (DB.students.length
-    ? '<div class="group">' + rows + "</div>"
-    : '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">아직 학생이 없어요</div>파일을 가져오거나 명단을 붙여넣어 시작하세요.</div></div>');
+    (total ? '<button class="btn" data-act="renumber-open">번호 재정렬</button>' : "") +
+    (total ? '<button class="btn" data-act="export-roster">명단 CSV 저장</button>' : "") + "</div>" +
+  (iss.dummy.length
+    ? '<div class="dummy-banner"><span class="tx">' +
+      (iss.dummy.length === total
+        ? "지금 명단은 전부 <b>가짜 학생 " + total + "명</b>이에요. 실제 명단을 가져올 때 <b>기존 명단 교체</b>를 고르면 번호가 1번부터 맞아요."
+        : "가짜 학생 <b>" + iss.dummy.length + "명</b>이 실제 명단과 섞여 있어요. 번호가 어긋난 원인일 수 있으니 가짜만 지우고 번호를 재정렬하세요.") +
+      '</span><button class="btn" data-act="roster-delete-dummy">가짜 학생 ' + iss.dummy.length + "명 지우기</button></div>"
+    : "") +
+  (warns ? '<div class="warn-chips" aria-label="명단 점검">' + warns +
+      (rosterFilter ? '<button data-act="roster-filter" data-filter="">전체 보기</button>' : "") + "</div>" +
+      '<p class="small muted" style="margin:2px 0 0">점검 항목을 누르면 해당 학생만 보여요. 다시 누르면 전체로 돌아갑니다.</p>'
+    : (total ? '<p class="small muted" style="margin:14px 0 0;font-weight:700">명단 점검 · 번호·학번에 문제가 없어요.</p>' : "")) +
+  (total
+    ? '<div class="roster-toolbar">' +
+        '<label class="checkline" style="margin:0"><input type="checkbox" id="roster-check-all"' +
+          (visible.length && selVisible === visible.length ? " checked" : "") + "> 전체 선택</label>" +
+        '<span class="sel-count">' + (rosterSelected.size ? rosterSelected.size + "명 선택됨" : "") + "</span>" +
+        '<button class="btn small danger" data-act="roster-delete-selected"' +
+          (rosterSelected.size ? "" : " disabled") + ">선택 삭제</button>" +
+        '<span class="spacer"></span>' +
+        '<div class="sort-chips" style="margin:0">' + sortChip("num", "번호순") + sortChip("sid", "학번순") + sortChip("name", "이름순") + "</div>" +
+      "</div>" +
+      (rosterFilter ? '<p class="small" style="font-weight:750;margin:8px 0 0">점검 항목에 해당하는 ' + visible.length + "명만 보고 있어요.</p>" : "") +
+      (visible.length ? '<div class="group">' + rows + "</div>"
+                      : '<div class="card"><div class="empty"><div class="e-title">해당하는 학생이 없어요</div>점검 항목을 다시 눌러 전체 명단을 보세요.</div></div>') +
+      '<div class="danger-zone"><span class="tx"><b>명단 전체 삭제</b> · 학생 ' + total + "명, 연결된 기록 " +
+        DB.records.filter(r => studentById(r.studentId)).length + "건, 상담 일정 " +
+        Object.keys(DB.meta.schedule || {}).length + "건을 한 번에 정리합니다. 기록만 남기는 선택도 있어요.</span>" +
+        '<button class="btn danger" data-act="roster-delete-all">명단 전체 삭제</button></div>'
+    : '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">아직 학생이 없어요</div>' +
+      "파일을 가져오거나 명단을 붙여넣어 시작하세요. 가져온 명단은 1번부터 번호가 맞아요.<br>" +
+      '<button class="btn primary" data-act="import-file-open">파일에서 가져오기</button> ' +
+      '<button class="btn" data-act="bulk-add">명단 붙여넣기</button> ' +
+      '<button class="btn" data-act="add-student">학생 추가</button></div></div>');
 }
 
 /* ---------- 학부모 상담 주간 체크리스트 ---------- */
@@ -1538,7 +1832,7 @@ function viewChecklist() {
     '<div class="progress"><div style="width:' + pct + '%"></div></div>' +
     (unassigned ? '<p class="small muted" style="margin:10px 0 0;font-weight:650">일정 미배정 ' + unassigned + '명 — 각 학생 행에서 상담 일정을 잡으세요.</p>' : "") +
     "</div>" +
-  '<div class="group">' + students.map(s => {
+  (students.length ? '<div class="group">' + students.map(s => {
     const ok = doneIds.has(s.id);
     const last = recordsOf(s.id).find(r => r.type === "학부모 상담·연락" && r.date >= from && r.date <= to);
     const slot = (DB.meta.schedule || {})[s.id];
@@ -1555,7 +1849,8 @@ function viewChecklist() {
             '<button class="btn small" data-act="slot-assign" data-id="' + s.id + '">' + (slot ? "일정 변경" : "일정 잡기") + "</button>" +
             '<button class="btn small primary" data-act="checklist-record" data-id="' + s.id + '">기록하기</button></span>') +
       "</div>";
-  }).join("") + "</div>";
+  }).join("") + "</div>"
+  : '<div class="card"><div class="empty"><div class="e-ic">' + ICONS.users + '</div><div class="e-title">명단이 비어 있어요</div>학생 명단을 먼저 등록하면 상담주간 체크리스트가 만들어져요.<br><button class="btn primary" data-act="import-file-open">명단 파일 가져오기</button> <button class="btn" data-act="nav" data-view="roster">명단 관리</button></div></div>');
 }
 
 
@@ -1596,11 +1891,11 @@ function viewInbox() {
 /* ---------- 후속 조치 전용 뷰 ---------- */
 function viewFollowups() {
   const t = todayISO(0);
-  const pending = DB.records.filter(r => r.followDate && !r.followDone)
+  const pending = DB.records.filter(r => r.followDate && !r.followDone && studentById(r.studentId))
     .sort((a, b) => a.followDate.localeCompare(b.followDate));
   const over = pending.filter(r => r.followDate < t);
   const soon = pending.filter(r => r.followDate >= t);
-  const doneRecent = DB.records.filter(r => r.followDone && r.followDate)
+  const doneRecent = DB.records.filter(r => r.followDone && r.followDate && studentById(r.studentId))
     .sort((a, b) => b.followDate.localeCompare(a.followDate)).slice(0, 5);
   const row = r => {
     const st = studentById(r.studentId);
@@ -1661,16 +1956,17 @@ function viewStats() {
     (tagCounts.length ? '<div class="card"><div class="card-head"><h2 class="sec">주제별</h2></div>' +
       tagCounts.map(x => bar(x.label, x.n, maxTag)).join("") + "</div>" : "") +
     '<div class="card"><div class="card-head"><h2 class="sec">학생별 상담 횟수</h2></div>' +
-      perStudent.map(x => '<button class="focus-row" data-act="open-student" data-id="' + x.st.id + '">' +
+      (perStudent.length ? perStudent.map(x => '<button class="focus-row" data-act="open-student" data-id="' + x.st.id + '">' +
         '<span class="dot' + (x.n ? " soon" : "") + '"></span><span class="fr-main">' +
         '<span class="fr-title">' + x.st.num + "번 " + esc(x.st.name) + " · " + x.n + "회</span>" +
         '<div class="fr-sub">' + staleLabel(x.st.id) + "</div></span>" +
-        '<span style="color:var(--faint);display:flex">' + ICONS.chevR + "</span></button>").join("") + "</div>";
+        '<span style="color:var(--faint);display:flex">' + ICONS.chevR + "</span></button>").join("")
+        : '<div class="empty">명단이 비어 있어요.</div>') + "</div>";
 }
 
 function viewStar() {
   const inScope = r => starScope === "all" || r.date >= DB.meta.semesterStart;
-  const starred = DB.records.filter(r => r.star && inScope(r));
+  const starred = DB.records.filter(r => r.star && inScope(r) && studentById(r.studentId));
   const chip = (v, label) => '<button data-act="star-scope" data-scope="' + v + '"' +
     (starScope === v ? ' class="on"' : "") + ">" + label + "</button>";
   let html = '<div class="page-head"><h1>생기부</h1>' +
@@ -1734,7 +2030,8 @@ function bindRecordSearch() {
     const hits = DB.records.filter(r => {
       const s = studentById(r.studentId);
       return r.content.includes(q) || (r.action || "").includes(q) ||
-             (s && matchStudent(s, q)) || (r.tags || []).some(t => t.includes(q)) ||
+             (s && matchStudent(s, q)) || (r.orphanName || "").includes(q) ||
+             (r.tags || []).some(t => t.includes(q)) ||
              r.type.includes(q);
     }).sort((a, b) => b.date.localeCompare(a.date));
     $("#search-results").innerHTML = hits.length
@@ -1751,10 +2048,12 @@ function viewMore() {
     '<span class="tx">' + title + '<span class="d">' + desc + '</span></span>' +
     '<span class="chev">' + ICONS.chevR + "</span></button>";
   return '<div class="page-head"><h1>더보기</h1></div>' +
-  (DB.meta.sample
-    ? '<div class="card sample-card"><h2 class="sec">실제 명단으로 시작하기</h2>' +
-      '<p class="sec-note">지금은 가짜 학생 ' + DB.students.length + '명이 들어 있어요. 가짜 데이터를 모두 지우고 빈 상태에서 우리 반 명단을 등록할 수 있습니다. 비밀번호는 그대로 유지됩니다.</p>' +
-      '<div class="today-actions"><button class="btn primary" data-act="start-fresh">가짜 데이터 지우고 시작</button></div></div>'
+  (dummyStudents().length
+    ? '<div class="card sample-card"><h2 class="sec">가짜 학생 정리하기</h2>' +
+      '<p class="sec-note">가짜 학생 ' + dummyStudents().length + '명이 명단에 섞여 있어요' +
+      (hasRealStudents() ? ". 실제 학생은 그대로 두고 가짜만 지울 수 있습니다." : ". 가짜 데이터를 지우고 빈 상태에서 우리 반 명단을 등록할 수 있습니다.") +
+      ' 비밀번호는 그대로 유지됩니다.</p>' +
+      '<div class="today-actions"><button class="btn primary" data-act="start-fresh">가짜 학생 ' + dummyStudents().length + '명 지우기</button></div></div>'
     : "") +
   '<div class="group">' +
     row(ICONS.users, "green", "명단 관리 · 파일 가져오기", "번호·학번·이름·전화번호 관리, 엑셀·PDF·한글 파일 자동 인식.", "go-roster") +
@@ -1854,7 +2153,7 @@ function modalButtons(saveLabel) {
 }
 
 function studentFormModal(student) {
-  const s = student || {num: (DB.students.reduce((m, x) => Math.max(m, x.num), 0) + 1), sid: "", name: "", phone: "", parentPhone: "", parentRel: "어머니", contactMemo: ""};
+  const s = student || {num: (DB.students.reduce((m, x) => Math.max(m, x.num), 0) + 1), sid: "", name: "", phone: "", parentPhone: "", parentRel: "", contactMemo: ""};
   openModal("<h2>" + (student ? "학생 정보 수정" : "학생 추가") + '</h2><form id="student-form" novalidate>' +
     '<div class="form-err" id="form-err" role="alert"></div>' +
     '<label class="flabel" for="sf-num">번호</label><input type="number" id="sf-num" name="num" value="' + s.num + '" min="1" inputmode="numeric">' +
@@ -1862,6 +2161,7 @@ function studentFormModal(student) {
     '<label class="flabel" for="sf-name">이름</label><input type="text" id="sf-name" name="name" value="' + esc(s.name) + '" autocomplete="off">' +
     '<label class="flabel" for="sf-phone">학생 연락처</label><input type="tel" id="sf-phone" name="phone" value="' + esc(s.phone) + '" placeholder="010-0000-0000" autocomplete="off">' +
     '<label class="flabel" for="sf-rel">학부모 관계</label><select id="sf-rel" name="parentRel">' +
+      '<option value=""' + (!s.parentRel ? " selected" : "") + '>선택 안 함</option>' +
       ["어머니", "아버지", "보호자", "기타"].map(r =>
         '<option' + (s.parentRel === r ? " selected" : "") + ">" + r + "</option>").join("") + "</select>" +
     '<label class="flabel" for="sf-pphone">학부모 연락처</label><input type="tel" id="sf-pphone" name="parentPhone" value="' + esc(s.parentPhone) + '" placeholder="010-0000-0000" autocomplete="off">' +
@@ -1899,8 +2199,11 @@ function parseBulk(text) {
     const t = line.trim();
     if (!t) return;
     const cells = t.split(/\t|,/).map(c => c.trim()).filter(Boolean);
-    let num, name, phone = "", parentPhone = "";
-    if (cells.length >= 2 && /^\d+$/.test(cells[0])) {
+    let num, name, phone = "", parentPhone = "", sid = "";
+    if (cells.length >= 3 && /^\d{1,2}$/.test(cells[0]) && /^\d{4,6}$/.test(cells[1])) {
+      num = Number(cells[0]); sid = cells[1]; name = cells[2];
+      phone = cells[3] || ""; parentPhone = cells[4] || "";
+    } else if (cells.length >= 2 && /^\d+$/.test(cells[0])) {
       num = Number(cells[0]); name = cells[1];
       phone = cells[2] || ""; parentPhone = cells[3] || "";
     } else {
@@ -1908,48 +2211,100 @@ function parseBulk(text) {
       if (m) { num = Number(m[1]); name = m[2].trim(); }
     }
     if (!num || !name) { problems.push((i + 1) + "줄: " + t); return; }
-    rows.push({num, name, phone, parentPhone});
+    rows.push({num, sid, name, phone, parentPhone});
   });
   return {rows, problems};
 }
 function bulkAddModal() {
-  openModal('<h2>명단 붙여넣기</h2><p class="small muted">한 줄에 한 명씩 붙여넣으세요. 엑셀에서 복사한 표(번호·이름·학생 연락처·학부모 연락처)도 그대로 됩니다. 이미 있는 번호는 건너뜁니다.</p>' +
+  const recommended = importDefaultMode([]);
+  openModal('<h2>명단 붙여넣기</h2><p class="small muted">한 줄에 한 명씩 붙여넣으세요. 엑셀에서 복사한 표(번호·학번·이름·학생 연락처·학부모 연락처)도 그대로 됩니다.</p>' +
     '<form id="bulk-form" novalidate><div class="form-err" id="form-err" role="alert"></div>' +
+    '<label class="flabel">가져오는 방식</label><div class="mode-cards" role="radiogroup" aria-label="가져오는 방식">' +
+      '<label><input type="radio" name="bulk-mode" value="replace"' + (recommended === "replace" ? " checked" : "") +
+        '><span class="m-title">기존 명단 교체</span>' + (recommended === "replace" && DB.students.length ? '<span class="m-rec">추천</span>' : "") +
+        '<span class="m-desc">기존 ' + DB.students.length + '명을 지우고 이 명단만 등록합니다. 번호가 1번부터 맞아요.</span></label>' +
+      '<label><input type="radio" name="bulk-mode" value="append"' + (recommended === "append" ? " checked" : "") +
+        '><span class="m-title">기존 명단에 추가</span>' +
+        '<span class="m-desc">기존 명단은 그대로 두고 뒤에 붙입니다. 번호가 겹치는 줄은 건너뛰어요.</span></label>' +
+    "</div>" +
     '<label class="flabel" for="bulk-lines">명단</label>' +
-    '<textarea name="lines" id="bulk-lines" placeholder="1 김하늘&#10;2 이도윤&#10;3 박서연" style="min-height:170px"></textarea>' +
+    '<textarea name="lines" id="bulk-lines" placeholder="1 20501 김하늘&#10;2 20502 이도윤&#10;3 20503 박서연" style="min-height:170px"></textarea>' +
     '<p class="small muted" id="bulk-preview" aria-live="polite"></p>' +
-    modalButtons("명단 추가") + "</form>");
+    modalButtons("명단 등록") + "</form>");
   const ta = $("#bulk-lines"), prev = $("#bulk-preview");
-  const update = () => {
+  const modeOf = () => document.querySelector('input[name="bulk-mode"]:checked').value;
+  const planOf = () => {
     const {rows, problems} = parseBulk(ta.value);
-    const fresh = rows.filter(r => !DB.students.some(s => s.num === r.num));
-    const dup = rows.length - fresh.length;
+    const mode = modeOf();
+    const seen = new Set(), fresh = [], skipped = [];
+    for (const r of rows) {
+      const key = r.sid ? "sid:" + r.sid : "num:" + r.num;
+      if (seen.has(key)) { skipped.push(r); continue; }
+      seen.add(key);
+      if (mode === "append" && DB.students.some(x => x.num === r.num || (r.sid && x.sid === r.sid)))
+        skipped.push(r);
+      else fresh.push(r);
+    }
+    return {rows, problems, fresh, skipped, mode};
+  };
+  const update = () => {
+    const {fresh, skipped, problems, mode} = planOf();
     prev.textContent = !ta.value.trim() ? "" :
-      fresh.length + "명 추가 예정" + (dup ? " · 이미 있는 번호 " + dup + "명 건너뜀" : "") +
+      (mode === "replace"
+        ? "기존 " + DB.students.length + "명을 지우고 " + fresh.length + "명으로 교체 예정 · 번호 " +
+          (fresh.length ? Math.min(...fresh.map(r => r.num)) + "~" + Math.max(...fresh.map(r => r.num)) + "번" : "없음")
+        : fresh.length + "명 추가 예정") +
+      (skipped.length ? " · 중복 " + skipped.length + "명 건너뜀" : "") +
       (problems.length ? " · 읽을 수 없는 줄 " + problems.length + "개" : "");
   };
-  ta.addEventListener("input", update); ta.focus();
+  ta.addEventListener("input", update);
+  document.querySelectorAll('input[name="bulk-mode"]').forEach(r => r.addEventListener("change", update));
+  ta.focus();
   $("#bulk-form").addEventListener("submit", async e => {
     e.preventDefault();
-    const {rows, problems} = parseBulk(ta.value);
-    const fresh = rows.filter(r => !DB.students.some(s => s.num === r.num));
+    const {fresh, skipped, problems, mode} = planOf();
     if (!fresh.length) {
       const er = $("#form-err");
       er.textContent = problems.length
         ? "읽을 수 있는 줄이 없어요. \"1 김하늘\"처럼 번호와 이름을 한 줄에 적어 주세요."
-        : "추가할 학생이 없어요. 명단을 붙여넣어 주세요.";
+        : "등록할 학생이 없어요. 명단을 붙여넣어 주세요.";
       er.classList.add("show"); return;
     }
+    const prevState = {students: DB.students, records: DB.records,
+      schedule: DB.meta.schedule, recent: DB.meta.recent, sample: DB.meta.sample};
+    if (mode === "replace") {
+      DB.students = []; DB.records = []; DB.meta.schedule = {}; DB.meta.recent = [];
+      rosterSelected.clear(); rosterFilter = "";
+    }
     fresh.forEach(r => DB.students.push({id: uid(), num: r.num, sid: r.sid || "", name: r.name,
-      phone: r.phone, parentPhone: r.parentPhone, parentRel: "어머니", contactMemo: "", memo: ""}));
+      phone: r.phone, parentPhone: r.parentPhone, parentRel: "", contactMemo: "", memo: "", status: "재학"}));
+    DB.meta.sample = DB.students.some(st => st.sample);
     $("#modal-root").innerHTML = "";
-    await saveAndRender(fresh.length + "명을 추가했어요." +
-      (problems.length ? " 읽을 수 없는 " + problems.length + "줄은 건너뛰었습니다." : ""));
+    currentView = "roster";
+    await Store.save(); render();
+    toast((mode === "replace" ? "명단을 교체해 " : "") + fresh.length + "명을 등록했어요." +
+      (skipped.length ? " 중복 " + skipped.length + "명 건너뜀." : "") +
+      (problems.length ? " 읽을 수 없는 " + problems.length + "줄 제외." : ""),
+      {actionLabel: "실행 취소", duration: 10000, onAction: async () => {
+        DB.students = prevState.students; DB.records = prevState.records;
+        DB.meta.schedule = prevState.schedule; DB.meta.recent = prevState.recent;
+        DB.meta.sample = prevState.sample;
+        await saveAndRender("붙여넣기를 취소했습니다. 이전 명단으로 돌아왔어요.");
+      }});
   });
 }
 
 
+function guardEmptyRoster() {
+  if (DB.students.length) return false;
+  openModal('<h2>명단이 비어 있어요</h2><p class="small muted">기록할 학생이 아직 없어요. 명단 파일을 가져오거나 학생을 먼저 등록해 주세요. 가져온 명단은 1번부터 번호가 맞아요.</p>' +
+    '<div class="row modal-btns"><button type="button" class="btn" data-act="close-modal">닫기</button><span class="spacer"></span>' +
+    '<button type="button" class="btn" data-act="bulk-add">명단 붙여넣기</button>' +
+    '<button type="button" class="btn primary" data-act="import-file-open">파일에서 가져오기</button></div>');
+  return true;
+}
 function recordFormModal(record, presetStudentId, draft, preset) {
+  if (!record && guardEmptyRoster()) return;
   preset = preset || {};
   const base = record || {studentId: presetStudentId || (sortedStudents()[0] || {}).id,
     type: preset.type || DB.meta.lastType || "학생 상담", date: todayISO(0),
@@ -2073,6 +2428,7 @@ function recordFormModal(record, presetStudentId, draft, preset) {
 
 let quickPickId = null;
 function quickMemoModal(draft) {
+  if (guardEmptyRoster()) return;
   quickPickId = (draft && draft.studentId) ||
     (currentView === "student" ? currentStudentId : null);
   const qtype = (draft && draft.type) || "관찰 메모";
@@ -2229,13 +2585,24 @@ function newSemesterModal() {
     DB.meta.semesterStart = $("#sem-date").value || todayISO(0);
     DB.meta.schedule = {};
     const replace = f.get("roster") === "replace";
+    const prevStudents = DB.students, prevSchedule = DB.meta.schedule, prevRecent = DB.meta.recent;
     if (replace) {
       if (!confirm("지금 명단을 비우고 새 명단으로 교체할까요? 지난 기록은 보관됩니다.")) return;
-      DB.students = []; DB.meta.recent = []; DB.meta.sample = false;
+      const nameOf = {};
+      DB.students.forEach(st => { nameOf[st.id] = st.num + "번 " + st.name; });
+      DB.records.forEach(r => { if (nameOf[r.studentId]) { r.orphanName = nameOf[r.studentId]; r.inbox = false; } });
+      DB.students = []; DB.meta.recent = []; DB.meta.sample = false; rosterSelected.clear();
     }
     $("#modal-root").innerHTML = "";
-    currentView = replace ? "students" : "home";
-    await saveAndRender("새 학기를 시작했습니다. 기준일 " + DB.meta.semesterStart);
+    currentView = replace ? "roster" : "home";
+    await Store.save(); render();
+    toast("새 학기를 시작했습니다. 기준일 " + DB.meta.semesterStart,
+      replace ? {actionLabel: "실행 취소", duration: 10000, onAction: async () => {
+        DB.students = prevStudents; DB.meta.schedule = prevSchedule; DB.meta.recent = prevRecent;
+        DB.records.forEach(r => delete r.orphanName);
+        DB.meta.sample = DB.students.some(st => st.sample);
+        await saveAndRender("새 학기 명단 교체를 취소했습니다.");
+      }} : {});
     if (replace) bulkAddModal();
   });
 }
@@ -2649,25 +3016,155 @@ async function handleImportFile(file) {
     }
   }
 }
+function importDefaultMode(students) {
+  if (!DB.students.length) return "replace";
+  if (dummyStudents().length || DB.meta.sample) return "replace";
+  const nums = new Set(DB.students.map(x => x.num));
+  if (students.some(st => st.name && ((st.num && nums.has(st.num)) || findExisting(st))))
+    return "replace";
+  return "append";
+}
+function sidGaps(students) {
+  const sids = [...new Set(students.map(st => st.sid).filter(v => /^\d+$/.test(v || "")))]
+    .map(Number).sort((a, b) => a - b);
+  if (sids.length < 2) return [];
+  const have = new Set(sids), gaps = [];
+  for (let n = sids[0]; n <= sids[sids.length - 1] && gaps.length < 12; n++)
+    if (!have.has(n)) gaps.push(n);
+  return gaps;
+}
+function computeImportPlan() {
+  const {matrix, mapping, hasHeader, mode, dupPolicy} = importState;
+  const raw = matrixToStudents(matrix, mapping, hasHeader);
+  const valid = raw.filter(st => st.name);
+  const seenInFile = new Set();
+  const rows = raw.map((st, i) => {
+    const row = {st, line: i + (hasHeader ? 2 : 1), action: "add", reason: "", finalNum: 0, existing: null};
+    if (!st.name) { row.action = "invalid"; row.reason = "이름이 없어 제외"; return row; }
+    const key = st.sid ? "sid:" + st.sid : "numname:" + st.num + ":" + st.name;
+    if (seenInFile.has(key)) {
+      row.action = "skip";
+      row.reason = st.sid ? "파일 안에서 학번 " + st.sid + " 중복이라 건너뜀"
+                          : "파일 안에서 같은 번호·이름이 중복이라 건너뜀";
+      return row;
+    }
+    seenInFile.add(key);
+    return row;
+  });
+  const addRows = rows.filter(r => r.action === "add");
+  let renumbered = 0, reassigned = [];
+  if (mode === "replace") {
+    const fileNums = addRows.map(r => r.st.num);
+    const numsOk = addRows.length > 0 && fileNums.every(n => n >= 1) &&
+      new Set(fileNums).size === fileNums.length;
+    if (numsOk) {
+      addRows.forEach(r => { r.finalNum = r.st.num; });
+    } else {
+      const ordered = [...addRows].sort((a, b) =>
+        (a.st.sid || "￿").localeCompare(b.st.sid || "￿", undefined, {numeric: true}));
+      ordered.forEach((r, i) => {
+        r.finalNum = i + 1;
+        if (r.st.num && r.st.num !== r.finalNum) renumbered++;
+        if (!r.st.num) r.reason = "번호가 없어 " + (i + 1) + "번으로 등록";
+      });
+    }
+  } else {
+    const seenNums = new Set(DB.students.map(x => x.num));
+    let nextNum = DB.students.reduce((m, x) => Math.max(m, x.num), 0) + 1;
+    for (const r of addRows) {
+      const existing = findExisting(r.st);
+      if (existing) {
+        r.existing = existing;
+        if (dupPolicy === "overwrite") {
+          r.action = "update"; r.finalNum = existing.num;
+          r.reason = "이미 있는 " + existing.num + "번 " + existing.name + " 정보 갱신";
+        } else {
+          r.action = "skip";
+          r.reason = "이미 있는 학생(" + existing.num + "번 " + existing.name + ")이라 건너뜀";
+        }
+        continue;
+      }
+      if (!r.st.num || seenNums.has(r.st.num)) {
+        r.finalNum = nextNum;
+        r.reason = r.st.num
+          ? r.st.num + "번이 이미 있어 " + nextNum + "번으로 재배정"
+          : "번호가 없어 " + nextNum + "번으로 이어 붙임";
+        reassigned.push(r);
+      } else r.finalNum = r.st.num;
+      seenNums.add(r.finalNum);
+      nextNum = Math.max(nextNum, r.finalNum + 1);
+    }
+  }
+  const finalRows = rows.filter(r => r.action === "add" || r.action === "update");
+  const allNums = mode === "replace"
+    ? finalRows.map(r => r.finalNum)
+    : [...DB.students.map(x => x.num), ...rows.filter(r => r.action === "add").map(r => r.finalNum)];
+  const warnings = [];
+  const gaps = sidGaps(valid);
+  if (gaps.length)
+    warnings.push("학번 " + gaps.join(", ") + "이 파일에 없어요. 빠진 학생인지, 학번이 원래 비는 번호인지 확인하세요.");
+  const noSid = valid.filter(st => !st.sid).length;
+  if (noSid) warnings.push("학번이 없는 학생이 " + noSid + "명이에요.");
+  const noContact = valid.filter(st => !st.phone && !st.parentPhone).length;
+  if (noContact) warnings.push("학생·학부모 연락처가 모두 없는 학생이 " + noContact + "명이에요.");
+  if (mode === "replace" && DB.students.length) {
+    const c = rosterCounts(DB.students.map(st => st.id));
+    warnings.push("교체하면 기존 학생 " + c.students + "명" +
+      (dummyStudents().length ? "(가짜 " + dummyStudents().length + "명 포함)" : "") +
+      "과 그 기록 " + c.records + "건, 상담 일정 " + c.slots + "건이 지워집니다. 가져온 뒤 실행 취소로 되돌릴 수 있어요.");
+    if (renumbered)
+      warnings.push("파일 번호가 겹치거나 비어 있어 " + renumbered + "명의 번호를 학번순 1번부터 다시 매깁니다.");
+  }
+  if (mode === "append" && reassigned.length)
+    warnings.push("번호가 겹치거나 없어 " + reassigned.length + "명이 뒤 번호로 재배정됩니다. " +
+      reassigned.slice(0, 3).map(r => r.st.name + " " + (r.st.num || "없음") + "→" + r.finalNum + "번").join(", ") +
+      (reassigned.length > 3 ? " 외" : "") + ". 기존 명단 뒤에 붙이는 방식이라 번호가 학번 순서와 다를 수 있어요.");
+  return {rows, valid, warnings, renumbered, reassigned,
+    added: rows.filter(r => r.action === "add").length,
+    updated: rows.filter(r => r.action === "update").length,
+    skipped: rows.filter(r => r.action === "skip"),
+    invalid: rows.filter(r => r.action === "invalid"),
+    resultCount: mode === "replace" ? finalRows.length : DB.students.length + rows.filter(r => r.action === "add").length,
+    numRange: allNums.length ? Math.min(...allNums) + "~" + Math.max(...allNums) + "번" : "없음"};
+}
 function showImportPreview(matrix, sourceName) {
   const {mapping, hasHeader} = guessMapping(matrix);
-  importState = {matrix, mapping, hasHeader, sourceName, dupPolicy: "skip"};
+  const students = matrixToStudents(matrix, mapping, hasHeader);
+  importState = {matrix, mapping, hasHeader, sourceName, dupPolicy: "skip",
+    mode: importDefaultMode(students), recommended: importDefaultMode(students)};
   renderImportPreview();
 }
 function renderImportPreview() {
-  const {matrix, mapping, hasHeader, sourceName} = importState;
-  const students = matrixToStudents(matrix, mapping, hasHeader);
-  const valid = students.filter(st => st.name);
-  const invalid = students.length - valid.length;
-  const dups = valid.filter(st => findExisting(st));
+  const {matrix, mapping, hasHeader, sourceName, mode, recommended} = importState;
+  const plan = computeImportPlan();
   const cols = Math.max(...matrix.map(r => r.length), 0);
   const headRow = hasHeader ? matrix[0] : null;
-  const previewRows = (hasHeader ? matrix.slice(1) : matrix).slice(0, 8);
-  importStatus(sourceName + " · " + valid.length + "명 인식" +
-    (dups.length ? " · 이미 있는 학생 " + dups.length + "명" : "") +
-    (invalid ? " · 이름 없는 줄 " + invalid + "개 제외" : "") +
+  const dataRows = hasHeader ? matrix.slice(1) : matrix;
+  const previewIdx = dataRows.map((_, i) => i).slice(0, 30);
+  importStatus(sourceName + " · " + plan.valid.length + "명 인식" +
+    (plan.invalid.length ? " · 이름 없는 줄 " + plan.invalid.length + "개 제외" : "") +
     ". 열이 잘못 인식됐으면 아래에서 바꿔 주세요.");
+  const modeCard = (value, title, desc) =>
+    '<label><input type="radio" name="import-mode" value="' + value + '"' +
+      (mode === value ? " checked" : "") + '><span class="m-title">' + title + "</span>" +
+      (recommended === value && DB.students.length ? '<span class="m-rec">추천</span>' : "") +
+      '<span class="m-desc">' + desc + "</span></label>";
   $("#import-preview").innerHTML =
+    '<label class="flabel">가져오는 방식</label><div class="mode-cards" role="radiogroup" aria-label="가져오는 방식">' +
+      modeCard("replace", "기존 명단 교체",
+        DB.students.length
+          ? "기존 " + DB.students.length + "명을 지우고 이 명단만 등록합니다. 번호가 1번부터 맞아요."
+          : "이 명단을 새 명단으로 등록합니다. 번호가 1번부터 맞아요.") +
+      modeCard("append", "기존 명단에 추가",
+        "기존 " + DB.students.length + "명은 그대로 두고 뒤에 붙입니다. 번호가 겹치면 뒤 번호로 재배정돼요.") +
+    "</div>" +
+    '<div class="import-summary">가져오면 명단은 <b>' + plan.resultCount + "명</b> · 번호 <b>" + plan.numRange + "</b>" +
+      " · 새로 등록 " + plan.added + "명" +
+      (plan.updated ? " · 정보 갱신 " + plan.updated + "명" : "") +
+      (plan.skipped.length ? " · 건너뜀 " + plan.skipped.length + "명" : "") +
+      (plan.invalid.length ? " · 제외 " + plan.invalid.length + "줄" : "") + "</div>" +
+    (plan.warnings.length
+      ? '<div class="import-warns">' + plan.warnings.map(w => "<p>" + esc(w) + "</p>").join("") + "</div>" : "") +
     '<div class="map-table-wrap"><table class="map-table"><thead><tr>' +
     Array.from({length: cols}, (_, i) =>
       "<th><select data-map-col=\"" + i + "\" aria-label=\"" + (i + 1) + "번째 열\">" +
@@ -2675,65 +3172,87 @@ function renderImportPreview() {
         '<option value="' + v + '"' + (mapping[i] === v ? " selected" : "") + ">" + label + "</option>").join("") +
       "</select>" + (headRow ? '<div style="color:var(--faint);font-weight:600;margin-top:5px">' + esc(headRow[i] || "") + "</div>" : "") +
       "</th>").join("") +
-    "</tr></thead><tbody>" +
-    previewRows.map(cells => {
-      const st = matrixToStudents([cells], mapping, false)[0] || {};
-      const cls = !st.name ? "invalid" : (findExisting(st) ? "dup" : "");
-      return '<tr class="' + cls + '">' + Array.from({length: cols}, (_, i) =>
-        "<td>" + esc(cells[i] || "") + "</td>").join("") + "</tr>";
+    "<th>결과</th></tr></thead><tbody>" +
+    previewIdx.map(i => {
+      const cells = dataRows[i];
+      const r = plan.rows[i] || {};
+      const cls = r.action === "invalid" ? "invalid" : (r.action === "skip" || r.action === "update" ? "dup" : "");
+      const status = r.action === "add"
+        ? '<td class="st-ok">' + r.finalNum + "번 등록" + (r.reason ? "<br>" + esc(r.reason) : "") + "</td>"
+        : r.action === "update"
+          ? '<td class="st-warn">' + esc(r.reason) + "</td>"
+          : '<td class="st-skip">' + esc(r.reason || "건너뜀") + "</td>";
+      return '<tr class="' + cls + '">' + Array.from({length: cols}, (_, j) =>
+        "<td>" + esc(cells[j] || "") + "</td>").join("") + status + "</tr>";
     }).join("") +
     "</tbody></table></div>" +
-    (dups.length
+    (dataRows.length > previewIdx.length
+      ? '<p class="small muted">앞 ' + previewIdx.length + "줄만 미리 보여요. 전체 " + dataRows.length + "줄이 같은 규칙으로 처리됩니다.</p>" : "") +
+    (mode === "append" && plan.rows.some(r => r.existing)
       ? '<label class="flabel">이미 있는 학생 처리</label><div class="seg" role="radiogroup" aria-label="중복 처리">' +
         '<label><input type="radio" name="dup-policy" value="skip"' + (importState.dupPolicy === "skip" ? " checked" : "") + ">건너뛰기</label>" +
         '<label><input type="radio" name="dup-policy" value="overwrite"' + (importState.dupPolicy === "overwrite" ? " checked" : "") + ">새 정보로 덮어쓰기</label></div>"
       : "") +
     '<div class="row modal-btns"><button type="button" class="btn" id="import-cancel">다시 고르기</button>' +
     '<span class="spacer"></span><button type="button" class="btn primary" id="import-confirm">' +
-    valid.length + "명 가져오기</button></div>";
+    (mode === "replace" && DB.students.length
+      ? "기존 명단 지우고 " + plan.added + "명 등록"
+      : plan.added + "명 가져오기" + (plan.updated ? " · " + plan.updated + "명 갱신" : "")) +
+    "</button></div>";
   document.querySelectorAll("[data-map-col]").forEach(sel =>
     sel.addEventListener("change", () => {
       importState.mapping[Number(sel.dataset.mapCol)] = sel.value;
       renderImportPreview();
     }));
+  document.querySelectorAll('input[name="import-mode"]').forEach(r =>
+    r.addEventListener("change", () => { importState.mode = r.value; renderImportPreview(); }));
   document.querySelectorAll('input[name="dup-policy"]').forEach(r =>
-    r.addEventListener("change", () => { importState.dupPolicy = r.value; }));
+    r.addEventListener("change", () => { importState.dupPolicy = r.value; renderImportPreview(); }));
   $("#import-cancel").addEventListener("click", importModal);
   $("#import-confirm").addEventListener("click", doImport);
 }
 async function doImport() {
-  const {matrix, mapping, hasHeader, dupPolicy} = importState;
-  const students = matrixToStudents(matrix, mapping, hasHeader).filter(st => st.name);
-  let added = 0, updated = 0, skipped = 0;
-  let nextNum = DB.students.reduce((m, x) => Math.max(m, x.num), 0) + 1;
-  const seenNums = new Set(DB.students.map(x => x.num));
-  for (const st of students) {
-    const existing = findExisting(st);
-    if (existing) {
-      if (dupPolicy === "overwrite") {
-        if (st.sid) existing.sid = st.sid;
-        if (st.phone) existing.phone = st.phone;
-        if (st.parentPhone) existing.parentPhone = st.parentPhone;
-        if (st.parentRel) existing.parentRel = st.parentRel;
-        if (st.contactMemo) existing.contactMemo = st.contactMemo;
-        updated++;
-      } else skipped++;
-      continue;
-    }
-    let num = st.num;
-    if (!num || seenNums.has(num)) num = nextNum;
-    seenNums.add(num); nextNum = Math.max(nextNum, num + 1);
-    DB.students.push({id: uid(), num, sid: st.sid || "", name: st.name,
-      phone: st.phone || "", parentPhone: st.parentPhone || "",
-      parentRel: st.parentRel || "어머니", contactMemo: st.contactMemo || "", memo: "", status: "재학"});
-    added++;
+  const plan = computeImportPlan();
+  const mode = importState.mode;
+  if (!plan.added && !plan.updated) {
+    importStatus("가져올 학생이 없어요. 이름 열이 제대로 인식됐는지 확인해 주세요.", true);
+    return;
   }
+  const prev = {students: DB.students, records: DB.records,
+    schedule: DB.meta.schedule, recent: DB.meta.recent, sample: DB.meta.sample};
+  if (mode === "replace") {
+    DB.students = []; DB.records = []; DB.meta.schedule = {}; DB.meta.recent = [];
+    rosterSelected.clear(); rosterFilter = "";
+  }
+  for (const r of plan.rows) {
+    if (r.action === "update" && r.existing) {
+      const st = r.st, ex = r.existing;
+      if (st.sid) ex.sid = st.sid;
+      if (st.phone) ex.phone = st.phone;
+      if (st.parentPhone) ex.parentPhone = st.parentPhone;
+      if (st.parentRel) ex.parentRel = st.parentRel;
+      if (st.contactMemo) ex.contactMemo = st.contactMemo;
+    } else if (r.action === "add") {
+      const st = r.st;
+      DB.students.push({id: uid(), num: r.finalNum, sid: st.sid || "", name: st.name,
+        phone: st.phone || "", parentPhone: st.parentPhone || "",
+        parentRel: st.parentRel || "", contactMemo: st.contactMemo || "", memo: "", status: "재학"});
+    }
+  }
+  DB.meta.sample = DB.students.some(st => st.sample);
   importState = null;
   $("#modal-root").innerHTML = "";
   currentView = "roster";
-  await saveAndRender(added + "명을 가져왔습니다." +
-    (updated ? " " + updated + "명 정보 갱신." : "") +
-    (skipped ? " 중복 " + skipped + "명 건너뜀." : ""));
+  await Store.save(); render();
+  toast((mode === "replace" ? "명단을 교체해 " : "") + plan.added + "명을 등록했습니다. 번호 " + plan.numRange + "." +
+    (plan.updated ? " " + plan.updated + "명 정보 갱신." : "") +
+    (plan.skipped.length ? " 중복 " + plan.skipped.length + "명 건너뜀." : ""),
+    {actionLabel: "실행 취소", duration: 10000, onAction: async () => {
+      DB.students = prev.students; DB.records = prev.records;
+      DB.meta.schedule = prev.schedule; DB.meta.recent = prev.recent; DB.meta.sample = prev.sample;
+      rosterSelected.clear();
+      await saveAndRender("가져오기를 취소했습니다. 이전 명단으로 돌아왔어요.");
+    }});
 }
 
 
@@ -2920,17 +3439,20 @@ document.addEventListener("click", async e => {
   }
   else if (act === "delete-student") {
     const s = studentById(id);
-    if (!confirm(s.num + "번 " + s.name + " 학생과 그 학생의 모든 기록을 삭제할까요?")) return;
-    const goneRecords = DB.records.filter(r => r.studentId === id);
-    DB.students = DB.students.filter(x => x.id !== id);
-    DB.records = DB.records.filter(r => r.studentId !== id);
-    if (currentView !== "roster") currentView = "students";
-    await Store.save(); render();
-    toast(s.num + "번 " + s.name + " 학생을 삭제했습니다.", {actionLabel: "실행 취소", duration: 8000, onAction: async () => {
-      DB.students.push(s); DB.records.push(...goneRecords);
-      await saveAndRender("삭제를 취소했습니다.");
-    }});
+    if (s) deleteStudentsModal([id], s.num + "번 " + s.name + " 학생 삭제");
   }
+  else if (act === "roster-filter") {
+    rosterFilter = rosterFilter === el.dataset.filter ? "" : el.dataset.filter;
+    render();
+  }
+  else if (act === "roster-sort") { rosterSort = el.dataset.sort; render(); }
+  else if (act === "roster-delete-selected")
+    deleteStudentsModal([...rosterSelected], "선택한 학생 삭제");
+  else if (act === "roster-delete-all")
+    deleteStudentsModal(DB.students.map(st => st.id), "명단 전체 삭제");
+  else if (act === "roster-delete-dummy")
+    deleteStudentsModal(dummyStudents().map(st => st.id), "가짜 학생만 삭제");
+  else if (act === "renumber-open") renumberModal();
   else if (act === "home-add-record") recordFormModal(null, null);
   else if (act === "student-sort") { studentSort = el.dataset.sort; render(); }
   else if (act === "star-scope") { starScope = el.dataset.scope; render(); }
@@ -3006,11 +3528,7 @@ document.addEventListener("click", async e => {
     render();
   }
   else if (act === "start-fresh") {
-    if (!confirm("가짜 학생과 기록을 모두 지우고 빈 상태로 시작할까요? 비밀번호는 그대로 유지됩니다.")) return;
-    if (!confirm("정말 지울까요? 지운 가짜 데이터는 되돌릴 수 없습니다.")) return;
-    DB = {students: [], records: [], meta: {sample: false, lastType: "학생 상담", lastMethod: "대면", recent: [], onboardDone: true}};
-    pendingDraft = null; currentView = "students";
-    await saveAndRender("빈 상태로 시작합니다. 우리 반 명단을 등록해 주세요.");
+    deleteStudentsModal(dummyStudents().map(st => st.id), "가짜 학생 지우기");
   }
   else if (act === "checklist-apply") {
     checklistRange = {from: $("#cl-from").value, to: $("#cl-to").value};
@@ -3028,6 +3546,22 @@ document.addEventListener("click", async e => {
   else if (act === "reset-all") {
     if (!confirm("시제품 데이터를 모두 지울까요? 되돌릴 수 없습니다.")) return;
     Store.clear(); lock("데이터를 지웠습니다. 처음부터 다시 시작합니다.");
+  }
+});
+document.addEventListener("change", e => {
+  if (!DB) return;
+  const chk = e.target.closest && e.target.closest("[data-roster-check]");
+  if (chk) {
+    chk.checked ? rosterSelected.add(chk.dataset.rosterCheck)
+                : rosterSelected.delete(chk.dataset.rosterCheck);
+    render();
+    return;
+  }
+  if (e.target.id === "roster-check-all") {
+    const vis = rosterVisible();
+    if (e.target.checked) vis.forEach(st => rosterSelected.add(st.id));
+    else vis.forEach(st => rosterSelected.delete(st.id));
+    render();
   }
 });
 document.addEventListener("click", e => {
